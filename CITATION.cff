@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use robview in your research, please cite it as below."
+type: software
+title: "robview: Comprehensive Visualization of Risk-of-Bias Assessments"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/authorname/robview"
+abstract: >
+  An R package providing publication-quality risk-of-bias visualization
+  figures for a comprehensive range of systematic review assessment tools,
+  including RoB 2, ROBINS-I, ROBINS-E, QUADAS-2, QUADAS-C, QUIPS, ROBIS,
+  PROBAST, Newcastle-Ottawa Scale (three variants), and GRADE.
+references:
+  - type: article
+    title: "Risk-of-bias VISualization (robvis): An R package and Shiny web app for visualizing risk-of-bias assessments"
+    authors:
+      - family-names: McGuinness
+        given-names: "Luke A."
+      - family-names: Higgins
+        given-names: "Julian P. T."
+    journal: "Research Synthesis Methods"
+    volume: 12
+    issue: 1
+    start: 55
+    end: 61
+    year: 2021
+    doi: 10.1002/jrsm.1411
