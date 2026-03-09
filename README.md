@@ -1,14 +1,13 @@
-# robview <img src="man/figures/logo.png" align="right" height="139" alt="" />
+# robview
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/authorname/robview/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/authorname/robview/actions/workflows/R-CMD-check.yaml)
-[![Codecov test coverage](https://codecov.io/gh/authorname/robview/branch/main/graph/badge.svg)](https://app.codecov.io/gh/authorname/robview?branch=main)
-[![CRAN status](https://www.r-pkg.org/badges/version/robview)](https://CRAN.R-project.org/package=robview)
+[![R-CMD-check](https://github.com/abuawwadmhmd-art/robview/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/abuawwadmhmd-art/robview/actions/workflows/R-CMD-check.yaml)
+[![Codecov test coverage](https://codecov.io/gh/abuawwadmhmd-art/robview/branch/main/graph/badge.svg)](https://app.codecov.io/gh/abuawwadmhmd-art/robview?branch=main)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 <!-- badges: end -->
 
 **robview** produces publication-quality risk-of-bias visualizations for a
-comprehensive range of systematic review assessment tools.  It is a
+comprehensive range of systematic review assessment tools. It is a
 ground-up redesign of the
 [robvis](https://github.com/mcguinlu/robvis) package
 (McGuinness & Higgins, 2021;
@@ -29,12 +28,12 @@ NOS star plots, paired forest + ROB plots, and Word/PDF report export.
 | **QUADAS-2** | Whiting et al. (2011); includes applicability domains |
 | **QUADAS-C** | Cohen et al. (2022) |
 | **QUIPS** | Hayden et al. (2006) |
-| **ROBIS** ★ new | Whiting et al. (2016) |
-| **PROBAST** ★ new | Wolff et al. (2019) |
-| **NOS-Cohort** ★ new | Wells et al. (2000) |
-| **NOS-CaseControl** ★ new | Wells et al. (2000) |
-| **NOS-CrossSectional** ★ new | Herzog et al. (2013) |
-| **GRADE** ★ new | Guyatt et al. (2008) |
+| **ROBIS** new | Whiting et al. (2016) |
+| **PROBAST** new | Wolff et al. (2019) |
+| **NOS-Cohort** new | Wells et al. (2000) |
+| **NOS-CaseControl** new | Wells et al. (2000) |
+| **NOS-CrossSectional** new | Herzog et al. (2013) |
+| **GRADE** new | Guyatt et al. (2008) |
 | **Generic** | User-defined domains |
 
 ---
@@ -42,12 +41,9 @@ NOS star plots, paired forest + ROB plots, and Word/PDF report export.
 ## Installation
 
 ```r
-# CRAN (once released)
-install.packages("robview")
-
 # Development version from GitHub
 # install.packages("remotes")
-remotes::install_github("authorname/robview")
+remotes::install_github("abuawwadmhmd-art/robview")
 ```
 
 ---
@@ -102,21 +98,33 @@ rob_report(d, tool = "ROB2", output_file = "report.docx",
 | #156 | ROBINS-I domain order wrong (post Nov 2024) | Open | Corrected |
 | #148 | Caption overlaps legend | Open | `margin(t=8)` on caption |
 | #81  | Study labels rendered vertically | Closed | `angle=0` enforced |
-| — | QUADAS-2 applicability domains missing | Open | Full A1–A3 support |
+| -- | QUADAS-2 applicability domains missing | Open | Full A1-A3 support |
 
 ---
 
 ## Citation
 
+```r
+citation("robview")
+```
+
 If you use robview, please also cite the original robvis paper:
 
 > McGuinness LA, Higgins JPT. Risk-of-bias VISualization (robvis): An R
 > package and Shiny web app for visualizing risk-of-bias assessments.
-> *Research Synthesis Methods*. 2021;12(1):55–61.
+> *Research Synthesis Methods*. 2021;12(1):55-61.
 > doi:[10.1002/jrsm.1411](https://doi.org/10.1002/jrsm.1411)
+
+---
+
+## Author
+
+**Mohammad T. Abuawwad**  
+Data Science Department, Princess Sumaya University of Technology (PSUT)  
+ORCID: [0000-0002-2703-0942](https://orcid.org/0000-0002-2703-0942)
 
 ---
 
 ## License
 
-MIT © Author Name
+MIT © Mohammad T. Abuawwad
