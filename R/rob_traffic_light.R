@@ -133,27 +133,40 @@ rob_traffic_light <- function(data,
     )
 
   # Optional in-point labels
+  # Note: colour aesthetic is NOT mapped here to avoid conflicting with the
+  # existing scale_colour_manual used for point borders.  Instead we split
+  # the data into two groups and draw two geom_text layers with hardcoded
+  # colour values so no additional colour scale is required.
   if (label) {
     df_long$lbl <- .judgement_abbrev(as.character(df_long$Judgement))
-    # choose black or white text for contrast
     df_long$txt_col <- ifelse(
       .is_dark(fill_cols[as.character(df_long$Judgement)]),
       "white", "black"
     )
-    p <- p +
-      ggplot2::geom_text(
-        data        = df_long,
-        mapping     = ggplot2::aes(
-          x      = .data$Domain,
-          y      = .data$Study,
-          label  = .data$lbl,
-          colour = .data$txt_col
-        ),
+    df_white <- df_long[df_long$txt_col == "white", , drop = FALSE]
+    df_black <- df_long[df_long$txt_col == "black", , drop = FALSE]
+    if (nrow(df_white) > 0) {
+      p <- p + ggplot2::geom_text(
+        data        = df_white,
+        mapping     = ggplot2::aes(x = .data$Domain, y = .data$Study,
+                                   label = .data$lbl),
+        colour      = "white",
         size        = psize * 0.22,
         fontface    = "bold",
         inherit.aes = FALSE
-      ) +
-      ggplot2::scale_colour_identity()
+      )
+    }
+    if (nrow(df_black) > 0) {
+      p <- p + ggplot2::geom_text(
+        data        = df_black,
+        mapping     = ggplot2::aes(x = .data$Domain, y = .data$Study,
+                                   label = .data$lbl),
+        colour      = "black",
+        size        = psize * 0.22,
+        fontface    = "bold",
+        inherit.aes = FALSE
+      )
+    }
   }
 
   if (!quiet) cli::cli_inform(c(

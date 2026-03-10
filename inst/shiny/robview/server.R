@@ -348,10 +348,16 @@ server <- function(input, output, session) {
     filename = function() paste0("robview_",input$plot_type,"_",Sys.Date(),".",input$dl_format),
     content  = function(file) {
       p <- rob_plot_obj(); req(p)
-      tryCatch(
-        rob_save(p, file, width=input$dl_width, height=input$dl_height),
-        error=function(e) showNotification(e$message, type="error")
-      )
+      # Use a temp file with correct extension so ggsave picks the right device
+      tmp <- tempfile(fileext = paste0(".", input$dl_format))
+      tryCatch({
+        rob_save(p, tmp,
+                 width  = input$dl_width,
+                 height = input$dl_height,
+                 dpi    = input$dl_dpi,
+                 bg     = "white")
+        file.copy(tmp, file, overwrite = TRUE)
+      }, error = function(e) showNotification(e$message, type="error"))
     }
   )
 
@@ -383,11 +389,18 @@ server <- function(input, output, session) {
     filename = function() paste0("rob_report_",Sys.Date(),".",input$report_format),
     content  = function(file) {
       req(rv$data)
-      tryCatch(
-        rob_report(rv$data, tool=input$tool, output_file=file,
-                   output_format=input$report_format, title=input$report_title),
-        error=function(e) showNotification(e$message, type="error", duration=10)
-      )
+      # Shiny passes a temp file with no extension — use a named temp file
+      tmp <- tempfile(fileext = paste0(".", input$report_format))
+      tryCatch({
+        rob_report(rv$data,
+                   tool          = input$tool,
+                   output_file   = tmp,
+                   output_format = input$report_format,
+                   title         = input$report_title,
+                   author        = input$report_author,
+                   quiet         = TRUE)
+        file.copy(tmp, file, overwrite = TRUE)
+      }, error = function(e) showNotification(e$message, type="error", duration=15))
     }
   )
 }

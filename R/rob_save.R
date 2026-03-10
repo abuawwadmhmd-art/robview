@@ -78,20 +78,26 @@ rob_save <- function(plot,
 #'            title = "RoB Assessment", author = "Me")
 #' }
 rob_report <- function(data,
-                       tool        = "ROB2",
-                       output_file = "rob_report.docx",
-                       title       = "Risk-of-Bias Assessment Report",
-                       author      = "",
-                       date        = format(Sys.Date(), "%d %B %Y"),
-                       overall     = FALSE,
-                       weighted    = TRUE,
-                       colour      = "cochrane",
-                       quiet       = FALSE) {
+                       tool          = "ROB2",
+                       output_file   = "rob_report.docx",
+                       output_format = NULL,
+                       title         = "Risk-of-Bias Assessment Report",
+                       author        = "",
+                       date          = format(Sys.Date(), "%d %B %Y"),
+                       overall       = FALSE,
+                       weighted      = TRUE,
+                       colour        = "cochrane",
+                       quiet         = FALSE) {
 
-  ext <- tolower(tools::file_ext(output_file))
+  # output_format overrides extension detection (needed for Shiny temp files)
+  ext <- if (!is.null(output_format)) {
+    tolower(output_format)
+  } else {
+    tolower(tools::file_ext(output_file))
+  }
   if (!ext %in% c("docx", "pdf")) {
     cli::cli_abort(
-      "{.arg output_file} must end in {.val .docx} or {.val .pdf}."
+      "{.arg output_file} must end in {.val .docx} or {.val .pdf}, or supply {.arg output_format}."
     )
   }
 
