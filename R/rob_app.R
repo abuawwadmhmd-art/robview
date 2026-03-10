@@ -26,7 +26,7 @@ rob_app <- function(launch.browser = TRUE, port = NULL) {
 
   # Check required packages
   required <- c("shiny", "bslib", "DT", "shinycssloaders")
-  missing  <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
+  missing  <- required[!vapply(required, requireNamespace, logical(1L), quietly = TRUE)]
   if (length(missing) > 0) {
     cli::cli_abort(c(
       "The following packages are required to run the app but are not installed:",

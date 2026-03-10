@@ -9,20 +9,18 @@ utils::globalVariables(".data")
 #' @keywords internal
 .rv_colours <- list(
   cochrane = c(
+    # RoB / ROBINS / QUADAS / QUIPS / ROBIS / PROBAST
     "Low"            = "#02A696",
     "Some concerns"  = "#E2DF07",
-    "Moderate"       = "#E2DF07",
+    "Moderate"       = "#E07B39",   # ROBINS-I/E mid level
     "Serious"        = "#E07B39",
     "High"           = "#D61C27",
     "Critical"       = "#820000",
     "Unclear"        = "#8B5CF6",
     "No information" = "#A8A8A8",
     "NI"             = "#A8A8A8",
-    # GRADE levels
+    # GRADE (certainty descending — High is BEST here)
     "Very low"       = "#D61C27",
-    "Low"            = "#E07B39",
-    "Moderate"       = "#E2DF07",
-    "High"           = "#02A696",
     # NOS qualitative
     "Poor"           = "#D61C27",
     "Fair"           = "#E2DF07",
@@ -31,7 +29,7 @@ utils::globalVariables(".data")
   colourblind = c(
     "Low"            = "#1A9641",
     "Some concerns"  = "#FDAE61",
-    "Moderate"       = "#FDAE61",
+    "Moderate"       = "#F46D43",
     "Serious"        = "#F46D43",
     "High"           = "#D7191C",
     "Critical"       = "#7B0000",

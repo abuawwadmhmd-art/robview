@@ -8,6 +8,16 @@ robview is a ground-up redesign of the `robvis` package
 (McGuinness & Higgins, 2021; doi:10.1002/jrsm.1411), fixing all known
 bugs and adding extensive new functionality.
 
+### Interactive Shiny app
+
+* `rob_app()` — launches a full-featured browser-based GUI
+  * Upload CSV or Excel (.xlsx/.xls) data files
+  * Inline cell editing with colour-coded judgement cells
+  * All 4 plot types with live preview
+  * Download figures (PNG/SVG/PDF, custom DPI and dimensions)
+  * Generate formatted Word or PDF reports
+  * Export data as CSV or Excel
+
 ### New assessment tools
 
 * **ROBIS** — Risk Of Bias In Systematic reviews (Whiting et al., 2016)
