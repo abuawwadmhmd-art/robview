@@ -7,16 +7,7 @@
 rob_forest_interactive(data, tool = "ROB2", ...)
 }
 \arguments{
-\item{data}{A data frame with the following columns:
-\describe{
-  \item{Study}{Study identifier (character).}
-  \item{Effect}{Point estimate (numeric).}
-  \item{CI_lower}{Lower bound of the confidence interval (numeric).}
-  \item{CI_upper}{Upper bound of the confidence interval (numeric).}
-  \item{Weight}{Optional. Relative weight (numeric). Used to scale the
-    forest plot diamond if provided.}
-  \item{...}{One or more ROB domain columns (character judgement labels).}
-}}
+\item{data}{A data frame with Study, Effect, CI_lower, CI_upper and domain columns (see \code{\link{rob_forest}}).}
 
 \item{tool}{Character. Assessment tool name (see \code{\link{rob_tools}}).}
 

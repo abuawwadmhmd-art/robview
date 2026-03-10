@@ -19,7 +19,7 @@ utils::globalVariables(".data")
     "Unclear"        = "#8B5CF6",
     "No information" = "#A8A8A8",
     "NI"             = "#A8A8A8",
-    # GRADE (certainty descending — High is BEST here)
+    # GRADE (certainty descending -- High is BEST here)
     "Very low"       = "#D61C27",
     # NOS qualitative
     "Poor"           = "#D61C27",
@@ -43,7 +43,7 @@ utils::globalVariables(".data")
   )
 )
 
-# ── Tool registry ──────────────────────────────────────────────────────────────
+# -- Tool registry --------------------------------------------------------------
 
 #' @keywords internal
 .rv_tools <- list(
@@ -118,7 +118,7 @@ utils::globalVariables(".data")
     score_based = FALSE
   ),
 
-  # QUADAS-2: risk of bias domains only (D1-D4) — applicability handled separately
+  # QUADAS-2: risk of bias domains only (D1-D4) -- applicability handled separately
   `QUADAS-2` = list(
     full_name   = "QUADAS-2: Quality Assessment of Diagnostic Accuracy Studies",
     citation    = "Whiting et al. (2011) <doi:10.7326/0003-4819-155-8-201110180-00009>",
@@ -132,7 +132,7 @@ utils::globalVariables(".data")
     judgements  = c("Low", "Unclear", "High", "No information"),
     has_overall = TRUE,
     score_based = FALSE,
-    # applicability domains — separate section, visualised as second plot if present
+    # applicability domains -- separate section, visualised as second plot if present
     applicability_domains = c(
       "A1: Patient selection",
       "A2: Index test",
@@ -214,7 +214,7 @@ utils::globalVariables(".data")
     judgements  = c("Good", "Fair", "Poor"),     # used for overall banding
     has_overall = TRUE,
     score_based = TRUE,
-    # score → qualitative band
+    # score -> qualitative band
     bands       = list(Good = 7:9, Fair = 5:6, Poor = 0:4)
   ),
 
@@ -270,7 +270,7 @@ utils::globalVariables(".data")
   )
 )
 
-# ── Public helpers ─────────────────────────────────────────────────────────────
+# -- Public helpers -------------------------------------------------------------
 
 #' List all supported risk-of-bias assessment tools
 #'
@@ -296,7 +296,7 @@ rob_tools <- function() {
   invisible(nms)
 }
 
-# ── Internal helpers ───────────────────────────────────────────────────────────
+# -- Internal helpers -----------------------------------------------------------
 
 #' Resolve colour palette to a named vector
 #' @param colour "cochrane", "colourblind", or user hex vector
@@ -321,7 +321,7 @@ rob_tools <- function() {
     return(matched)
   }
 
-  # User-supplied vector — must match core (non-NI) judgement levels
+  # User-supplied vector -- must match core (non-NI) judgement levels
   if (!is.character(colour)) {
     cli::cli_abort(
       "{.arg colour} must be {.val cochrane}, {.val colourblind}, \\

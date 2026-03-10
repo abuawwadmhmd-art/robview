@@ -1,14 +1,12 @@
-# robview (development version)
+# robview 0.1.0
 
-## robview 0.1.0
-
-### New package
+## New package
 
 robview is a ground-up redesign of the `robvis` package
 (McGuinness & Higgins, 2021; doi:10.1002/jrsm.1411), fixing all known
 bugs and adding extensive new functionality.
 
-### Interactive Shiny app
+## Interactive Shiny app
 
 * `rob_app()` — launches a full-featured browser-based GUI
   * Upload CSV or Excel (.xlsx/.xls) data files
@@ -18,7 +16,7 @@ bugs and adding extensive new functionality.
   * Generate formatted Word or PDF reports
   * Export data as CSV or Excel
 
-### New assessment tools
+## New assessment tools
 
 * **ROBIS** — Risk Of Bias In Systematic reviews (Whiting et al., 2016)
 * **PROBAST** — Prediction model Risk Of Bias ASsessment Tool (Wolff et al., 2019)
@@ -29,7 +27,7 @@ bugs and adding extensive new functionality.
 * **GRADE** — Grading of Recommendations, Assessment, Development and Evaluation
 * **ROB2-Cluster** — RoB 2 for cluster-randomised trials
 
-### New plot types
+## New plot types
 
 * `rob_nos_star()` — three-panel Newcastle-Ottawa star plot
 * `rob_forest()` — paired forest plot + ROB traffic-light symbols
@@ -37,13 +35,13 @@ bugs and adding extensive new functionality.
 * `rob_traffic_light_interactive()` — plotly wrapper for traffic-light plot
 * `rob_forest_interactive()` — plotly wrapper for forest plot
 
-### New export functions
+## New export functions
 
 * `rob_save()` — save any plot to PNG, JPEG, SVG, PDF, TIFF, EPS
 * `rob_report()` — one-call Word (.docx) or PDF report with summary +
   traffic-light + data table
 
-### Bug fixes (inherited from robvis)
+## Bug fixes (inherited from robvis)
 
 * **#131** — Summary chart no longer truncates inputs with >8 domains.
   Dynamic column slicing replaces the hard-coded limit.
@@ -57,7 +55,7 @@ bugs and adding extensive new functionality.
 * **#81** — Study labels are always horizontal in traffic-light plots.
 * **QUADAS-2** — Full support for the three applicability domains (A1–A3).
 
-### Other improvements
+## Other improvements
 
 * Judgement labels are standardised automatically (case-insensitive;
   `"NI"`, `"no info"`, `"some concern"` etc. all accepted).

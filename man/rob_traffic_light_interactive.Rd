@@ -7,14 +7,9 @@
 rob_traffic_light_interactive(data, tool = "ROB2", ...)
 }
 \arguments{
-\item{data}{A data frame. The first column must be the study identifier.
-Domain columns follow, and an optional \code{Weight} column may appear
-as the last column. For NOS tools the domain columns must contain
-\emph{integer star counts}; for all other tools they must contain
-judgement labels (e.g. \code{"Low"}, \code{"High"}).}
+\item{data}{A data frame of risk-of-bias assessments (see \code{\link{rob_traffic_light}}).}
 
-\item{tool}{Character string identifying the assessment tool.
-Run \code{\link{rob_tools}()} for valid options.}
+\item{tool}{Character. Assessment tool name (see \code{\link{rob_tools}}).}
 
 \item{...}{Additional arguments passed to \code{\link{rob_traffic_light}}.}
 }

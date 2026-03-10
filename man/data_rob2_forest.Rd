@@ -6,7 +6,7 @@
 \title{Example forest plot dataset (ROB2)}
 \format{
 A data frame with 9 rows and 12 columns: Study, Effect, CI_lower,
-  CI_upper, Weight, D1–D5, Overall.
+  CI_upper, Weight, D1-D5, Overall.
 }
 \usage{
 data(data_rob2_forest)

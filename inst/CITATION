@@ -1,9 +1,10 @@
 bibentry(
-  bibtype  = "Manual",
-  title    = "robview: Comprehensive Visualization of Risk-of-Bias Assessments",
-  author   = person("Mohammad T.", "Abuawwad",
-                    comment = c(ORCID = "0000-0002-2703-0942")),
-  year     = format(Sys.Date(), "%Y"),
-  note     = paste0("R package version ", packageVersion("robview")),
-  url      = "https://github.com/abuawwadmhmd-art/robview"
+  bibtype     = "Manual",
+  title       = "robview: Comprehensive Visualization of Risk-of-Bias Assessments",
+  author      = person("Mohammad T.", "Abuawwad",
+                  email   = "abuawwadmhmd@gmail.com",
+                  comment = c(ORCID = "0000-0002-2703-0942")),
+  year        = "2025",
+  note        = "R package version 0.1.0",
+  url         = "https://github.com/abuawwadmhmd-art/robview"
 )

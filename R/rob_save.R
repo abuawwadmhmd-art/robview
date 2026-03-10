@@ -67,6 +67,9 @@ rob_save <- function(plot,
 #' @param date        Character. Date string. Defaults to today.
 #' @param overall     Logical. Include Overall domain. Default \code{FALSE}.
 #' @param weighted    Logical. Use weighted summary chart. Default \code{TRUE}.
+#' @param output_format Character. Override format detection: \code{"docx"} or
+#'   \code{"pdf"}. If \code{NULL} (default) the format is inferred from the
+#'   extension of \code{output_file}.
 #' @param colour      Colour palette. Default \code{"cochrane"}.
 #' @param quiet       Logical. Suppress messages. Default \code{FALSE}.
 #'
@@ -164,7 +167,7 @@ rob_report <- function(data,
   invisible(output_file)
 }
 
-# ── Internal Word writer ───────────────────────────────────────────────────────
+# -- Internal Word writer -------------------------------------------------------
 #' @keywords internal
 .write_docx <- function(output_file, title, author, date, tool, tmpl, data,
                         tmp_sum, tmp_tfl, n_studies, quiet) {
@@ -206,7 +209,7 @@ rob_report <- function(data,
   print(doc, target = output_file)
 }
 
-# ── Internal PDF writer ────────────────────────────────────────────────────────
+# -- Internal PDF writer --------------------------------------------------------
 #' @keywords internal
 .write_pdf <- function(output_file, title, author, date, tool, tmpl,
                        tmp_sum, tmp_tfl, n_studies, quiet) {

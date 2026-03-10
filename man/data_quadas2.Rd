@@ -13,6 +13,6 @@ data(data_quadas2)
 }
 \description{
 Quality assessments for 6 diagnostic accuracy studies using QUADAS-2.
-Includes both risk-of-bias (D1–D4) and applicability (A1–A3) columns.
+Includes both risk-of-bias (D1-D4) and applicability (A1-A3) columns.
 }
 \keyword{datasets}

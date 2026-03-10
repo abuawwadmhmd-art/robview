@@ -4,7 +4,8 @@
 #' an interactive version with hover tooltips and zoom. Requires the
 #' \pkg{plotly} package.
 #'
-#' @inheritParams rob_summary
+#' @param data A data frame of risk-of-bias assessments (see \code{\link{rob_summary}}).
+#' @param tool Character. Assessment tool name (see \code{\link{rob_tools}}).
 #' @param ... Additional arguments passed to \code{\link{rob_summary}}.
 #'
 #' @return A \code{plotly} object.
@@ -24,7 +25,8 @@ rob_summary_interactive <- function(data, tool = "ROB2", ...) {
 #'
 #' Wraps \code{\link{rob_traffic_light}} in \code{plotly::ggplotly()}.
 #'
-#' @inheritParams rob_traffic_light
+#' @param data A data frame of risk-of-bias assessments (see \code{\link{rob_traffic_light}}).
+#' @param tool Character. Assessment tool name (see \code{\link{rob_tools}}).
 #' @param ... Additional arguments passed to \code{\link{rob_traffic_light}}.
 #'
 #' @return A \code{plotly} object.
@@ -44,7 +46,8 @@ rob_traffic_light_interactive <- function(data, tool = "ROB2", ...) {
 #'
 #' Wraps \code{\link{rob_forest}} in \code{plotly::ggplotly()}.
 #'
-#' @inheritParams rob_forest
+#' @param data A data frame with Study, Effect, CI_lower, CI_upper and domain columns (see \code{\link{rob_forest}}).
+#' @param tool Character. Assessment tool name (see \code{\link{rob_tools}}).
 #' @param ... Additional arguments passed to \code{\link{rob_forest}}.
 #'
 #' @return A \code{plotly} object.
@@ -55,7 +58,7 @@ rob_traffic_light_interactive <- function(data, tool = "ROB2", ...) {
 #' }
 rob_forest_interactive <- function(data, tool = "ROB2", ...) {
   .check_plotly()
-  # patchwork → plotly: use subplot approach
+  # patchwork -> plotly: use subplot approach
   p <- rob_forest(data = data, tool = tool, ...)
   # patchwork objects cannot be passed directly to ggplotly.
   # Re-generate the two component plots individually and combine via subplot.
@@ -81,7 +84,7 @@ rob_forest_interactive <- function(data, tool = "ROB2", ...) {
   )
 }
 
-# ── Internal helper ────────────────────────────────────────────────────────────
+# -- Internal helper ------------------------------------------------------------
 #' @keywords internal
 .check_plotly <- function() {
   if (!requireNamespace("plotly", quietly = TRUE)) {

@@ -11,27 +11,23 @@ vignette: >
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment  = "#>",
-  fig.width  = 8,
-  fig.height = 5,
-  dpi        = 150,
-  out.width  = "100%"
+  eval     = FALSE
 )
 ```
 
-```{r setup}
+```{r setup, eval = TRUE, include = FALSE}
 library(robview)
 ```
 
 ## Overview
 
 **robview** produces publication-quality risk-of-bias visualizations for a
-comprehensive range of evidence-synthesis assessment tools.  It is a
+comprehensive range of evidence-synthesis assessment tools. It is a
 ground-up redesign of the original
 [robvis](https://github.com/mcguinlu/robvis) package
-(McGuinness & Higgins, 2021; doi:[10.1002/jrsm.1411](https://doi.org/10.1002/jrsm.1411)),
+(McGuinness & Higgins, 2021; doi:10.1002/jrsm.1411),
 fixing all known bugs and adding support for seven new tools, interactive
-plots, NOS star plots, paired forest + ROB plots, and Word/PDF report
-export.
+plots, NOS star plots, paired forest + ROB plots, and Word/PDF report export.
 
 ### Supported tools
 
@@ -47,9 +43,9 @@ Every **robview** function expects a data frame with:
 
 | Column position | Content |
 |---|---|
-| **1** | Study (or outcome) identifier — character |
-| **2 … n** | Domain judgements — character labels *or* integer star counts for NOS tools |
-| **Last** (optional) | `Weight` — numeric, for weighted summary charts |
+| **1** | Study (or outcome) identifier -- character |
+| **2 ... n** | Domain judgements -- character labels *or* integer star counts for NOS tools |
+| **Last** (optional) | `Weight` -- numeric, for weighted summary charts |
 
 Judgement labels are **case-insensitive** and common abbreviations (`NI`,
 `ni`, `no info`) are accepted automatically.
@@ -57,7 +53,6 @@ Judgement labels are **case-insensitive** and common abbreviations (`NI`,
 ### Example: RoB 2
 
 ```{r data-rob2}
-# Load the bundled example dataset
 data_rob2 <- rob_example_data("data_rob2")
 head(data_rob2)
 ```
@@ -75,9 +70,9 @@ Include the Overall judgement and use the colour-blind safe palette:
 ```{r summary-options}
 rob_summary(
   data_rob2,
-  tool     = "ROB2",
-  overall  = TRUE,
-  colour   = "colourblind"
+  tool    = "ROB2",
+  overall = TRUE,
+  colour  = "colourblind"
 )
 ```
 
@@ -109,9 +104,9 @@ rob_traffic_light(data_rob2, tool = "ROB2", label = TRUE, psize = 9)
 
 ## 4  Working with ROBINS-I
 
-robview uses the **corrected November 2024 domain ordering** (D2 = Selection
-of participants; D3 = Classification of interventions), fixing issue #156 in
-the original package.
+robview uses the **corrected November 2024 domain ordering**
+(D2 = Selection of participants; D3 = Classification of interventions),
+fixing issue #156 in the original package.
 
 ```{r robins-i}
 data_robins_i <- rob_example_data("data_robins_i")
@@ -122,8 +117,8 @@ rob_traffic_light(data_robins_i, tool = "ROBINS-I")
 
 ## 5  QUADAS-2 with applicability domains
 
-QUADAS-2 data may include both risk-of-bias columns (D1–D4) and
-applicability columns (A1–A3).  Pass the full data frame; the applicability
+QUADAS-2 data may include both risk-of-bias columns (D1-D4) and
+applicability columns (A1-A3). Pass the full data frame; the applicability
 columns are displayed alongside the bias columns.
 
 ```{r quadas2}
@@ -133,10 +128,10 @@ rob_traffic_light(data_quadas2, tool = "QUADAS-2", overall = TRUE)
 
 ---
 
-## 6  Newcastle-Ottawa Scale — star plot
+## 6  Newcastle-Ottawa Scale -- star plot
 
 NOS data must contain **integer star counts** per domain (not Low/Fair/Good
-labels).  `rob_nos_star()` handles the conversion and produces a three-panel
+labels). `rob_nos_star()` handles the conversion and produces a three-panel
 figure.
 
 ```{r nos-star}
@@ -150,9 +145,9 @@ With optional CI bands (randomly generated here for illustration):
 rob_nos_star(data_nos_cohort, tool = "NOS-Cohort", add_ci = TRUE, seed = 42)
 ```
 
-Case-control and cross-sectional variants:
+Case-control variant:
 
-```{r nos-cc, fig.height=4}
+```{r nos-cc}
 data_nos_cc <- rob_example_data("data_nos_cc")
 rob_nos_star(data_nos_cc, tool = "NOS-CaseControl")
 ```
@@ -168,7 +163,7 @@ rob_forest(data_rob2_forest, tool = "ROB2", null_value = 0)
 
 For odds ratios / risk ratios, use `log_scale = TRUE` and `null_value = 1`:
 
-```{r forest-or, eval=FALSE}
+```{r forest-or}
 rob_forest(my_or_data, tool = "ROB2", null_value = 1, log_scale = TRUE)
 ```
 
@@ -195,10 +190,10 @@ rob_summary(data_grade, tool = "GRADE", overall = TRUE)
 
 ## 9  Interactive plots
 
-Interactive versions require the **plotly** package.  They wrap the
+Interactive versions require the **plotly** package. They wrap the
 static plots with hover tooltips and zoom.
 
-```{r interactive, eval=FALSE}
+```{r interactive}
 # install.packages("plotly")
 rob_summary_interactive(data_rob2, tool = "ROB2")
 rob_traffic_light_interactive(data_rob2, tool = "ROB2")
@@ -210,7 +205,7 @@ rob_traffic_light_interactive(data_rob2, tool = "ROB2")
 
 ### PNG / JPEG
 
-```{r save-png, eval=FALSE}
+```{r save-png}
 p <- rob_summary(data_rob2, tool = "ROB2")
 rob_save(p, "rob_summary.png", width = 9, height = 5, dpi = 300)
 rob_save(p, "rob_summary.jpg", width = 9, height = 5, dpi = 300)
@@ -220,12 +215,12 @@ rob_save(p, "rob_summary.jpg", width = 9, height = 5, dpi = 300)
 
 Requires **officer** and **flextable**:
 
-```{r report-docx, eval=FALSE}
+```{r report-docx}
 rob_report(
   data        = data_rob2,
   tool        = "ROB2",
   output_file = "rob_assessment.docx",
-  title       = "Risk-of-Bias Assessment — My Systematic Review",
+  title       = "Risk-of-Bias Assessment",
   author      = "Reviewer Name",
   overall     = TRUE
 )
@@ -235,20 +230,20 @@ rob_report(
 
 Requires **rmarkdown** (and a LaTeX distribution):
 
-```{r report-pdf, eval=FALSE}
+```{r report-pdf}
 rob_report(
   data        = data_rob2,
   tool        = "ROB2",
   output_file = "rob_assessment.pdf",
-  title       = "Risk-of-Bias Assessment — My Systematic Review"
+  title       = "Risk-of-Bias Assessment"
 )
 ```
 
 ---
 
-## 11  Importing from Excel / CSV
+## 11  Importing data
 
-```{r import-excel, eval=FALSE}
+```{r import}
 # From Excel (requires readxl)
 library(readxl)
 my_data <- read_excel("rob_assessments.xlsx")
@@ -259,14 +254,14 @@ my_data <- read.csv("rob_assessments.csv", check.names = FALSE)
 rob_summary(my_data, tool = "ROBINS-I")
 ```
 
-Column names do not need to match the full domain names — robview uses
+Column names do not need to match the full domain names -- robview uses
 column **position** when names do not match the template.
 
 ---
 
 ## 12  Generic template
 
-For any tool not in the list, use `tool = "Generic"`.  All non-Study,
+For any tool not in the list, use `tool = "Generic"`. All non-Study,
 non-Weight columns are treated as domains.
 
 ```{r generic}
@@ -285,7 +280,7 @@ rob_traffic_light(custom, tool = "Generic", overall = TRUE)
 
 ## Bug fixes vs robvis
 
-| Issue | robvis status | robview fix |
+| Issue | robvis | robview fix |
 |---|---|---|
 | >8 domain truncation (#131) | Open | Dynamic column slicing |
 | Colour aesthetic mismatch (#131) | Open | `scale_colour_manual(guide="none")` added |
@@ -294,12 +289,13 @@ rob_traffic_light(custom, tool = "Generic", overall = TRUE)
 | ROBINS-I domain order wrong (#156) | Open | Corrected to Nov 2024 revision |
 | Study labels vertical (#81) | Closed | `axis.text.y` always `angle=0` |
 | Caption overlaps legend (#148) | Open | `margin(t=8)` on caption |
-| QUADAS-2 applicability missing | Open | Full A1–A3 support added |
+| QUADAS-2 applicability missing | Open | Full A1-A3 support added |
 
 ---
 
-## Session info
+## References
 
-```{r session}
-sessionInfo()
-```
+McGuinness LA, Higgins JPT (2021). Risk-of-bias VISualization (robvis): An R
+package and Shiny web app for visualizing risk-of-bias assessments.
+*Research Synthesis Methods*, 12(1), 55-61.
+doi:10.1002/jrsm.1411

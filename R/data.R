@@ -38,7 +38,7 @@
 #' Example QUADAS-2 dataset
 #'
 #' Quality assessments for 6 diagnostic accuracy studies using QUADAS-2.
-#' Includes both risk-of-bias (D1–D4) and applicability (A1–A3) columns.
+#' Includes both risk-of-bias (D1-D4) and applicability (A1-A3) columns.
 #'
 #' @format A data frame with 6 rows and 10 columns (Study + D1-D4 + A1-A3 +
 #'   Overall).
@@ -85,9 +85,9 @@
 #' @format A data frame with 9 rows and 4 columns:
 #' \describe{
 #'   \item{Study}{Study identifier}
-#'   \item{Selection}{Stars earned in Selection domain (0–4)}
-#'   \item{Comparability}{Stars earned in Comparability domain (0–2)}
-#'   \item{Outcome}{Stars earned in Outcome domain (0–3)}
+#'   \item{Selection}{Stars earned in Selection domain (0-4)}
+#'   \item{Comparability}{Stars earned in Comparability domain (0-2)}
+#'   \item{Outcome}{Stars earned in Outcome domain (0-3)}
 #' }
 #' @usage data(data_nos_cohort)
 "data_nos_cohort"
@@ -99,9 +99,9 @@
 #' @format A data frame with 9 rows and 4 columns:
 #' \describe{
 #'   \item{Study}{Study identifier}
-#'   \item{Selection}{Stars (0–4)}
-#'   \item{Comparability}{Stars (0–2)}
-#'   \item{Exposure}{Stars (0–3)}
+#'   \item{Selection}{Stars (0-4)}
+#'   \item{Comparability}{Stars (0-2)}
+#'   \item{Exposure}{Stars (0-3)}
 #' }
 #' @usage data(data_nos_cc)
 "data_nos_cc"
@@ -113,9 +113,9 @@
 #' @format A data frame with 9 rows and 4 columns:
 #' \describe{
 #'   \item{Study}{Study identifier}
-#'   \item{Sample}{Stars (0–5)}
-#'   \item{Comparability}{Stars (0–2)}
-#'   \item{Outcome}{Stars (0–2)}
+#'   \item{Sample}{Stars (0-5)}
+#'   \item{Comparability}{Stars (0-2)}
+#'   \item{Outcome}{Stars (0-2)}
 #' }
 #' @usage data(data_nos_cs)
 "data_nos_cs"
@@ -135,6 +135,6 @@
 #' RoB 2 domain assessments. Designed for use with \code{\link{rob_forest}}.
 #'
 #' @format A data frame with 9 rows and 12 columns: Study, Effect, CI_lower,
-#'   CI_upper, Weight, D1–D5, Overall.
+#'   CI_upper, Weight, D1-D5, Overall.
 #' @usage data(data_rob2_forest)
 "data_rob2_forest"

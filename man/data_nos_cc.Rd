@@ -8,9 +8,9 @@
 A data frame with 9 rows and 4 columns:
 \describe{
   \item{Study}{Study identifier}
-  \item{Selection}{Stars (0–4)}
-  \item{Comparability}{Stars (0–2)}
-  \item{Exposure}{Stars (0–3)}
+  \item{Selection}{Stars (0-4)}
+  \item{Comparability}{Stars (0-2)}
+  \item{Exposure}{Stars (0-3)}
 }
 }
 \usage{

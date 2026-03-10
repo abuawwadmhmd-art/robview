@@ -8,6 +8,7 @@ rob_report(
   data,
   tool = "ROB2",
   output_file = "rob_report.docx",
+  output_format = NULL,
   title = "Risk-of-Bias Assessment Report",
   author = "",
   date = format(Sys.Date(), "\%d \%B \%Y"),
@@ -24,6 +25,10 @@ rob_report(
 
 \item{output_file}{Character. Output path. Extension determines format:
 \code{.docx} for Word, \code{.pdf} for PDF.}
+
+\item{output_format}{Character. Override format detection: \code{"docx"} or
+\code{"pdf"}. If \code{NULL} (default) the format is inferred from the
+extension of \code{output_file}.}
 
 \item{title}{Character. Report title.}
 

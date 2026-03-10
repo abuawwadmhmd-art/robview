@@ -11,3 +11,5 @@
 ^\.lintr$
 ^codecov\.yml$
 ^\.travis\.yml$
+^cran-comments\.md$
+^shiny_deploy_guide\.md$

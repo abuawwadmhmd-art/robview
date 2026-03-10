@@ -29,12 +29,12 @@ for \code{NOS-CrossSectional}: \code{Sample}, \code{Comparability},
 \item{tool}{One of \code{"NOS-Cohort"}, \code{"NOS-CaseControl"},
 \code{"NOS-CrossSectional"}.}
 
-\item{show_empty}{Logical. Show hollow ★ for unearned stars. Default
+\item{show_empty}{Logical. Show hollow * for unearned stars. Default
 \code{TRUE}.}
 
-\item{add_ci}{Logical. Add a ±CI band on the forest panel for illustrative
+\item{add_ci}{Logical. Add a +/-CI band on the forest panel for illustrative
 purposes. Default \code{FALSE}. If your data has columns \code{CI_lower}
-and \code{CI_upper} (0–1 scale) they will be used; otherwise a random
+and \code{CI_upper} (0-1 scale) they will be used; otherwise a random
 band is generated with \code{seed}.}
 
 \item{seed}{Integer seed for reproducible random CI. Default \code{42}.}
@@ -53,10 +53,10 @@ A \pkg{patchwork} object combining the three panels.
 \description{
 Produces a three-panel publication figure for NOS assessments:
 \enumerate{
-  \item \strong{Study panel} — study labels with percentage score.
-  \item \strong{Forest panel} — normalised score bar (optionally with
+  \item \strong{Study panel} -- study labels with percentage score.
+  \item \strong{Forest panel} -- normalised score bar (optionally with
         95 \% CI band for illustrative purposes).
-  \item \strong{Star grid panel} — filled ★ stars (earned) and hollow ★
+  \item \strong{Star grid panel} -- filled * stars (earned) and hollow *
         stars (unearned) per domain, coloured by domain maximum.
 }
 }

@@ -45,87 +45,55 @@ rob_forest <- function(data,
                        psize         = 8,
                        quiet         = FALSE) {
 
-  # -- Validate -------------------------------------------------------------
   req_cols <- c("Study", "Effect", "CI_lower", "CI_upper")
   miss     <- setdiff(req_cols, names(data))
-  if (length(miss)) {
-    cli::cli_abort(
-      "Missing required columns: {.field {miss}}."
-    )
-  }
+  if (length(miss)) cli::cli_abort("Missing required columns: {.field {miss}}.")
 
-  # Strip forest-specific numeric columns before ROB validation so that
-  # .domain_cols() does not mistake Effect / CI_lower / CI_upper / Weight
-  # for judgement domains (fixes "Can't combine <double> and <character>" error).
   forest_cols <- c("Effect", "CI_lower", "CI_upper")
   rob_input   <- data[, !names(data) %in% forest_cols, drop = FALSE]
-
-  rob_data <- .validate_data(rob_input, tool, overall = overall)
-  tmpl     <- .rv_tools[[tool]]
+  rob_data    <- .validate_data(rob_input, tool, overall = overall)
+  tmpl        <- .rv_tools[[tool]]
   if (isTRUE(tmpl$score_based)) rob_data <- .nos_to_qualitative(rob_data, tool)
 
   dom_cols <- .domain_cols(rob_data, tool, overall = overall)
   if (!is.null(rob_cols)) dom_cols <- dom_cols[seq_len(min(rob_cols, length(dom_cols)))]
 
-  n_studies <- nrow(data)
-  # Study order
+  n_studies    <- nrow(data)
   study_levels <- rev(data$Study)
   data$Study   <- factor(data$Study, levels = study_levels)
   rob_data$Study <- factor(rob_data[[names(rob_data)[1L]]], levels = study_levels)
 
-  # -- Panel A: forest plot --------------------------------------------------
   has_weight <- "Weight" %in% names(data)
   pt_size    <- if (has_weight) {
     w <- data$Weight
-    w <- pmax(w / max(w, na.rm = TRUE) * 5 + 1, 0.5)
-    w
-  } else {
-    rep(3, n_studies)
-  }
+    pmax(w / max(w, na.rm = TRUE) * 5 + 1, 0.5)
+  } else rep(3, n_studies)
 
   xscale <- if (log_scale) ggplot2::scale_x_log10() else ggplot2::scale_x_continuous()
 
   p_forest <- ggplot2::ggplot(data,
     ggplot2::aes(y = .data$Study, x = .data$Effect)) +
-    ggplot2::geom_vline(
-      xintercept = null_value,
-      linetype   = "dashed",
-      colour     = "grey40",
-      linewidth  = 0.5
-    ) +
+    ggplot2::geom_vline(xintercept = null_value, linetype = "dashed",
+      colour = "grey40", linewidth = 0.5) +
     ggplot2::geom_errorbarh(
       ggplot2::aes(xmin = .data$CI_lower, xmax = .data$CI_upper),
-      height    = 0.25,
-      colour    = "black",
-      linewidth = 0.5
-    ) +
-    ggplot2::geom_point(
-      size   = pt_size,
-      shape  = 18,
-      colour = "black"
-    ) +
+      height = 0.25, colour = "black", linewidth = 0.5) +
+    ggplot2::geom_point(size = pt_size, shape = 18, colour = "black") +
     xscale +
     ggplot2::labs(x = effect_label, y = NULL) +
     ggplot2::theme_minimal(base_size = 10) +
     ggplot2::theme(
-      axis.text.y  = ggplot2::element_text(size = 9),
-      axis.text.x  = ggplot2::element_text(size = 8),
+      axis.text.y      = ggplot2::element_text(size = 9),
+      axis.text.x      = ggplot2::element_text(size = 8),
       panel.grid.minor = ggplot2::element_blank(),
-      plot.margin  = ggplot2::margin(6, 4, 6, 6)
-    )
+      plot.margin      = ggplot2::margin(6, 4, 6, 6))
 
-  # -- Panel B: ROB traffic light (compact) ----------------------------------
-  # Build long data for ROB
   rob_subset <- rob_data[, c(names(rob_data)[1L], dom_cols), drop = FALSE]
   names(rob_subset)[1L] <- "Study"
   rob_subset$Study <- factor(rob_subset$Study, levels = study_levels)
 
-  df_long <- tidyr::pivot_longer(
-    rob_subset,
-    cols      = dplyr::all_of(dom_cols),
-    names_to  = "Domain",
-    values_to = "Judgement"
-  )
+  df_long <- tidyr::pivot_longer(rob_subset,
+    cols = dplyr::all_of(dom_cols), names_to = "Domain", values_to = "Judgement")
   df_long$Judgement[is.na(df_long$Judgement)] <- "No information"
   df_long$Judgement <- .standardise_judgement(df_long$Judgement)
 
@@ -144,46 +112,29 @@ rob_forest <- function(data,
     ggplot2::aes(x = .data$Domain, y = .data$Study,
                  fill = .data$Judgement, colour = .data$Judgement)) +
     ggplot2::geom_point(shape = 21, size = psize, stroke = 0.4) +
-    ggplot2::scale_fill_manual(values = fill_cols, drop = FALSE,
-                                name = "Judgement") +
-    ggplot2::scale_colour_manual(values = fill_cols, drop = FALSE,
-                                  guide = "none") +
+    ggplot2::scale_fill_manual(values = fill_cols, drop = FALSE, name = "Judgement") +
+    ggplot2::scale_colour_manual(values = fill_cols, drop = FALSE, guide = "none") +
     ggplot2::scale_x_discrete(position = "top") +
     ggplot2::labs(x = NULL, y = NULL) +
     ggplot2::theme_minimal(base_size = 10) +
     ggplot2::theme(
-      axis.text.y  = ggplot2::element_blank(),
-      axis.text.x  = ggplot2::element_text(angle = 25, hjust = 0,
-                                             size = 8, face = "bold"),
-      panel.grid   = ggplot2::element_line(colour = "grey92"),
+      axis.text.y     = ggplot2::element_blank(),
+      axis.text.x     = ggplot2::element_text(angle = 25, hjust = 0, size = 8, face = "bold"),
+      panel.grid      = ggplot2::element_line(colour = "grey92"),
       legend.position = "bottom",
-      plot.margin  = ggplot2::margin(6, 8, 6, 4)
-    ) +
-    ggplot2::guides(
-      fill = ggplot2::guide_legend(
-        nrow = 1, override.aes = list(size = 4, stroke = 0.3)
-      )
-    )
+      plot.margin     = ggplot2::margin(6, 8, 6, 4)) +
+    ggplot2::guides(fill = ggplot2::guide_legend(
+      nrow = 1, override.aes = list(size = 4, stroke = 0.3)))
 
-  # -- Combine ----------------------------------------------------------------------------
   rob_width <- 0.18 * length(dom_cols)
-  combined  <- patchwork::wrap_plots(
-    p_forest, p_rob,
-    ncol   = 2,
-    widths = c(1, rob_width)
-  ) +
+  combined  <- patchwork::wrap_plots(p_forest, p_rob, ncol = 2,
+                 widths = c(1, rob_width)) +
     patchwork::plot_annotation(
       caption = .tool_caption(tool),
       theme   = ggplot2::theme(
-        plot.caption = ggplot2::element_text(size = 7, colour = "grey50")
-      )
-    ) &
+        plot.caption = ggplot2::element_text(size = 7, colour = "grey50"))) &
     ggplot2::theme(legend.position = "bottom")
 
-
-  if (!quiet) cli::cli_inform(c(
-    "v" = "rob_forest: {tool} \u00b7 {n_studies} stud{?y/ies} \u00b7 \\
-           {length(dom_cols)} ROB domain{?s}."
-  ))
+  if (!quiet) cli::cli_inform(c("v" = "rob_forest: {tool} \u00b7 {n_studies} stud{?y/ies} \u00b7 {length(dom_cols)} ROB domain{?s}."))
   combined
 }

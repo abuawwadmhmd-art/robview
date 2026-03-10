@@ -11,14 +11,14 @@ Produces publication-quality risk-of-bias visualization figures for a comprehens
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/authorname/robview}
-  \item \url{https://authorname.github.io/robview/}
-  \item Report bugs at \url{https://github.com/authorname/robview/issues}
+  \item \url{https://github.com/abuawwadmhmd-art/robview}
+  \item \url{https://abuawwadmhmd-art.github.io/robview/}
+  \item Report bugs at \url{https://github.com/abuawwadmhmd-art/robview/issues}
 }
 
 }
 \author{
-\strong{Maintainer}: Mohammad T. Abuawwad \email{abuawwadmhmd@gmail.com} (\href{https://orcid.org/0000-0002-2703-0942}{ORCID})
+\strong{Maintainer}: Mohammad T. Abuawwad \email{abuawwadmhmd@gmail.com} (\href{https://orcid.org/0000-0002-2703-0942}{ORCID}) (Data Science Department, Princess Sumaya University of Technology (PSUT))
 
 }
 \keyword{internal}
