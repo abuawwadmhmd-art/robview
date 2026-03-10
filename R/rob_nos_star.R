@@ -107,24 +107,27 @@ rob_nos_star <- function(data,
   nos_long$Domain <- factor(nos_long$Domain, levels = doms)
   nos_long$Label  <- factor(nos_long$Label,  levels = levels(data$Label))
 
-  # Build HTML star labels for ggtext
-  nos_long <- nos_long |>
-    dplyr::mutate(
-      Score   = as.integer(.data$Score),
-      MaxStar = max_sc[as.character(.data$Domain)],
-      StarLbl = paste0(
-        "<span style='color:", star_colour, ";'>",
-        strrep("\u2605", pmax(.data$Score, 0L)),
-        "</span>",
-        if (show_empty)
-          paste0(
-            "<span style='color:", empty_colour, ";'>",
-            strrep("\u2605", pmax(.data$MaxStar - .data$Score, 0L)),
-            "</span>"
-          )
-        else ""
-      )
+  # Expand to one row per star position (filled + empty)
+  nos_long$Score   <- as.integer(nos_long$Score)
+  nos_long$MaxStar <- as.integer(max_sc[as.character(nos_long$Domain)])
+
+  # Build per-star data frame: one row per star slot per study+domain
+  star_rows <- do.call(rbind, lapply(seq_len(nrow(nos_long)), function(i) {
+    row     <- nos_long[i, ]
+    n_fill  <- max(row$Score,   0L)
+    n_empty <- if (show_empty) max(row$MaxStar - row$Score, 0L) else 0L
+    n_total <- n_fill + n_empty
+    if (n_total == 0L) return(NULL)
+    data.frame(
+      Domain  = row$Domain,
+      Label   = row$Label,
+      StarPos = seq_len(n_total),
+      Filled  = c(rep(TRUE, n_fill), rep(FALSE, n_empty)),
+      stringsAsFactors = FALSE
     )
+  }))
+  star_rows$Domain <- factor(star_rows$Domain, levels = doms)
+  star_rows$Label  <- factor(star_rows$Label,  levels = levels(data$Label))
 
   # -- Panel 1: study labels --------------------------------------------------
   p_label <- ggplot2::ggplot(data,
@@ -180,16 +183,33 @@ rob_nos_star <- function(data,
       plot.margin  = ggplot2::margin(8, 4, 8, 4)
     )
 
-  # -- Panel 3: star grid -----------------------------------------------------
-  p_stars <- ggplot2::ggplot(nos_long,
-    ggplot2::aes(x = .data$Domain, y = .data$Label)) +
-    ggtext::geom_richtext(
-      ggplot2::aes(label = .data$StarLbl),
-      fill          = NA,
-      label.colour  = NA,
-      size          = 5,
-      hjust         = 0.5,
-      label.padding = ggplot2::unit(0.05, "lines")
+  # -- Panel 3: star grid (geom_point, device-independent) --------------------
+  max_per_domain <- max(unlist(max_sc))
+  # Use levels() to get character domain names from factor safely
+  star_rows$MaxStar  <- as.integer(max_sc[levels(star_rows$Domain)[as.integer(star_rows$Domain)]])
+  star_rows$x_jitter <- (star_rows$StarPos - (star_rows$MaxStar + 1L) / 2L) *
+    (0.7 / max(max_per_domain, 1L))
+
+  p_stars <- ggplot2::ggplot(star_rows,
+    ggplot2::aes(
+      x      = as.numeric(.data$Domain) + .data$x_jitter,
+      y      = .data$Label,
+      colour = .data$Filled,
+      shape  = .data$Filled
+    )) +
+    ggplot2::geom_point(size = 3.5, stroke = 1.2) +
+    ggplot2::scale_colour_manual(
+      values = c(`TRUE` = star_colour, `FALSE` = empty_colour),
+      guide  = "none"
+    ) +
+    ggplot2::scale_shape_manual(
+      values = c(`TRUE` = 8L, `FALSE` = 1L),
+      guide  = "none"
+    ) +
+    ggplot2::scale_x_continuous(
+      breaks = seq_along(doms),
+      labels = doms,
+      limits = c(0.4, length(doms) + 0.6)
     ) +
     ggplot2::theme_minimal(base_size = 10) +
     ggplot2::labs(x = NULL, y = NULL) +
