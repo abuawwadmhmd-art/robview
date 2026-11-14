@@ -2,11 +2,14 @@
 # This file is intentionally structured so that shiny functions are only
 # evaluated at runtime (inside shinyApp()), never at parse/install time.
 
-shinyApp(
+shiny::shinyApp(
 
   ui = local({
     custom_css <- "
-  body { font-family: 'Inter', sans-serif; }
+  body, h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto,
+                 'Helvetica Neue', Arial, sans-serif;
+  }
 
   /* Force navbar to always show items horizontally, never collapse */
   .navbar-collapse { display: flex !important; }
@@ -129,8 +132,6 @@ shinyApp(
       theme = bslib::bs_theme(
         bootswatch   = "flatly",
         primary      = "#2C3E50",
-        base_font    = bslib::font_google("Inter"),
-        heading_font = bslib::font_google("Inter"),
         "navbar-bg"  = "#2C3E50"
       ),
 
@@ -240,6 +241,10 @@ shinyApp(
                   class="btn btn-outline-secondary btn-sm w-100",
                   icon=shiny::icon("database")
                 ),
+                shiny::actionButton("load_forest_example", "Load forest-plot example",
+                  class="btn btn-outline-secondary btn-sm w-100 mt-2",
+                  icon=shiny::icon("chart-line")
+                ),
                 shiny::tags$hr(style="margin:.75rem 0;"),
                 shiny::downloadButton("dl_template", "Download CSV template",
                   class="btn btn-outline-secondary btn-sm w-100",
@@ -249,7 +254,7 @@ shinyApp(
               shiny::div(class="ctrl-card",
                 shiny::span(class="section-label", shiny::span(class="step-badge","3"), " Edit data"),
                 shiny::p(class="text-muted small mb-2",
-                  "Click any cell to edit. Use dropdowns for judgement fields."),
+                  "Double-click any cell to edit it. Click a row to select it."),
                 shiny::actionButton("add_study", "Add new row",
                   class="btn btn-outline-primary btn-sm w-100 mb-2",
                   icon=shiny::icon("plus")
@@ -327,13 +332,16 @@ shinyApp(
                   shiny::conditionalPanel(
                     condition="input.plot_type === 'forest'",
                     shiny::numericInput("null_value","Null value (x-intercept)",value=0,step=.1,width="100%"),
-                    shiny::textInput("x_lab","X-axis label",value="Effect size",width="100%")
+                    shiny::checkboxInput("log_scale","Log scale (ratio measures)",value=FALSE),
+                    shiny::textInput("x_lab","X-axis label",value="Effect estimate (95% CI)",width="100%")
                   )
                 ),
                 shiny::div(class="ctrl-card",
                   shiny::span(class="section-label", "Download figure"),
                   shiny::selectInput("dl_format","Format",
-                    choices=c("PNG"="png","SVG"="svg","PDF"="pdf"),
+                    choices=c("PNG"="png",
+                      if (requireNamespace("svglite", quietly=TRUE)) c("SVG"="svg"),
+                      "PDF"="pdf"),
                     selected="png", width="100%"
                   ),
                   shiny::fluidRow(
@@ -388,7 +396,7 @@ shinyApp(
                 shiny::tags$hr(style="margin:.5rem 0 1rem;"),
                 shiny::p("robview is a ground-up redesign of the ",
                   shiny::tags$a("robvis",href="https://github.com/mcguinlu/robvis",target="_blank"),
-                  " R package, fixing all known issues and extending support to 14 assessment tools."),
+                  " R package, fixing a number of its reported issues and extending support to 14 assessment tools."),
                 shiny::h6(shiny::tags$strong("Bug fixes vs. robvis")),
                 shiny::tags$ul(class="small",
                   lapply(c(
@@ -396,7 +404,7 @@ shinyApp(
                     "Fixes colour aesthetic mismatch (issue #131)",
                     "Adds 'Serious' judgement level (issue #151)",
                     "Fixes single-study crash (issue #164)",
-                    "Corrects ROBINS-I domain order - Nov 2024 revision (issue #156)",
+                    "Uses ROBINS-I Version 2 domain order - Nov 2024 (issue #156)",
                     "Adds QUADAS-2 applicability domains (A1-A3)",
                     "Enforces horizontal study labels (issue #81)"
                   ), function(txt) shiny::tags$li(shiny::icon("check-circle",class="text-success")," ",txt))
@@ -407,8 +415,9 @@ shinyApp(
                 shiny::tags$hr(style="margin:.5rem 0 1rem;"),
                 shiny::p(class="small",shiny::tags$strong("Cite robview:")),
                 shiny::div(class="citation-box",
-                  "Abuawwad MT (2025). robview: Comprehensive Visualization of Risk-of-Bias Assessments.",
-                  shiny::tags$br(),"R package version 0.1.0. ",
+                  "Abuawwad MT (2026). robview: Comprehensive Visualization of Risk-of-Bias Assessments.",
+                  shiny::tags$br(),
+                  paste0("R package version ", utils::packageVersion("robview"), ". "),
                   shiny::tags$a("https://github.com/abuawwadmhmd-art/robview",
                     href="https://github.com/abuawwadmhmd-art/robview",target="_blank")
                 ),
@@ -447,7 +456,8 @@ shinyApp(
               ),
               shiny::div(class="about-card",
                 shiny::h6(shiny::tags$strong("Package info")),
-                shiny::p(class="small text-muted mb-1","robview 0.1.0  |  License: MIT"),
+                shiny::p(class="small text-muted mb-1",
+                  paste0("robview ", utils::packageVersion("robview"), "  |  License: MIT")),
                 shiny::tags$a("Report issues on GitHub",
                   href="https://github.com/abuawwadmhmd-art/robview/issues",
                   class="small",target="_blank"
@@ -479,7 +489,7 @@ shinyApp(
 
     .example_key <- function(tool) {
       switch(tool,
-        ROB2="data_rob2", `ROB2-Cluster`="data_rob2",
+        ROB2="data_rob2",
         `ROBINS-I`="data_robins_i", `ROBINS-E`="data_robins_e",
         `QUADAS-2`="data_quadas2", `QUADAS-C`="data_quadas_c",
         QUIPS="data_quips", ROBIS="data_robis", PROBAST="data_probast",
@@ -503,8 +513,9 @@ shinyApp(
       )
       colnames(df) <- c("Study", domains)
       df$Study <- paste0("Study ", seq_len(nrow(df)))
-      default <- if (.is_nos(tool)) "0" else "Low"
+      default <- if (.is_nos(tool)) "0" else if (identical(tool, "GRADE")) "Not serious" else "Low"
       for (j in seq_along(domains)) df[[j+1]] <- default
+      if (identical(tool, "GRADE")) df$Overall <- "High"
       df
     }
 
@@ -535,14 +546,25 @@ shinyApp(
       data     = NULL,
       tool     = "ROB2",
       selected = NULL,
-      plot_err = NULL
+      plot_err = NULL,
+      keep_data = FALSE
     )
 
+    # Value used when a new row is added: the tool's first judgement level
+    .default_judgement <- function(tool) {
+      rv_tools <- tryCatch(utils::getFromNamespace(".rv_tools","robview"), error=function(e) NULL)
+      j <- if (!is.null(rv_tools)) rv_tools[[tool]]$judgements else NULL
+      if (identical(tool, "GRADE")) return("Not serious")
+      if (is.null(j) || .is_nos(tool)) "Low" else j[[1]]
+    }
+
     shiny::observeEvent(input$tool, {
-      rv$data     <- NULL
-      rv$selected <- NULL
       rv$tool     <- input$tool
       rv$plot_err <- NULL
+      # A tool change requested by "Load forest-plot example" keeps its data
+      if (isTRUE(rv$keep_data)) { rv$keep_data <- FALSE; return() }
+      rv$data     <- NULL
+      rv$selected <- NULL
       nos <- .is_nos(input$tool)
       if (nos) {
         shiny::updateRadioButtons(session, "plot_type", selected="nos_star")
@@ -555,10 +577,37 @@ shinyApp(
       shiny::updateTabsetPanel(session, "navbar", selected="Data")
     })
 
+    shiny::observeEvent(input$load_forest_example, {
+      df <- tryCatch(
+        as.data.frame(robview::rob_example_data("data_rob2_forest"), stringsAsFactors=FALSE),
+        error=function(e) { shiny::showNotification(e$message, type="error"); NULL }
+      )
+      if (is.null(df)) return()
+      if (!identical(input$tool, "ROB2")) {
+        rv$keep_data <- TRUE
+        shiny::updateSelectInput(session, "tool", selected="ROB2")
+      }
+      rv$data     <- df
+      rv$selected <- NULL
+      shiny::updateRadioButtons(session, "plot_type", selected="forest")
+      shiny::showNotification(
+        "Loaded RoB 2 example with effect estimates. Open the Plots tab.",
+        type="message", duration=4)
+    })
+
     shiny::observeEvent(input$load_example, {
       key <- .example_key(input$tool)
       if (is.null(key)) {
-        shiny::showNotification("No example data for this tool.", type="warning"); return()
+        df <- .make_template(input$tool)
+        if (is.null(df)) {
+          shiny::showNotification("No example data for this tool.", type="warning"); return()
+        }
+        rv$data     <- df
+        rv$selected <- NULL
+        shiny::showNotification(
+          "No bundled example for this tool; loaded a blank template to edit.",
+          type="warning", duration=5)
+        return()
       }
       df <- tryCatch(
         as.data.frame(robview::rob_example_data(key), stringsAsFactors=FALSE),
@@ -594,9 +643,19 @@ shinyApp(
 
     shiny::observeEvent(input$add_study, {
       shiny::req(rv$data)
-      new_row      <- rv$data[1, , drop=FALSE]
-      default      <- if (.is_nos(rv$tool)) "0" else "Low"
-      for (j in seq_along(new_row)) new_row[1,j] <- default
+      new_row <- rv$data[1, , drop=FALSE]
+      default <- .default_judgement(rv$tool)
+      for (j in seq_along(new_row)[-1]) {
+        nm <- names(new_row)[j]
+        new_row[[j]] <- if (is.numeric(new_row[[j]])) {
+          # star counts start at 0; weights at 1; effects are left blank
+          if (.is_nos(rv$tool) && !nm %in% c("Weight","Effect","CI_lower","CI_upper")) 0
+          else if (identical(nm, "Weight")) 1
+          else NA_real_
+        } else if (identical(rv$tool, "GRADE") && tolower(nm) == "overall") {
+          "High"   # certainty scale, not the domain concern scale
+        } else default
+      }
       new_row[[1]] <- paste0("Study ", nrow(rv$data)+1)
       rv$data      <- rbind(rv$data, new_row)
       rownames(rv$data) <- NULL
@@ -624,9 +683,23 @@ shinyApp(
       info <- input$data_table_cell_edit
       row  <- info$row
       col  <- info$col + 1
-      val  <- as.character(info$value)
+      val  <- trimws(as.character(info$value))
       if (row>=1 && row<=nrow(rv$data) && col>=1 && col<=ncol(rv$data)) {
-        rv$data[row, col] <- val
+        if (is.numeric(rv$data[[col]])) {
+          num <- suppressWarnings(as.numeric(val))
+          if (is.na(num) && nzchar(val)) {
+            shiny::showNotification(
+              paste0("'", val, "' is not a number; column '",
+                     names(rv$data)[col], "' is numeric. Edit ignored."),
+              type="warning", duration=5)
+            # redraw so the table shows the stored value again
+            rv$data <- rv$data
+          } else {
+            rv$data[row, col] <- num
+          }
+        } else {
+          rv$data[row, col] <- val
+        }
       }
     })
 
@@ -679,7 +752,19 @@ shinyApp(
     output$data_table <- DT::renderDT({
       shiny::req(rv$data)
       df <- rv$data
-      judge_cols <- setdiff(names(df), c(names(df)[1],"Weight"))
+      judge_cols <- setdiff(names(df), c(names(df)[1],"Weight","Effect","CI_lower","CI_upper"))
+      lv  <- c("Low","Some concerns","Moderate","Serious","High","Critical",
+               "Very high","Unclear","No information","NI","Very low","Poor",
+               "Fair","Good","Not serious","Very serious")
+      bg  <- c("#d4f0ec","#fef9c3","#fef9c3","#fde8d8","#fad7d9","#e8c0c1",
+               "#e8c0c1","#e8e0f5","#e8e8e8","#e8e8e8","#fad7d9","#fad7d9",
+               "#fef9c3","#d4f0ec","#d4f0ec","#fad7d9")
+      if (identical(shiny::isolate(input$tool), "GRADE")) {
+        bg[lv == "High"]     <- "#d4f0ec"
+        bg[lv == "Moderate"] <- "#fef9c3"
+        bg[lv == "Low"]      <- "#fde8d8"
+        bg[lv == "Very low"] <- "#fad7d9"
+      }
       DT::datatable(
         df,
         selection = "single",
@@ -696,12 +781,7 @@ shinyApp(
       ) |>
       DT::formatStyle(
         columns         = judge_cols,
-        backgroundColor = DT::styleEqual(
-          c("Low","Some concerns","Moderate","Serious","High","Critical",
-            "Unclear","No information","NI","Very low","Poor","Fair","Good"),
-          c("#d4f0ec","#fef9c3","#fef9c3","#fde8d8","#fad7d9","#e8c0c1",
-            "#e8e0f5","#e8e8e8","#e8e8e8","#fad7d9","#fad7d9","#fef9c3","#d4f0ec")
-        )
+        backgroundColor = DT::styleEqual(lv, bg)
       ) |>
       DT::formatStyle(names(df)[1], fontWeight="600")
     })
@@ -728,8 +808,11 @@ shinyApp(
             forest = {
               if (!"Effect" %in% names(rv$data))
                 stop("Forest + ROB requires an 'Effect' column.")
-              robview::rob_forest(rv$data, tool=tool,
-                         null_value=input$null_value, colour=palette, quiet=TRUE)
+              nv <- input$null_value
+              if (is.null(nv) || is.na(nv)) nv <- 0
+              robview::rob_forest(rv$data, tool=tool, overall=overall,
+                         null_value=nv, log_scale=isTRUE(input$log_scale),
+                         effect_label=input$x_lab, colour=palette, quiet=TRUE)
             },
             stop("Unknown plot type.")
           )
@@ -752,7 +835,7 @@ shinyApp(
 
     output$rob_plot <- shiny::renderPlot({
       p <- rob_plot_obj(); shiny::req(p); print(p)
-    }, height=function() plot_height())
+    }, height=function() plot_height(), res=120)
 
     output$plot_subtitle_ui <- shiny::renderUI({
       shiny::span(class="text-muted small",
@@ -826,6 +909,8 @@ shinyApp(
             output_format = input$report_format,
             title         = input$report_title,
             author        = if (nzchar(input$report_author)) input$report_author else "",
+            overall       = isTRUE(input$show_overall),
+            colour        = input$colour_palette,
             quiet         = TRUE)
           if (!file.exists(tmp) || file.size(tmp) == 0)
             stop("Report file was not created. Check that officer/rmarkdown are installed.")

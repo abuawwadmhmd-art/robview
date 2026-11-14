@@ -2,7 +2,6 @@
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/abuawwadmhmd-art/robview/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/abuawwadmhmd-art/robview/actions/workflows/R-CMD-check.yaml)
-[![Codecov test coverage](https://codecov.io/gh/abuawwadmhmd-art/robview/branch/main/graph/badge.svg)](https://app.codecov.io/gh/abuawwadmhmd-art/robview?branch=main)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 <!-- badges: end -->
 
@@ -10,10 +9,13 @@
 comprehensive range of systematic review assessment tools. It is a
 ground-up redesign of the
 [robvis](https://github.com/mcguinlu/robvis) package
-(McGuinness & Higgins, 2021;
-doi:[10.1002/jrsm.1411](https://doi.org/10.1002/jrsm.1411)),
-fixing all known bugs and adding seven new tools, interactive plots,
-NOS star plots, paired forest + ROB plots, and Word/PDF report export.
+(McGuinness & Higgins, 2021,
+[doi:10.1002/jrsm.1411](https://doi.org/10.1002/jrsm.1411)),
+fixing a number of its reported issues and adding seven new tools,
+interactive plots, NOS star plots, paired forest + ROB plots, Word/PDF
+report export, and a point-and-click Shiny app.
+
+Documentation: <https://abuawwadmhmd-art.github.io/robview/>
 
 ---
 
@@ -23,8 +25,8 @@ NOS star plots, paired forest + ROB plots, and Word/PDF report export.
 |---|---|
 | **RoB 2** | Sterne et al. (2019) |
 | **RoB 2 (Cluster)** | Eldridge et al. (2016) |
-| **ROBINS-I** | Sterne et al. (2016); domain order corrected Nov 2024 |
-| **ROBINS-E** | Higgins et al. (2024) |
+| **ROBINS-I** | Sterne et al. (2016); Version 2 (Nov 2024) domain order |
+| **ROBINS-E** | Higgins et al. (2024); Low / Some concerns / High / Very high |
 | **QUADAS-2** | Whiting et al. (2011); includes applicability domains |
 | **QUADAS-C** | Cohen et al. (2022) |
 | **QUIPS** | Hayden et al. (2006) |
@@ -87,6 +89,19 @@ rob_report(d, tool = "ROB2", output_file = "report.docx",
 
 ---
 
+## Shiny app
+
+No code needed: upload a CSV or Excel file (or load an example), edit the
+table in the browser, preview every plot type, and download figures or a
+Word/PDF report.
+
+```r
+# install.packages(c("shiny", "bslib", "DT", "shinycssloaders"))
+robview::rob_app()
+```
+
+---
+
 ## Bug fixes relative to robvis
 
 | # | Issue | Status in robvis | Fix in robview |
@@ -95,7 +110,7 @@ rob_report(d, tool = "ROB2", output_file = "report.docx",
 | #131 | Colour aesthetic mismatch with custom palettes | Open | `scale_colour_manual` added |
 | #151 | "Serious" judgement not rendered | Open | Retained in all palettes |
 | #164 | Single-study crash | Open | Factor levels handled for n=1 |
-| #156 | ROBINS-I domain order wrong (post Nov 2024) | Open | Corrected |
+| #156 | ROBINS-I domain order (Version 2, Nov 2024) | Open | D2 Classification, D3 Selection |
 | #148 | Caption overlaps legend | Open | `margin(t=8)` on caption |
 | #81  | Study labels rendered vertically | Closed | `angle=0` enforced |
 | -- | QUADAS-2 applicability domains missing | Open | Full A1-A3 support |
@@ -113,7 +128,7 @@ If you use robview, please also cite the original robvis paper:
 > McGuinness LA, Higgins JPT. Risk-of-bias VISualization (robvis): An R
 > package and Shiny web app for visualizing risk-of-bias assessments.
 > *Research Synthesis Methods*. 2021;12(1):55-61.
-> doi:[10.1002/jrsm.1411](https://doi.org/10.1002/jrsm.1411)
+> [doi:10.1002/jrsm.1411](https://doi.org/10.1002/jrsm.1411)
 
 ---
 

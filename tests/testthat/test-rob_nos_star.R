@@ -37,9 +37,27 @@ test_that("rob_nos_star show_empty = FALSE works", {
   expect_s3_class(p, "patchwork")
 })
 
-test_that("rob_nos_star add_ci = TRUE works", {
-  p <- rob_nos_star(data_nos_cohort, "NOS-Cohort", add_ci = TRUE, quiet = TRUE)
+test_that("rob_nos_star add_ci = TRUE uses supplied CI columns", {
+  d <- data_nos_cohort
+  norm <- (d$Selection + d$Comparability + d$Outcome) / 9
+  d$CI_lower <- pmax(norm - 0.1, 0)
+  d$CI_upper <- pmin(norm + 0.1, 1)
+  p <- rob_nos_star(d, "NOS-Cohort", add_ci = TRUE, quiet = TRUE)
   expect_s3_class(p, "patchwork")
+})
+
+test_that("rob_nos_star add_ci = TRUE errors without CI columns", {
+  expect_error(
+    rob_nos_star(data_nos_cohort, "NOS-Cohort", add_ci = TRUE, quiet = TRUE),
+    "requires columns"
+  )
+})
+
+test_that("rob_nos_star does not touch the global RNG state", {
+  set.seed(1)
+  before <- .Random.seed
+  rob_nos_star(data_nos_cohort, "NOS-Cohort", quiet = TRUE)
+  expect_identical(.Random.seed, before)
 })
 
 test_that(".nos_to_qualitative bands scores correctly", {

@@ -7,7 +7,7 @@
 rob_report(
   data,
   tool = "ROB2",
-  output_file = "rob_report.docx",
+  output_file,
   output_format = NULL,
   title = "Risk-of-Bias Assessment Report",
   author = "",
@@ -23,8 +23,9 @@ rob_report(
 
 \item{tool}{Assessment tool name.}
 
-\item{output_file}{Character. Output path. Extension determines format:
-\code{.docx} for Word, \code{.pdf} for PDF.}
+\item{output_file}{Character. Output path (required; there is no
+default). Extension determines format: \code{.docx} for Word,
+\code{.pdf} for PDF.}
 
 \item{output_format}{Character. Override format detection: \code{"docx"} or
 \code{"pdf"}. If \code{NULL} (default) the format is inferred from the
@@ -48,13 +49,19 @@ extension of \code{output_file}.}
 Invisibly returns \code{output_file}.
 }
 \description{
-Creates a formatted multi-section report containing both a summary bar
-chart and a traffic-light plot (and a NOS star plot for NOS tools).
-Requires the \pkg{officer}, \pkg{flextable}, and \pkg{rmarkdown} packages.
+Creates a formatted multi-section report containing a summary bar chart
+and a traffic-light plot, plus a star plot for Newcastle-Ottawa Scale
+tools. Word output requires the \pkg{officer} and \pkg{flextable}
+packages; PDF output requires \pkg{rmarkdown} and a LaTeX installation.
 }
 \examples{
-\dontrun{
-rob_report(data_rob2, tool = "ROB2", output_file = "my_report.docx",
-           title = "RoB Assessment", author = "Me")
+\donttest{
+if (requireNamespace("officer", quietly = TRUE) &&
+    requireNamespace("flextable", quietly = TRUE)) {
+  out_docx <- tempfile(fileext = ".docx")
+  rob_report(data_rob2, tool = "ROB2", output_file = out_docx,
+             title = "RoB Assessment", author = "Me")
+  unlink(out_docx)
+}
 }
 }

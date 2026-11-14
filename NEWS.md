@@ -3,8 +3,8 @@
 ## New package
 
 robview is a ground-up redesign of the `robvis` package
-(McGuinness & Higgins, 2021; doi:10.1002/jrsm.1411), fixing all known
-bugs and adding extensive new functionality.
+(McGuinness & Higgins, 2021; doi:10.1002/jrsm.1411), fixing a number
+of its reported issues and adding extensive new functionality.
 
 ## Interactive Shiny app
 
@@ -49,8 +49,14 @@ bugs and adding extensive new functionality.
   in traffic-light plot fixed by adding `scale_colour_manual(guide = "none")`.
 * **#151** — "Serious" judgement level now renders correctly in all plot types.
 * **#164** — Single-study inputs no longer crash `rob_traffic_light()`.
-* **#156** — ROBINS-I domain order corrected to the November 2024 revision
-  (D2 = Selection of participants; D3 = Classification of interventions).
+* **#156** — ROBINS-I uses the Version 2 (November 2024) domain order
+  (D2 = Classification of interventions; D3 = Selection of participants),
+  and no longer lists "High", which is not a ROBINS-I judgement level.
+* **ROBINS-E** — domains and judgement scale now follow Higgins et al.
+  (2024): D2 = Measurement of the exposure, D4 = Post-exposure
+  interventions, judgements Low / Some concerns / High / Very high (a new
+  "Very high" colour is included in both palettes). The citation now
+  points to doi:10.1016/j.envint.2024.108602.
 * **#148** — Domain caption no longer overlaps the judgement legend.
 * **#81** — Study labels are always horizontal in traffic-light plots.
 * **QUADAS-2** — Full support for the three applicability domains (A1–A3).
@@ -64,3 +70,30 @@ bugs and adding extensive new functionality.
 * `colour = "colourblind"` palette added to all plot functions.
 * `label = TRUE` in `rob_traffic_light()` prints abbreviated judgement
   codes inside each symbol with automatic black/white contrast.
+* Sharper figures: the Shiny app's plot preview now renders at 120 dpi
+  (was the Shiny default of 72 dpi, which looked blurry), and images
+  embedded in `rob_report()` Word/PDF output are generated at 300 dpi
+  (was 200 dpi) to match `rob_save()`'s publication-quality default.
+* `rob_report()` no longer has a default `output_file`; supply a path
+  explicitly.
+* `rob_nos_star(add_ci = TRUE)` now requires user-supplied `CI_lower` /
+  `CI_upper` columns and no longer generates random intervals; the `seed`
+  argument has been removed.
+* Horizontal error bars use `geom_errorbar(orientation = "y")` instead of
+  the deprecated `geom_errorbarh()` (ggplot2 >= 4.0).
+* GRADE now follows the tool's two scales: domains are rated
+  Not serious / Serious / Very serious and overall certainty
+  High / Moderate / Low / Very low. "High" certainty is drawn in the
+  favourable colour (previously the risk-of-bias colours were applied,
+  which reversed their meaning). The example dataset was rebuilt to match.
+* "Moderate" and "Serious" no longer share a colour, so ROBINS-I levels
+  are distinguishable.
+* The `"colourblind"` palette is now based on the Okabe-Ito colours (blue
+  to vermillion) instead of a red-green scheme.
+* `rob_report()` adds the star plot for Newcastle-Ottawa tools and passes
+  Windows paths and quoted titles safely to the PDF renderer.
+* `rob_save()` gives a clear error when 'svglite' is needed for SVG output.
+* Shiny app: numeric columns stay numeric when cells are edited or rows
+  are added; a forest-plot example can be loaded; the forest plot honours
+  the axis label, log-scale and Overall options; reports honour the chosen
+  palette; fonts fall back to system fonts when offline.

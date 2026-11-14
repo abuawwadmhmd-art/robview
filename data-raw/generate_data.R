@@ -18,12 +18,12 @@ data_rob2 <- data.frame(
   stringsAsFactors = FALSE
 )
 
-# ── ROBINS-I (corrected domain order: Nov 2024) ───────────────────────────────
+# ── ROBINS-I (Version 2 domain order: Nov 2024) ───────────────────────────────
 data_robins_i <- data.frame(
   Study = paste0("Study ", 1:7),
   D1 = c("Low","Moderate","Low","Low","Critical","Serious","Low"),
-  D2 = c("Low","Low","Moderate","Low","Serious","Low","Low"),        # was D3 pre-Nov-2024
-  D3 = c("Low","Low","Low","Moderate","Serious","Low","Low"),        # was D2 pre-Nov-2024
+  D2 = c("Low","Low","Low","Moderate","Serious","Low","Low"),        # Classification (was D3 in 2016 tool)
+  D3 = c("Low","Low","Moderate","Low","Serious","Low","Low"),        # Selection (was D2 in 2016 tool)
   D4 = c("Low","Low","Low","Low","Serious","Moderate","Low"),
   D5 = c("Low","Moderate","Low","Low","Critical","Low","Low"),
   D6 = c("Low","Low","Moderate","Low","Serious","Low","Low"),
@@ -34,8 +34,8 @@ data_robins_i <- data.frame(
 )
 names(data_robins_i)[2:8] <- c(
   "D1: Confounding",
-  "D2: Selection of participants",
-  "D3: Classification of interventions",
+  "D2: Classification of interventions",
+  "D3: Selection of participants",
   "D4: Deviations from intended interventions",
   "D5: Missing data",
   "D6: Measurement of outcomes",
@@ -45,14 +45,15 @@ names(data_robins_i)[2:8] <- c(
 # ── ROBINS-E ──────────────────────────────────────────────────────────────────
 data_robins_e <- data.frame(
   Study = paste0("Study ", 1:7),
-  `D1: Confounding`                            = c("Low","Moderate","Low","Low","Critical","Serious","Low"),
-  `D2: Selection of participants`              = c("Low","Low","Moderate","Low","Serious","Low","Low"),
-  `D3: Classification of exposures`            = c("Low","Low","Low","Moderate","Serious","Low","Low"),
-  `D4: Deviations from intended exposures`     = c("Low","Low","Low","Low","Serious","Moderate","Low"),
-  `D5: Missing data`                           = c("Low","Moderate","Low","Low","Critical","Low","Low"),
-  `D6: Measurement of outcomes`                = c("Low","Low","Moderate","Low","Serious","Low","Low"),
-  `D7: Selection of reported results`          = c("Low","Low","Low","Moderate","Serious","Low","Low"),
-  Overall                                      = c("Low","Moderate","Moderate","Moderate","Critical","Serious","Low"),
+  # ROBINS-E scale: Low / Some concerns / High / Very high (Higgins et al. 2024)
+  `D1: Confounding`                            = c("Low","Some concerns","Low","Low","Very high","High","Low"),
+  `D2: Measurement of the exposure`            = c("Low","Low","Low","Some concerns","High","Low","Low"),
+  `D3: Selection of participants`              = c("Low","Low","Some concerns","Low","High","Low","Low"),
+  `D4: Post-exposure interventions`            = c("Low","Low","Low","Low","High","Some concerns","Low"),
+  `D5: Missing data`                           = c("Low","Some concerns","Low","Low","Very high","Low","Low"),
+  `D6: Measurement of the outcome`             = c("Low","Low","Some concerns","Low","High","Low","Low"),
+  `D7: Selection of the reported result`       = c("Low","Low","Low","Some concerns","High","Low","Low"),
+  Overall                                      = c("Low","Some concerns","Some concerns","Some concerns","Very high","High","Low"),
   Weight                                       = c(11.0, 10.5, 12.0, 9.0, 5.5, 14.0, 13.5),
   check.names = FALSE,
   stringsAsFactors = FALSE
@@ -157,12 +158,14 @@ data_nos_cs <- data.frame(
 # ── GRADE ─────────────────────────────────────────────────────────────────────
 data_grade <- data.frame(
   Study = paste0("Outcome ", 1:6),
-  `Risk of bias`    = c("Low","Moderate","Serious","Low","Low","Serious"),
-  Inconsistency     = c("Low","Low","Moderate","Low","Serious","Low"),
-  Indirectness      = c("Low","Low","Low","Moderate","Low","Low"),
-  Imprecision       = c("Low","Moderate","Low","Low","Low","Moderate"),
-  `Publication bias`= c("Low","Low","Low","Low","Moderate","Low"),
-  Overall           = c("High","Moderate","Low","Moderate","Low","Low"),
+  # Domains: seriousness of concern. Overall: certainty, starting at High
+  # and downgraded one level per "Serious", two per "Very serious".
+  `Risk of bias`    = c("Not serious","Serious","Serious","Not serious","Not serious","Very serious"),
+  Inconsistency     = c("Not serious","Not serious","Serious","Not serious","Very serious","Not serious"),
+  Indirectness      = c("Not serious","Not serious","Not serious","Serious","Not serious","Not serious"),
+  Imprecision       = c("Not serious","Not serious","Not serious","Not serious","Not serious","Not serious"),
+  `Publication bias`= c("Not serious","Not serious","Not serious","Not serious","Serious","Not serious"),
+  Overall           = c("High","Moderate","Low","Moderate","Very low","Low"),
   Weight            = c(20, 18, 14, 16, 15, 17),
   check.names = FALSE,
   stringsAsFactors = FALSE

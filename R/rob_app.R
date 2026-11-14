@@ -12,8 +12,8 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
-#' rob_app()
+#' if (interactive()) {
+#'   rob_app()
 #' }
 rob_app <- function(launch.browser = TRUE, port = NULL) {
   app_dir <- system.file("shiny", "robview", package = "robview")

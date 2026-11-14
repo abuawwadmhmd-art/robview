@@ -5,6 +5,7 @@ title: "robview: Comprehensive Visualization of Risk-of-Bias Assessments"
 version: 0.1.0
 license: MIT
 repository-code: "https://github.com/abuawwadmhmd-art/robview"
+url: "https://abuawwadmhmd-art.github.io/robview/"
 authors:
   - family-names: Abuawwad
     given-names: "Mohammad T."

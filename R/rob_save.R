@@ -1,13 +1,14 @@
 #' Save a robview plot to file
 #'
 #' Saves any \pkg{ggplot2} or \pkg{patchwork} object produced by
-#' \pkg{robview} to PNG, JPEG, SVG, or PDF. For Word (\code{.docx}) and
-#' PDF reports see \code{\link{rob_report}}.
+#' \pkg{robview} to PNG, JPEG, TIFF, SVG, PDF, or EPS. For Word
+#' (\code{.docx}) and PDF reports see \code{\link{rob_report}}.
 #'
 #' @param plot A \code{ggplot} or \code{patchwork} object.
 #' @param filename Character. Output file path. The file extension determines
-#'   the format: \code{.png}, \code{.jpg}/\code{.jpeg}, \code{.svg}, or
-#'   \code{.pdf}.
+#'   the format: \code{.png}, \code{.jpg}/\code{.jpeg}, \code{.tiff},
+#'   \code{.svg} (requires the \pkg{svglite} package), \code{.pdf}, or
+#'   \code{.eps}.
 #' @param width  Numeric. Width in inches. Default \code{9}.
 #' @param height Numeric. Height in inches. Default \code{6}.
 #' @param dpi    Integer. Resolution for raster formats. Default \code{300}.
@@ -17,11 +18,10 @@
 #' @return Invisibly returns \code{filename}.
 #' @export
 #' @examples
-#' \dontrun{
-#' p <- rob_summary(data_rob2, tool = "ROB2")
-#' rob_save(p, "rob_summary.png")
-#' rob_save(p, "rob_summary.jpg", width = 10, height = 5)
-#' }
+#' p <- rob_summary(data_rob2, tool = "ROB2", quiet = TRUE)
+#' out_png <- tempfile(fileext = ".png")
+#' rob_save(p, out_png, width = 6, height = 4, dpi = 72)
+#' unlink(out_png)
 rob_save <- function(plot,
                      filename,
                      width  = 9,
@@ -36,6 +36,13 @@ rob_save <- function(plot,
     cli::cli_abort(c(
       "Unsupported file extension {.val .{ext}}.",
       "i" = "Use one of: {.val {allowed}}."
+    ))
+  }
+
+  if (ext == "svg" && !requireNamespace("svglite", quietly = TRUE)) {
+    cli::cli_abort(c(
+      "Package {.pkg svglite} is required to save SVG files.",
+      "i" = "Install it with {.code install.packages(\"svglite\")}."
     ))
   }
 
@@ -54,14 +61,16 @@ rob_save <- function(plot,
 
 #' Generate a Word or PDF risk-of-bias report
 #'
-#' Creates a formatted multi-section report containing both a summary bar
-#' chart and a traffic-light plot (and a NOS star plot for NOS tools).
-#' Requires the \pkg{officer}, \pkg{flextable}, and \pkg{rmarkdown} packages.
+#' Creates a formatted multi-section report containing a summary bar chart
+#' and a traffic-light plot, plus a star plot for Newcastle-Ottawa Scale
+#' tools. Word output requires the \pkg{officer} and \pkg{flextable}
+#' packages; PDF output requires \pkg{rmarkdown} and a LaTeX installation.
 #'
 #' @param data        Data frame (see \code{\link{rob_summary}}).
 #' @param tool        Assessment tool name.
-#' @param output_file Character. Output path. Extension determines format:
-#'   \code{.docx} for Word, \code{.pdf} for PDF.
+#' @param output_file Character. Output path (required; there is no
+#'   default). Extension determines format: \code{.docx} for Word,
+#'   \code{.pdf} for PDF.
 #' @param title       Character. Report title.
 #' @param author      Character. Author name.
 #' @param date        Character. Date string. Defaults to today.
@@ -76,13 +85,18 @@ rob_save <- function(plot,
 #' @return Invisibly returns \code{output_file}.
 #' @export
 #' @examples
-#' \dontrun{
-#' rob_report(data_rob2, tool = "ROB2", output_file = "my_report.docx",
-#'            title = "RoB Assessment", author = "Me")
+#' \donttest{
+#' if (requireNamespace("officer", quietly = TRUE) &&
+#'     requireNamespace("flextable", quietly = TRUE)) {
+#'   out_docx <- tempfile(fileext = ".docx")
+#'   rob_report(data_rob2, tool = "ROB2", output_file = out_docx,
+#'              title = "RoB Assessment", author = "Me")
+#'   unlink(out_docx)
+#' }
 #' }
 rob_report <- function(data,
                        tool          = "ROB2",
-                       output_file   = "rob_report.docx",
+                       output_file,
                        output_format = NULL,
                        title         = "Risk-of-Bias Assessment Report",
                        author        = "",
@@ -115,6 +129,12 @@ rob_report <- function(data,
     }
   }
 
+  if (!tool %in% names(.rv_tools)) {
+    cli::cli_abort(c(
+      "Unknown tool {.val {tool}}.",
+      "i" = "Run {.fn rob_tools} to see available options."
+    ))
+  }
   tmpl <- .rv_tools[[tool]]
 
   # Generate plots
@@ -126,13 +146,22 @@ rob_report <- function(data,
   # Temp PNG files
   tmp_sum <- tempfile(fileext = ".png")
   tmp_tfl <- tempfile(fileext = ".png")
-  on.exit({ unlink(c(tmp_sum, tmp_tfl)) }, add = TRUE)
+  tmp_nos <- NULL
+  on.exit({ unlink(c(tmp_sum, tmp_tfl, tmp_nos)) }, add = TRUE)
 
   n_studies <- nrow(data)
   tfl_h     <- max(4, n_studies * 0.35 + 2)
 
-  ggplot2::ggsave(tmp_sum, p_sum, width = 9, height = 5, dpi = 200, bg = "white")
-  ggplot2::ggsave(tmp_tfl, p_tfl, width = 9, height = tfl_h, dpi = 200, bg = "white")
+  ggplot2::ggsave(tmp_sum, p_sum, width = 9, height = 5, dpi = 300, bg = "white")
+  ggplot2::ggsave(tmp_tfl, p_tfl, width = 9, height = tfl_h, dpi = 300, bg = "white")
+
+  # Newcastle-Ottawa tools also get the star plot
+  if (isTRUE(tmpl$score_based)) {
+    p_nos   <- rob_nos_star(data, tool = tool, quiet = TRUE)
+    tmp_nos <- tempfile(fileext = ".png")
+    ggplot2::ggsave(tmp_nos, p_nos, width = 9, height = tfl_h, dpi = 300,
+                    bg = "white")
+  }
 
   if (ext == "docx") {
     .write_docx(
@@ -145,6 +174,7 @@ rob_report <- function(data,
       data        = data,
       tmp_sum     = tmp_sum,
       tmp_tfl     = tmp_tfl,
+      tmp_nos     = tmp_nos,
       n_studies   = n_studies,
       quiet       = quiet
     )
@@ -158,6 +188,7 @@ rob_report <- function(data,
       tmpl        = tmpl,
       tmp_sum     = tmp_sum,
       tmp_tfl     = tmp_tfl,
+      tmp_nos     = tmp_nos,
       n_studies   = n_studies,
       quiet       = quiet
     )
@@ -170,7 +201,7 @@ rob_report <- function(data,
 # -- Internal Word writer -------------------------------------------------------
 #' @keywords internal
 .write_docx <- function(output_file, title, author, date, tool, tmpl, data,
-                        tmp_sum, tmp_tfl, n_studies, quiet) {
+                        tmp_sum, tmp_tfl, tmp_nos = NULL, n_studies, quiet) {
 
   doc <- officer::read_docx()
 
@@ -182,8 +213,9 @@ rob_report <- function(data,
 
   # Tool information
   doc <- officer::body_add_par(doc, "Assessment Tool", style = "heading 2")
-  doc <- officer::body_add_par(doc,
-    paste0(tmpl$full_name, ". ", tmpl$citation), style = "Normal")
+  tool_txt <- if (is.na(tmpl$citation)) tmpl$full_name else
+    paste0(tmpl$full_name, ". ", tmpl$citation)
+  doc <- officer::body_add_par(doc, tool_txt, style = "Normal")
   doc <- officer::body_add_par(doc,
     paste0("Number of studies: ", n_studies), style = "Normal")
   doc <- officer::body_add_par(doc, "", style = "Normal")
@@ -199,6 +231,15 @@ rob_report <- function(data,
   doc <- officer::body_add_img(doc, src = tmp_tfl, width = 6, height = tfl_h_in)
   doc <- officer::body_add_par(doc, "", style = "Normal")
 
+  # Newcastle-Ottawa star plot
+  if (!is.null(tmp_nos)) {
+    doc <- officer::body_add_par(doc, "Newcastle-Ottawa Star Plot",
+                                 style = "heading 2")
+    doc <- officer::body_add_img(doc, src = tmp_nos, width = 6,
+                                 height = tfl_h_in)
+    doc <- officer::body_add_par(doc, "", style = "Normal")
+  }
+
   # Data table
   doc <- officer::body_add_par(doc, "Data Table", style = "heading 2")
   ft  <- flextable::flextable(data) |>
@@ -212,7 +253,16 @@ rob_report <- function(data,
 # -- Internal PDF writer --------------------------------------------------------
 #' @keywords internal
 .write_pdf <- function(output_file, title, author, date, tool, tmpl,
-                       tmp_sum, tmp_tfl, n_studies, quiet) {
+                       tmp_sum, tmp_tfl, tmp_nos = NULL, n_studies, quiet) {
+
+  # Forward slashes: backslashes in Windows paths are escapes in Markdown
+  img <- function(x) normalizePath(x, winslash = "/", mustWork = FALSE)
+  # Keep user text from breaking the double-quoted YAML header
+  yaml_q <- function(x) gsub('"', '\\"', gsub("\\", "\\\\", x, fixed = TRUE),
+                             fixed = TRUE)
+  title  <- yaml_q(title)
+  author <- yaml_q(author)
+  date   <- yaml_q(date)
 
   # Build a minimal Rmd in a temp dir and render
   rmd_dir  <- tempfile()
@@ -240,19 +290,23 @@ Number of studies: ', n_studies, '
 
 ## Summary Bar Chart
 
-![](', tmp_sum, '){width=100%}
+![](', img(tmp_sum), '){width=100%}
 
 ## Traffic-Light Plot
 
-![](', tmp_tfl, '){width=100%}
-'
+![](', img(tmp_tfl), '){width=100%}
+',
+    if (!is.null(tmp_nos)) paste0(
+      "\n## Newcastle-Ottawa Star Plot\n\n![](", img(tmp_nos),
+      "){width=100%}\n"
+    ) else ""
   )
 
   writeLines(rmd_text, rmd_file)
   rmarkdown::render(
     input       = rmd_file,
     output_file = basename(output_file),
-    output_dir  = dirname(output_file),
+    output_dir  = normalizePath(dirname(output_file), mustWork = FALSE),
     quiet       = quiet
   )
 }

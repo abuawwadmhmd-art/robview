@@ -13,6 +13,6 @@ data(data_robins_i)
 }
 \description{
 Risk-of-bias assessments for 7 hypothetical non-randomised studies using
-the ROBINS-I tool with the corrected November 2024 domain ordering.
+the ROBINS-I Version 2 (November 2024) domain order.
 }
 \keyword{datasets}

@@ -59,10 +59,38 @@ test_that(".validate_data errors on empty data", {
   expect_error(.validate_data(df, "ROB2"), "non-empty data frame")
 })
 
-test_that("ROBINS-I has correct post-Nov-2024 domain order", {
+test_that("ROBINS-I follows the Version 2 (Nov 2024) domain order", {
   tmpl <- .rv_tools[["ROBINS-I"]]
-  expect_equal(tmpl$domains[2], "D2: Selection of participants")
-  expect_equal(tmpl$domains[3], "D3: Classification of interventions")
+  expect_equal(tmpl$domains[2], "D2: Classification of interventions")
+  expect_equal(tmpl$domains[3], "D3: Selection of participants")
+  expect_false("High" %in% tmpl$judgements)
+})
+
+test_that("ROBINS-E uses its own domains and judgement scale", {
+  tmpl <- .rv_tools[["ROBINS-E"]]
+  expect_equal(tmpl$domains[2], "D2: Measurement of the exposure")
+  expect_equal(tmpl$domains[4], "D4: Post-exposure interventions")
+  expect_equal(
+    tmpl$judgements,
+    c("Low", "Some concerns", "High", "Very high", "No information")
+  )
+  expect_equal(names(data_robins_e)[2:9], tmpl$domains)
+  vals <- unique(unlist(data_robins_e[2:9]))
+  expect_true(all(vals %in% tmpl$judgements))
+})
+
+test_that("'Very high' has a colour and an abbreviation", {
+  expect_equal(.standardise_judgement("very high"), "Very high")
+  for (pal in c("cochrane", "colourblind")) {
+    cols <- .resolve_colours(pal, c("Low", "Very high"))
+    expect_true("Very high" %in% names(cols), label = pal)
+  }
+  expect_equal(.judgement_abbrev("Very high"), "VH")
+})
+
+test_that("ROBINS-I example data matches the template domain order", {
+  tmpl <- .rv_tools[["ROBINS-I"]]
+  expect_equal(names(data_robins_i)[2:9], tmpl$domains)
 })
 
 test_that("QUADAS-2 has applicability_domains field", {
@@ -76,4 +104,47 @@ test_that("NOS tools are score_based = TRUE", {
     expect_true(.rv_tools[[t]]$score_based, label = paste(t, "score_based"))
     expect_equal(.rv_tools[[t]]$max_total, 9L)
   }
+})
+
+test_that("levels that can co-occur in one tool get distinct colours", {
+  for (pal in c("cochrane", "colourblind")) {
+    for (tl in setdiff(names(.rv_tools), "Generic")) {
+      lv   <- setdiff(.rv_tools[[tl]]$judgements, "No information")
+      cols <- .resolve_colours(pal, lv, tool = tl)
+      expect_equal(anyDuplicated(unname(cols[lv])), 0L,
+                   label = paste(pal, tl, "duplicate colours"))
+    }
+  }
+})
+
+test_that("GRADE uses certainty colours: High is best, Very low is worst", {
+  rob   <- .resolve_colours("cochrane", c("Low", "High"), tool = "ROB2")
+  grade <- .resolve_colours("cochrane",
+                            c("High", "Moderate", "Low", "Very low"),
+                            tool = "GRADE")
+  expect_equal(grade[["High"]], rob[["Low"]])       # both are the "good" colour
+  expect_equal(grade[["Very low"]], rob[["High"]])  # both are the "bad" colour
+  p  <- rob_traffic_light(data_grade, tool = "GRADE", quiet = TRUE)
+  pb <- ggplot2::ggplot_build(p)
+  d  <- pb$data[[1]]
+  expect_false(any(d$fill == rob[["High"]] &
+                   pb$plot$data$Judgement == "High"))
+})
+
+test_that("GRADE example uses the two GRADE scales", {
+  dom <- unique(unlist(data_grade[2:6]))
+  expect_true(all(dom %in% c("Not serious", "Serious", "Very serious")))
+  expect_true(all(data_grade$Overall %in%
+                    c("High", "Moderate", "Low", "Very low")))
+  expect_equal(.standardise_judgement("not serious"), "Not serious")
+  expect_equal(.judgement_abbrev("Very serious"), "VS")
+})
+
+test_that("long domain labels are wrapped and legends split into rows", {
+  expect_equal(.wrap_labels("D1"), "D1")
+  expect_match(.wrap_labels("D4: Deviations from intended interventions"), "\n")
+  expect_equal(.legend_rows(letters[1:5]), 1L)
+  expect_equal(.legend_rows(letters[1:7]), 2L)
+  expect_gt(.label_overhang("D7: Selection of reported results"),
+            .label_overhang("D5"))
 })

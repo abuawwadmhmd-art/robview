@@ -11,8 +11,8 @@
 #' @return A \code{plotly} object.
 #' @export
 #' @examples
-#' \dontrun{
-#' rob_summary_interactive(data_rob2, tool = "ROB2")
+#' if (requireNamespace("plotly", quietly = TRUE)) {
+#'   rob_summary_interactive(data_rob2, tool = "ROB2", quiet = TRUE)
 #' }
 rob_summary_interactive <- function(data, tool = "ROB2", ...) {
   .check_plotly()
@@ -32,8 +32,8 @@ rob_summary_interactive <- function(data, tool = "ROB2", ...) {
 #' @return A \code{plotly} object.
 #' @export
 #' @examples
-#' \dontrun{
-#' rob_traffic_light_interactive(data_rob2, tool = "ROB2")
+#' if (requireNamespace("plotly", quietly = TRUE)) {
+#'   rob_traffic_light_interactive(data_rob2, tool = "ROB2", quiet = TRUE)
 #' }
 rob_traffic_light_interactive <- function(data, tool = "ROB2", ...) {
   .check_plotly()
@@ -53,8 +53,8 @@ rob_traffic_light_interactive <- function(data, tool = "ROB2", ...) {
 #' @return A \code{plotly} object.
 #' @export
 #' @examples
-#' \dontrun{
-#' rob_forest_interactive(data_rob2_forest, tool = "ROB2")
+#' if (requireNamespace("plotly", quietly = TRUE)) {
+#'   rob_forest_interactive(data_rob2_forest, tool = "ROB2", quiet = TRUE)
 #' }
 rob_forest_interactive <- function(data, tool = "ROB2", ...) {
   .check_plotly()
@@ -74,7 +74,7 @@ rob_forest_interactive <- function(data, tool = "ROB2", ...) {
     )
   ) +
     ggplot2::geom_point() +
-    ggplot2::geom_errorbarh(height = 0.2) +
+    ggplot2::geom_errorbar(orientation = "y", width = 0.2) +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed") +
     ggplot2::theme_bw()
   plotly::subplot(

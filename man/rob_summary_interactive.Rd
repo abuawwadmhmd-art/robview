@@ -22,7 +22,7 @@ an interactive version with hover tooltips and zoom. Requires the
 \pkg{plotly} package.
 }
 \examples{
-\dontrun{
-rob_summary_interactive(data_rob2, tool = "ROB2")
+if (requireNamespace("plotly", quietly = TRUE)) {
+  rob_summary_interactive(data_rob2, tool = "ROB2", quiet = TRUE)
 }
 }

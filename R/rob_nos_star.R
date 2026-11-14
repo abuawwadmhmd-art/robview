@@ -3,8 +3,8 @@
 #' Produces a three-panel publication figure for NOS assessments:
 #' \enumerate{
 #'   \item \strong{Study panel} -- study labels with percentage score.
-#'   \item \strong{Forest panel} -- normalised score bar (optionally with
-#'         95 \% CI band for illustrative purposes).
+#'   \item \strong{Forest panel} -- score bar, optionally with
+#'         user-supplied interval bars (see \code{add_ci}).
 #'   \item \strong{Star grid panel} -- filled * stars (earned) and hollow *
 #'         stars (unearned) per domain, coloured by domain maximum.
 #' }
@@ -21,11 +21,12 @@
 #'   \code{"NOS-CrossSectional"}.
 #' @param show_empty Logical. Show hollow * for unearned stars. Default
 #'   \code{TRUE}.
-#' @param add_ci Logical. Add a +/-CI band on the forest panel for illustrative
-#'   purposes. Default \code{FALSE}. If your data has columns \code{CI_lower}
-#'   and \code{CI_upper} (0-1 scale) they will be used; otherwise a random
-#'   band is generated with \code{seed}.
-#' @param seed Integer seed for reproducible random CI. Default \code{42}.
+#' @param add_ci Logical. Draw interval bars on the score panel. Default
+#'   \code{FALSE}. If \code{TRUE}, \code{data} must contain numeric columns
+#'   \code{CI_lower} and \code{CI_upper} giving the interval on the
+#'   normalised 0-1 scale (total score divided by the maximum score). No
+#'   intervals are invented when these columns are absent; an error is
+#'   raised instead.
 #' @param star_colour Colour of filled stars. Default \code{"goldenrod"}.
 #' @param empty_colour Colour of empty stars. Default \code{"#d0d0d0"}.
 #' @param bar_colour  Colour of forest plot bars. Default \code{"steelblue"}.
@@ -41,7 +42,6 @@ rob_nos_star <- function(data,
                          tool        = "NOS-Cohort",
                          show_empty  = TRUE,
                          add_ci      = FALSE,
-                         seed        = 42L,
                          star_colour = "goldenrod",
                          empty_colour = "#d0d0d0",
                          bar_colour  = "steelblue",
@@ -87,14 +87,18 @@ rob_nos_star <- function(data,
   data <- data[order(data$NormScore), ]
   data$Label <- factor(data$Label, levels = data$Label)
 
-  # -- Optional CI ------------------------------------------------------------
+  # -- Optional CI (user-supplied only) -------------------------------------
   has_ci_cols <- all(c("CI_lower", "CI_upper") %in% names(data))
-  if (add_ci && !has_ci_cols) {
-    set.seed(seed)
-    err <- stats::runif(nrow(data), 0.25, 0.55)
-    data$CI_lower <- pmax(data$NormScore - err / max_total, 0)
-    data$CI_upper <- pmin(data$NormScore + err / max_total, 1)
-    has_ci_cols <- TRUE
+  if (add_ci) {
+    if (!has_ci_cols) {
+      cli::cli_abort(c(
+        "{.code add_ci = TRUE} requires columns {.field CI_lower} and {.field CI_upper}.",
+        "i" = "Supply intervals on the normalised 0-1 scale (score / {max_total})."
+      ))
+    }
+    if (!is.numeric(data$CI_lower) || !is.numeric(data$CI_upper)) {
+      cli::cli_abort("{.field CI_lower} and {.field CI_upper} must be numeric.")
+    }
   }
 
   # -- Long format for star grid ----------------------------------------------
@@ -148,10 +152,11 @@ rob_nos_star <- function(data,
 
   if (add_ci && has_ci_cols) {
     p_forest <- p_forest +
-      ggplot2::geom_errorbarh(
+      ggplot2::geom_errorbar(
         ggplot2::aes(xmin = .data$CI_lower * max_bar,
                      xmax = .data$CI_upper * max_bar),
-        height  = 0.25,
+        orientation = "y",
+        width   = 0.25,
         colour  = "grey50"
       )
   }

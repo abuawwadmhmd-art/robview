@@ -70,7 +70,7 @@ rob_summary <- function(data,
 
   all_j <- unique(unlist(lapply(dom_cols, function(d) data[[d]])))
   all_j <- all_j[!is.na(all_j)]
-  colours <- .resolve_colours(colour, all_j)
+  colours <- .resolve_colours(colour, all_j, tool = tool)
 
   # determine judgement order from tool template
   j_order <- tmpl$judgements
@@ -143,7 +143,8 @@ rob_summary <- function(data,
       plot.margin      = ggplot2::margin(6, 12, 6, 6)
     ) +
     ggplot2::guides(
-      fill = ggplot2::guide_legend(nrow = 1, override.aes = list(size = 4))
+      fill = ggplot2::guide_legend(nrow = .legend_rows(j_order), byrow = TRUE,
+                                   override.aes = list(size = 4))
     )
 
   if (!quiet) cli::cli_inform(c(

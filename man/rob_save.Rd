@@ -10,8 +10,9 @@ rob_save(plot, filename, width = 9, height = 6, dpi = 300L, bg = "white", ...)
 \item{plot}{A \code{ggplot} or \code{patchwork} object.}
 
 \item{filename}{Character. Output file path. The file extension determines
-the format: \code{.png}, \code{.jpg}/\code{.jpeg}, \code{.svg}, or
-\code{.pdf}.}
+the format: \code{.png}, \code{.jpg}/\code{.jpeg}, \code{.tiff},
+\code{.svg} (requires the \pkg{svglite} package), \code{.pdf}, or
+\code{.eps}.}
 
 \item{width}{Numeric. Width in inches. Default \code{9}.}
 
@@ -28,13 +29,12 @@ Invisibly returns \code{filename}.
 }
 \description{
 Saves any \pkg{ggplot2} or \pkg{patchwork} object produced by
-\pkg{robview} to PNG, JPEG, SVG, or PDF. For Word (\code{.docx}) and
-PDF reports see \code{\link{rob_report}}.
+\pkg{robview} to PNG, JPEG, TIFF, SVG, PDF, or EPS. For Word
+(\code{.docx}) and PDF reports see \code{\link{rob_report}}.
 }
 \examples{
-\dontrun{
-p <- rob_summary(data_rob2, tool = "ROB2")
-rob_save(p, "rob_summary.png")
-rob_save(p, "rob_summary.jpg", width = 10, height = 5)
-}
+p <- rob_summary(data_rob2, tool = "ROB2", quiet = TRUE)
+out_png <- tempfile(fileext = ".png")
+rob_save(p, out_png, width = 6, height = 4, dpi = 72)
+unlink(out_png)
 }

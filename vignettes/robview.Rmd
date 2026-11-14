@@ -11,7 +11,9 @@ vignette: >
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment  = "#>",
-  eval     = FALSE
+  fig.width  = 7,
+  fig.height = 4.5,
+  dpi        = 72
 )
 ```
 
@@ -26,7 +28,8 @@ comprehensive range of evidence-synthesis assessment tools. It is a
 ground-up redesign of the original
 [robvis](https://github.com/mcguinlu/robvis) package
 (McGuinness & Higgins, 2021; doi:10.1002/jrsm.1411),
-fixing all known bugs and adding support for seven new tools, interactive
+fixing a number of its reported issues and adding support for seven new
+tools, interactive
 plots, NOS star plots, paired forest + ROB plots, and Word/PDF report export.
 
 ### Supported tools
@@ -104,9 +107,11 @@ rob_traffic_light(data_rob2, tool = "ROB2", label = TRUE, psize = 9)
 
 ## 4  Working with ROBINS-I
 
-robview uses the **corrected November 2024 domain ordering**
-(D2 = Selection of participants; D3 = Classification of interventions),
-fixing issue #156 in the original package.
+robview uses the **ROBINS-I Version 2 (November 2024) domain order**
+(D2 = Classification of interventions; D3 = Selection of participants;
+these were D3 and D2 in the 2016 tool), addressing issue #156 in the
+original package. ROBINS-I has no "High" level: judgements run
+Low < Moderate < Serious < Critical.
 
 ```{r robins-i}
 data_robins_i <- rob_example_data("data_robins_i")
@@ -139,10 +144,17 @@ data_nos_cohort <- rob_example_data("data_nos_cohort")
 rob_nos_star(data_nos_cohort, tool = "NOS-Cohort")
 ```
 
-With optional CI bands (randomly generated here for illustration):
+If you have intervals for the normalised score (0-1 scale, i.e. total
+stars divided by 9), add them as `CI_lower` / `CI_upper` columns and set
+`add_ci = TRUE`. robview never invents intervals; the values below are
+placeholders for illustration only.
 
 ```{r nos-star-ci}
-rob_nos_star(data_nos_cohort, tool = "NOS-Cohort", add_ci = TRUE, seed = 42)
+nos_ci <- data_nos_cohort
+score  <- (nos_ci$Selection + nos_ci$Comparability + nos_ci$Outcome) / 9
+nos_ci$CI_lower <- pmax(score - 0.1, 0)
+nos_ci$CI_upper <- pmin(score + 0.1, 1)
+rob_nos_star(nos_ci, tool = "NOS-Cohort", add_ci = TRUE)
 ```
 
 Case-control variant:
@@ -164,7 +176,11 @@ rob_forest(data_rob2_forest, tool = "ROB2", null_value = 0)
 For odds ratios / risk ratios, use `log_scale = TRUE` and `null_value = 1`:
 
 ```{r forest-or}
-rob_forest(my_or_data, tool = "ROB2", null_value = 1, log_scale = TRUE)
+or_data <- data_rob2_forest
+or_data[c("Effect", "CI_lower", "CI_upper")] <-
+  exp(or_data[c("Effect", "CI_lower", "CI_upper")])
+rob_forest(or_data, tool = "ROB2", null_value = 1, log_scale = TRUE,
+           effect_label = "Odds ratio (95% CI)")
 ```
 
 ---
@@ -193,7 +209,7 @@ rob_summary(data_grade, tool = "GRADE", overall = TRUE)
 Interactive versions require the **plotly** package. They wrap the
 static plots with hover tooltips and zoom.
 
-```{r interactive}
+```{r interactive, eval = FALSE}
 # install.packages("plotly")
 rob_summary_interactive(data_rob2, tool = "ROB2")
 rob_traffic_light_interactive(data_rob2, tool = "ROB2")
@@ -207,19 +223,22 @@ rob_traffic_light_interactive(data_rob2, tool = "ROB2")
 
 ```{r save-png}
 p <- rob_summary(data_rob2, tool = "ROB2")
-rob_save(p, "rob_summary.png", width = 9, height = 5, dpi = 300)
-rob_save(p, "rob_summary.jpg", width = 9, height = 5, dpi = 300)
+# Write to a temporary location here; use your own path in practice.
+out_png <- tempfile(fileext = ".png")
+out_jpg <- tempfile(fileext = ".jpg")
+rob_save(p, out_png, width = 9, height = 5, dpi = 300)
+rob_save(p, out_jpg, width = 9, height = 5, dpi = 300)
 ```
 
 ### Word report
 
 Requires **officer** and **flextable**:
 
-```{r report-docx}
+```{r report-docx, eval = FALSE}
 rob_report(
   data        = data_rob2,
   tool        = "ROB2",
-  output_file = "rob_assessment.docx",
+  output_file = file.path(tempdir(), "rob_assessment.docx"),
   title       = "Risk-of-Bias Assessment",
   author      = "Reviewer Name",
   overall     = TRUE
@@ -230,11 +249,11 @@ rob_report(
 
 Requires **rmarkdown** (and a LaTeX distribution):
 
-```{r report-pdf}
+```{r report-pdf, eval = FALSE}
 rob_report(
   data        = data_rob2,
   tool        = "ROB2",
-  output_file = "rob_assessment.pdf",
+  output_file = file.path(tempdir(), "rob_assessment.pdf"),
   title       = "Risk-of-Bias Assessment"
 )
 ```
@@ -243,7 +262,7 @@ rob_report(
 
 ## 11  Importing data
 
-```{r import}
+```{r import, eval = FALSE}
 # From Excel (requires readxl)
 library(readxl)
 my_data <- read_excel("rob_assessments.xlsx")
@@ -278,6 +297,19 @@ rob_traffic_light(custom, tool = "Generic", overall = TRUE)
 
 ---
 
+## 13  Shiny app
+
+Everything above is also available without writing code. The app lets you
+upload a CSV or Excel file (or load an example), edit the table in the
+browser, preview each plot type, and download figures or a Word/PDF report.
+
+```{r app, eval = FALSE}
+# install.packages(c("shiny", "bslib", "DT", "shinycssloaders"))
+rob_app()
+```
+
+---
+
 ## Bug fixes vs robvis
 
 | Issue | robvis | robview fix |
@@ -286,7 +318,7 @@ rob_traffic_light(custom, tool = "Generic", overall = TRUE)
 | Colour aesthetic mismatch (#131) | Open | `scale_colour_manual(guide="none")` added |
 | `"Serious"` not rendered (#151) | Open | Retained in all palettes |
 | Single-study crash (#164) | Open | Factor levels handled for n=1 |
-| ROBINS-I domain order wrong (#156) | Open | Corrected to Nov 2024 revision |
+| ROBINS-I domain order (#156) | Open | Version 2 (Nov 2024) order: D2 Classification, D3 Selection |
 | Study labels vertical (#81) | Closed | `axis.text.y` always `angle=0` |
 | Caption overlaps legend (#148) | Open | `margin(t=8)` on caption |
 | QUADAS-2 applicability missing | Open | Full A1-A3 support added |

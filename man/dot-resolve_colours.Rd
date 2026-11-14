@@ -4,12 +4,15 @@
 \alias{.resolve_colours}
 \title{Resolve colour palette to a named vector}
 \usage{
-.resolve_colours(colour, judgements)
+.resolve_colours(colour, judgements, tool = NULL)
 }
 \arguments{
 \item{colour}{"cochrane", "colourblind", or user hex vector}
 
 \item{judgements}{character vector of unique judgement levels in data}
+
+\item{tool}{optional tool name; \code{"GRADE"} uses certainty colours
+(High = best) instead of risk-of-bias colours (High = worst)}
 }
 \value{
 named character vector of colours

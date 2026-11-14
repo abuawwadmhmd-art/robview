@@ -1,8 +1,8 @@
-"Study","D1: Confounding","D2: Selection of participants","D3: Classification of exposures","D4: Deviations from intended exposures","D5: Missing data","D6: Measurement of outcomes","D7: Selection of reported results","Overall","Weight"
-"Study 1","Low","Low","Low","Low","Low","Low","Low","Low",11.0
-"Study 2","Moderate","Low","Low","Low","Moderate","Low","Low","Moderate",10.5
-"Study 3","Low","Moderate","Low","Low","Low","Moderate","Low","Moderate",12.0
-"Study 4","Low","Low","Moderate","Low","Low","Low","Moderate","Moderate",9.0
-"Study 5","Critical","Serious","Serious","Serious","Critical","Serious","Serious","Critical",5.5
-"Study 6","Serious","Low","Low","Moderate","Low","Low","Low","Serious",14.0
+"Study","D1: Confounding","D2: Measurement of the exposure","D3: Selection of participants","D4: Post-exposure interventions","D5: Missing data","D6: Measurement of the outcome","D7: Selection of the reported result","Overall","Weight"
+"Study 1","Low","Low","Low","Low","Low","Low","Low","Low",11
+"Study 2","Some concerns","Low","Low","Low","Some concerns","Low","Low","Some concerns",10.5
+"Study 3","Low","Low","Some concerns","Low","Low","Some concerns","Low","Some concerns",12
+"Study 4","Low","Some concerns","Low","Low","Low","Low","Some concerns","Some concerns",9
+"Study 5","Very high","High","High","High","Very high","High","High","Very high",5.5
+"Study 6","High","Low","Low","Some concerns","Low","Low","Low","High",14
 "Study 7","Low","Low","Low","Low","Low","Low","Low","Low",13.5

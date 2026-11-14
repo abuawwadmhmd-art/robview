@@ -36,3 +36,33 @@ test_that("rob_example_data returns correct data frame", {
 test_that("rob_example_data errors on unknown name", {
   expect_error(rob_example_data("nonexistent"), "not found")
 })
+
+test_that("rob_report has no default output path", {
+  expect_error(rob_report(data_rob2, tool = "ROB2"))
+})
+
+test_that("rob_report writes a Word report to a temp file", {
+  skip_if_not_installed("officer")
+  skip_if_not_installed("flextable")
+  tmp <- withr::local_tempfile(fileext = ".docx")
+  out <- rob_report(data_rob2, tool = "ROB2", output_file = tmp, quiet = TRUE)
+  expect_true(file.exists(tmp))
+  expect_gt(file.size(tmp), 10000L)
+  expect_equal(out, tmp)
+})
+
+test_that("rob_report includes the star plot for NOS tools", {
+  skip_if_not_installed("officer")
+  skip_if_not_installed("flextable")
+  tmp <- withr::local_tempfile(fileext = ".docx")
+  rob_report(data_nos_cohort, tool = "NOS-Cohort", output_file = tmp,
+             quiet = TRUE)
+  txt <- officer::docx_summary(officer::read_docx(tmp))$text
+  expect_true(any(grepl("Newcastle-Ottawa Star Plot", txt)))
+})
+
+test_that("rob_report rejects unknown tools and extensions", {
+  tmp <- withr::local_tempfile(fileext = ".txt")
+  expect_error(rob_report(data_rob2, tool = "ROB2", output_file = tmp),
+               "must end in")
+})

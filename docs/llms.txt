@@ -1,0 +1,230 @@
+# robview
+
+**robview** produces publication-quality risk-of-bias visualizations for
+a comprehensive range of systematic review assessment tools. It is a
+ground-up redesign of the [robvis](https://github.com/mcguinlu/robvis)
+package (McGuinness & Higgins, 2021,
+[doi:10.1002/jrsm.1411](https://doi.org/10.1002/jrsm.1411)), fixing a
+number of its reported issues and adding seven new tools, interactive
+plots, NOS star plots, paired forest + ROB plots, Word/PDF report
+export, and a point-and-click Shiny app.
+
+Documentation: <https://abuawwadmhmd-art.github.io/robview/>
+
+------------------------------------------------------------------------
+
+## Supported tools
+
+| Tool | Reference |
+|----|----|
+| **RoB 2** | Sterne et al. (2019) |
+| **RoB 2 (Cluster)** | Eldridge et al. (2016) |
+| **ROBINS-I** | Sterne et al. (2016); Version 2 (Nov 2024) domain order |
+| **ROBINS-E** | Higgins et al. (2024); Low / Some concerns / High / Very high |
+| **QUADAS-2** | Whiting et al. (2011); includes applicability domains |
+| **QUADAS-C** | Cohen et al. (2022) |
+| **QUIPS** | Hayden et al. (2006) |
+| **ROBIS** new | Whiting et al. (2016) |
+| **PROBAST** new | Wolff et al. (2019) |
+| **NOS-Cohort** new | Wells et al. (2000) |
+| **NOS-CaseControl** new | Wells et al. (2000) |
+| **NOS-CrossSectional** new | Herzog et al. (2013) |
+| **GRADE** new | Guyatt et al. (2008) |
+| **Generic** | User-defined domains |
+
+------------------------------------------------------------------------
+
+## Installation
+
+``` r
+
+# Development version from GitHub
+# install.packages("remotes")
+remotes::install_github("abuawwadmhmd-art/robview")
+```
+
+------------------------------------------------------------------------
+
+## Quick start
+
+``` r
+
+library(robview)
+
+# List all supported tools
+rob_tools()
+
+# Load a bundled example dataset
+d <- rob_example_data("data_rob2")
+
+# Summary bar chart
+rob_summary(d, tool = "ROB2")
+
+# Traffic-light plot
+rob_traffic_light(d, tool = "ROB2")
+
+# NOS star plot
+d_nos <- rob_example_data("data_nos_cohort")
+rob_nos_star(d_nos, tool = "NOS-Cohort")
+
+# Paired forest + ROB plot
+d_forest <- rob_example_data("data_rob2_forest")
+rob_forest(d_forest, tool = "ROB2", null_value = 0)
+
+# Interactive versions (requires plotly)
+rob_summary_interactive(d, tool = "ROB2")
+
+# Save to file
+p <- rob_summary(d, tool = "ROB2")
+rob_save(p, "rob_summary.png", width = 9, height = 5)
+
+# Word or PDF report
+rob_report(d, tool = "ROB2", output_file = "report.docx",
+           title = "My ROB Assessment")
+```
+
+------------------------------------------------------------------------
+
+## Shiny app
+
+No code needed: upload a CSV or Excel file (or load an example), edit
+the table in the browser, preview every plot type, and download figures
+or a Word/PDF report.
+
+``` r
+
+# install.packages(c("shiny", "bslib", "DT", "shinycssloaders"))
+robview::rob_app()
+```
+
+------------------------------------------------------------------------
+
+## Bug fixes relative to robvis
+
+| \# | Issue | Status in robvis | Fix in robview |
+|----|----|----|----|
+| \#131 | \>8 domains truncated silently | Open | Dynamic column slicing |
+| \#131 | Colour aesthetic mismatch with custom palettes | Open | `scale_colour_manual` added |
+| \#151 | “Serious” judgement not rendered | Open | Retained in all palettes |
+| \#164 | Single-study crash | Open | Factor levels handled for n=1 |
+| \#156 | ROBINS-I domain order (Version 2, Nov 2024) | Open | D2 Classification, D3 Selection |
+| \#148 | Caption overlaps legend | Open | `margin(t=8)` on caption |
+| \#81 | Study labels rendered vertically | Closed | `angle=0` enforced |
+| – | QUADAS-2 applicability domains missing | Open | Full A1-A3 support |
+
+------------------------------------------------------------------------
+
+## Citation
+
+``` r
+
+citation("robview")
+```
+
+If you use robview, please also cite the original robvis paper:
+
+> McGuinness LA, Higgins JPT. Risk-of-bias VISualization (robvis): An R
+> package and Shiny web app for visualizing risk-of-bias assessments.
+> *Research Synthesis Methods*. 2021;12(1):55-61.
+> [doi:10.1002/jrsm.1411](https://doi.org/10.1002/jrsm.1411)
+
+------------------------------------------------------------------------
+
+## Author
+
+**Mohammad T. Abuawwad**\
+Data Science Department, Princess Sumaya University of Technology
+(PSUT)\
+ORCID: [0000-0002-2703-0942](https://orcid.org/0000-0002-2703-0942)
+
+------------------------------------------------------------------------
+
+## License
+
+MIT © Mohammad T. Abuawwad
+
+# Package index
+
+## Static plots
+
+Publication-quality ggplot2 figures.
+
+- [`rob_traffic_light()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_traffic_light.md)
+  : Risk-of-bias traffic-light plot
+- [`rob_summary()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_summary.md)
+  : Risk-of-bias summary bar chart
+- [`rob_nos_star()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_nos_star.md)
+  : Newcastle-Ottawa Scale star plot
+- [`rob_forest()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_forest.md)
+  : Paired forest plot with risk-of-bias symbols
+
+## Interactive plots
+
+plotly versions with hover tooltips and zoom.
+
+- [`rob_summary_interactive()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_summary_interactive.md)
+  : Interactive risk-of-bias summary bar chart
+- [`rob_traffic_light_interactive()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_traffic_light_interactive.md)
+  : Interactive risk-of-bias traffic-light plot
+- [`rob_forest_interactive()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_forest_interactive.md)
+  : Interactive paired forest + ROB plot
+
+## Export
+
+Save figures and build Word or PDF reports.
+
+- [`rob_save()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_save.md)
+  : Save a robview plot to file
+- [`rob_report()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_report.md)
+  : Generate a Word or PDF risk-of-bias report
+
+## Shiny app
+
+- [`rob_app()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_app.md)
+  : Launch the robview Shiny app
+
+## Tools and example data
+
+- [`rob_tools()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_tools.md)
+  : List all supported risk-of-bias assessment tools
+- [`rob_example_data()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_example_data.md)
+  : Load a robview example dataset from the bundled CSV files
+- [`data_grade`](https://abuawwadmhmd-art.github.io/robview/reference/data_grade.md)
+  : Example GRADE dataset
+- [`data_nos_cc`](https://abuawwadmhmd-art.github.io/robview/reference/data_nos_cc.md)
+  : Example NOS Case-Control dataset (star counts)
+- [`data_nos_cohort`](https://abuawwadmhmd-art.github.io/robview/reference/data_nos_cohort.md)
+  : Example NOS Cohort dataset (star counts)
+- [`data_nos_cs`](https://abuawwadmhmd-art.github.io/robview/reference/data_nos_cs.md)
+  : Example NOS Cross-Sectional dataset (star counts)
+- [`data_probast`](https://abuawwadmhmd-art.github.io/robview/reference/data_probast.md)
+  : Example PROBAST dataset
+- [`data_quadas2`](https://abuawwadmhmd-art.github.io/robview/reference/data_quadas2.md)
+  : Example QUADAS-2 dataset
+- [`data_quadas_c`](https://abuawwadmhmd-art.github.io/robview/reference/data_quadas_c.md)
+  : Example QUADAS-C dataset
+- [`data_quips`](https://abuawwadmhmd-art.github.io/robview/reference/data_quips.md)
+  : Example QUIPS dataset
+- [`data_rob2`](https://abuawwadmhmd-art.github.io/robview/reference/data_rob2.md)
+  : Example ROB 2 dataset
+- [`data_rob2_forest`](https://abuawwadmhmd-art.github.io/robview/reference/data_rob2_forest.md)
+  : Example forest plot dataset (ROB2)
+- [`data_robins_e`](https://abuawwadmhmd-art.github.io/robview/reference/data_robins_e.md)
+  : Example ROBINS-E dataset
+- [`data_robins_i`](https://abuawwadmhmd-art.github.io/robview/reference/data_robins_i.md)
+  : Example ROBINS-I dataset
+- [`data_robis`](https://abuawwadmhmd-art.github.io/robview/reference/data_robis.md)
+  : Example ROBIS dataset
+
+## Package
+
+- [`robview`](https://abuawwadmhmd-art.github.io/robview/reference/robview-package.md)
+  [`robview-package`](https://abuawwadmhmd-art.github.io/robview/reference/robview-package.md)
+  : robview: Comprehensive Visualization of Risk-of-Bias Assessments
+
+# Articles
+
+### All vignettes
+
+- [Getting started with
+  robview](https://abuawwadmhmd-art.github.io/robview/articles/robview.md):

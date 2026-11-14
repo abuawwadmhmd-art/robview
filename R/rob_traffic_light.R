@@ -68,7 +68,7 @@ rob_traffic_light <- function(data,
   df_long$Study <- factor(df_long$Study, levels = study_levels)
 
   # -- 4. Colours & shapes ------------------------------------------------------
-  colours   <- .resolve_colours(colour, all_j)
+  colours   <- .resolve_colours(colour, all_j, tool = tool)
   fill_cols <- colours[j_order]
   fill_cols[is.na(fill_cols)] <- "#A8A8A8"
   names(fill_cols) <- j_order
@@ -100,7 +100,7 @@ rob_traffic_light <- function(data,
       drop   = FALSE,
       guide  = "none"
     ) +
-    ggplot2::scale_x_discrete(position = "top") +
+    ggplot2::scale_x_discrete(position = "top", labels = .wrap_labels) +
     ggplot2::labs(
       x       = NULL,
       y       = NULL,
@@ -113,9 +113,11 @@ rob_traffic_light <- function(data,
       # Fix for issue #148: prevent caption/legend overlap
       plot.caption       = ggplot2::element_text(colour = "grey50", size = 7,
                                                   margin = ggplot2::margin(t = 8)),
-      axis.text.x        = ggplot2::element_text(
-        angle  = 20,
+      # Domain labels sit above the panel, angled up and to the right
+      axis.text.x.top    = ggplot2::element_text(
+        angle  = 45,
         hjust  = 0,
+        vjust  = 0,
         size   = 9,
         face   = "bold"
       ),
@@ -123,11 +125,13 @@ rob_traffic_light <- function(data,
       axis.text.y        = ggplot2::element_text(size = 9, angle = 0, hjust = 1),
       panel.grid.major   = ggplot2::element_line(colour = "grey90"),
       panel.grid.minor   = ggplot2::element_blank(),
-      plot.margin        = ggplot2::margin(6, 12, 6, 6)
+      # right margin sized so the angled last column label is not clipped
+      plot.margin        = ggplot2::margin(6, .label_overhang(dom_cols, 9), 6, 6)
     ) +
     ggplot2::guides(
       fill = ggplot2::guide_legend(
-        nrow          = 1,
+        nrow          = .legend_rows(j_order),
+        byrow         = TRUE,
         override.aes  = list(size = 5, stroke = 0.4)
       )
     )
@@ -193,6 +197,9 @@ rob_traffic_light <- function(data,
     x == "Fair"           ~ "F",
     x == "Poor"           ~ "P",
     x == "Very low"       ~ "VL",
+    x == "Very high"      ~ "VH",
+    x == "Not serious"    ~ "NS",
+    x == "Very serious"   ~ "VS",
     TRUE                  ~ substr(x, 1, 2)
   )
 }
@@ -211,5 +218,38 @@ rob_traffic_light <- function(data,
 .tool_caption <- function(tool) {
   tmpl <- .rv_tools[[tool]]
   if (is.na(tmpl$citation)) return(NULL)
-  paste0(tmpl$full_name, ". ", tmpl$citation)
+  # wrap so long citations are not clipped at the plot edge
+  paste(strwrap(paste0(tmpl$full_name, ". ", tmpl$citation), width = 100),
+        collapse = "
+")
+}
+
+# Wrap long domain names onto two or more lines so angled column labels
+# stay compact.
+#' @keywords internal
+.wrap_labels <- function(x, width = 22) {
+  vapply(
+    strwrap(as.character(x), width = width, simplify = FALSE),
+    paste, character(1L), collapse = "
+"
+  )
+}
+
+# Approximate horizontal space (in points) that the 45-degree label of the
+# last column needs to the right of the panel.
+#' @keywords internal
+.label_overhang <- function(labels, size = 9) {
+  if (length(labels) == 0L) return(12)
+  lines <- strsplit(.wrap_labels(labels[length(labels)]), "
+", fixed = TRUE)[[1]]
+  chars <- max(nchar(lines))
+  # bold text is roughly 0.58 em wide per character; cos(45 deg) = 0.71
+  max(12, min(200, chars * size * 0.58 * 0.71 + length(lines) * size * 0.9))
+}
+
+# One legend row for up to five levels, two rows beyond that, so the
+# legend never runs off the side of the figure.
+#' @keywords internal
+.legend_rows <- function(levels) {
+  if (length(levels) > 5L) 2L else 1L
 }

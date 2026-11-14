@@ -75,9 +75,9 @@ rob_forest <- function(data,
     ggplot2::aes(y = .data$Study, x = .data$Effect)) +
     ggplot2::geom_vline(xintercept = null_value, linetype = "dashed",
       colour = "grey40", linewidth = 0.5) +
-    ggplot2::geom_errorbarh(
+    ggplot2::geom_errorbar(
       ggplot2::aes(xmin = .data$CI_lower, xmax = .data$CI_upper),
-      height = 0.25, colour = "black", linewidth = 0.5) +
+      orientation = "y", width = 0.25, colour = "black", linewidth = 0.5) +
     ggplot2::geom_point(size = pt_size, shape = 18, colour = "black") +
     xscale +
     ggplot2::labs(x = effect_label, y = NULL) +
@@ -103,7 +103,7 @@ rob_forest <- function(data,
   df_long$Judgement <- factor(df_long$Judgement, levels = j_order)
   df_long$Domain    <- factor(df_long$Domain,    levels = dom_cols)
 
-  colours   <- .resolve_colours(colour, all_j)
+  colours   <- .resolve_colours(colour, all_j, tool = tool)
   fill_cols <- colours[j_order]
   fill_cols[is.na(fill_cols)] <- "#A8A8A8"
   names(fill_cols) <- j_order
@@ -114,17 +114,18 @@ rob_forest <- function(data,
     ggplot2::geom_point(shape = 21, size = psize, stroke = 0.4) +
     ggplot2::scale_fill_manual(values = fill_cols, drop = FALSE, name = "Judgement") +
     ggplot2::scale_colour_manual(values = fill_cols, drop = FALSE, guide = "none") +
-    ggplot2::scale_x_discrete(position = "top") +
+    ggplot2::scale_x_discrete(position = "top", labels = .wrap_labels) +
     ggplot2::labs(x = NULL, y = NULL) +
     ggplot2::theme_minimal(base_size = 10) +
     ggplot2::theme(
       axis.text.y     = ggplot2::element_blank(),
-      axis.text.x     = ggplot2::element_text(angle = 25, hjust = 0, size = 8, face = "bold"),
+      axis.text.x.top = ggplot2::element_text(angle = 45, hjust = 0, vjust = 0,
+                                              size = 8, face = "bold"),
       panel.grid      = ggplot2::element_line(colour = "grey92"),
       legend.position = "bottom",
-      plot.margin     = ggplot2::margin(6, 8, 6, 4)) +
+      plot.margin     = ggplot2::margin(6, .label_overhang(dom_cols, 8), 6, 4)) +
     ggplot2::guides(fill = ggplot2::guide_legend(
-      nrow = 1, override.aes = list(size = 4, stroke = 0.3)))
+      nrow = .legend_rows(j_order), byrow = TRUE, override.aes = list(size = 4, stroke = 0.3)))
 
   rob_width <- 0.18 * length(dom_cols)
   combined  <- patchwork::wrap_plots(p_forest, p_rob, ncol = 2,

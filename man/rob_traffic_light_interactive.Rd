@@ -20,7 +20,7 @@ A \code{plotly} object.
 Wraps \code{\link{rob_traffic_light}} in \code{plotly::ggplotly()}.
 }
 \examples{
-\dontrun{
-rob_traffic_light_interactive(data_rob2, tool = "ROB2")
+if (requireNamespace("plotly", quietly = TRUE)) {
+  rob_traffic_light_interactive(data_rob2, tool = "ROB2", quiet = TRUE)
 }
 }

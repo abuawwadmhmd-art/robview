@@ -12,6 +12,10 @@ A data frame with 6 rows and 8 columns (Outcome + 5 domains +
 data(data_grade)
 }
 \description{
-Certainty-of-evidence assessments for 6 outcomes using GRADE.
+Certainty-of-evidence assessments for 6 hypothetical outcomes using
+GRADE. The five domain columns rate the seriousness of the concern
+(\code{"Not serious"}, \code{"Serious"}, \code{"Very serious"}); the
+\code{Overall} column gives the resulting certainty (\code{"High"},
+\code{"Moderate"}, \code{"Low"}, \code{"Very low"}).
 }
 \keyword{datasets}

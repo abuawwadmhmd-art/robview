@@ -21,7 +21,7 @@ The app allows you to upload or enter risk-of-bias data, edit it inline,
 generate publication-quality plots, and export figures or reports.
 }
 \examples{
-\dontrun{
-rob_app()
+if (interactive()) {
+  rob_app()
 }
 }

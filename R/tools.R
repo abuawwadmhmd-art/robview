@@ -5,41 +5,66 @@
 utils::globalVariables(".data")
 
 # -- Colour palettes -----------------------------------------------------------
+# Every level that can appear together in one tool has its own colour.
+# "Some concerns"/"Moderate" (second level) and "Critical"/"Very high" (top
+# level) are synonyms across tools and deliberately share a colour.
 
 #' @keywords internal
 .rv_colours <- list(
   cochrane = c(
-    # RoB / ROBINS / QUADAS / QUIPS / ROBIS / PROBAST
     "Low"            = "#02A696",
     "Some concerns"  = "#E2DF07",
-    "Moderate"       = "#E07B39",   # ROBINS-I/E mid level
+    "Moderate"       = "#E2DF07",
     "Serious"        = "#E07B39",
     "High"           = "#D61C27",
     "Critical"       = "#820000",
+    "Very high"      = "#820000",   # ROBINS-E top level
     "Unclear"        = "#8B5CF6",
     "No information" = "#A8A8A8",
     "NI"             = "#A8A8A8",
-    # GRADE (certainty descending -- High is BEST here)
     "Very low"       = "#D61C27",
     # NOS qualitative
     "Poor"           = "#D61C27",
     "Fair"           = "#E2DF07",
     "Good"           = "#02A696"
   ),
+  # Okabe-Ito based: blue (good) to vermillion/brown (bad), no red-green pair
   colourblind = c(
-    "Low"            = "#1A9641",
-    "Some concerns"  = "#FDAE61",
-    "Moderate"       = "#F46D43",
-    "Serious"        = "#F46D43",
-    "High"           = "#D7191C",
-    "Critical"       = "#7B0000",
-    "Unclear"        = "#7B2D8B",
+    "Low"            = "#0072B2",
+    "Some concerns"  = "#F0E442",
+    "Moderate"       = "#F0E442",
+    "Serious"        = "#E69F00",
+    "High"           = "#D55E00",
+    "Critical"       = "#662506",
+    "Very high"      = "#662506",
+    "Unclear"        = "#CC79A7",
     "No information" = "#B8B8B8",
     "NI"             = "#B8B8B8",
-    "Very low"       = "#D7191C",
-    "Poor"           = "#D7191C",
-    "Fair"           = "#FDAE61",
-    "Good"           = "#1A9641"
+    "Very low"       = "#D55E00",
+    "Poor"           = "#D55E00",
+    "Fair"           = "#F0E442",
+    "Good"           = "#0072B2"
+  )
+)
+
+# GRADE uses two scales. Overall certainty runs High > Moderate > Low >
+# Very low, where "High" is the BEST level, so the risk-of-bias colours
+# must be reversed. Each domain is rated by how serious the concern is
+# (Not serious / Serious / Very serious); these get lighter tints so the
+# two scales stay distinguishable in one legend.
+#' @keywords internal
+.rv_colours_grade <- list(
+  cochrane = c(
+    "High" = "#02A696", "Moderate" = "#E2DF07",
+    "Low"  = "#E07B39", "Very low" = "#D61C27",
+    "Not serious" = "#9ADBD3", "Serious" = "#F5C9A8",
+    "Very serious" = "#EE9CA1"
+  ),
+  colourblind = c(
+    "High" = "#0072B2", "Moderate" = "#F0E442",
+    "Low"  = "#E69F00", "Very low" = "#D55E00",
+    "Not serious" = "#99C7E0", "Serious" = "#F7D58F",
+    "Very serious" = "#E8A77A"
   )
 )
 
@@ -81,39 +106,47 @@ utils::globalVariables(".data")
     score_based = FALSE
   ),
 
-  # ROBINS-I with CORRECTED domain order (November 2024 revision, fixes issue #156)
+  # ROBINS-I Version 2 (November 2024) domain order (issue #156). V2 moved
+  # "Classification of interventions" up to D2 and "Selection of
+  # participants" down to D3 (they were D3 and D2 in the 2016 tool).
+  # A draft revision posted on 20 November 2025 drops the "Deviations"
+  # domain; it is not adopted here while it remains a draft.
   `ROBINS-I` = list(
     full_name   = "ROBINS-I: Risk Of Bias In Non-randomised Studies of Interventions",
-    citation    = "Sterne et al. (2016) <doi:10.1136/bmj.i4919>; revised domain order Nov 2024",
+    citation    = "Sterne et al. (2016) <doi:10.1136/bmj.i4919>; Version 2 domain order (Nov 2024)",
     domains     = c(
       "D1: Confounding",
-      "D2: Selection of participants",   # corrected: was D3 in pre-Nov-2024
-      "D3: Classification of interventions", # corrected: was D2 in pre-Nov-2024
+      "D2: Classification of interventions",
+      "D3: Selection of participants",
       "D4: Deviations from intended interventions",
       "D5: Missing data",
       "D6: Measurement of outcomes",
       "D7: Selection of reported results",
       "Overall"
     ),
-    judgements  = c("Low", "Moderate", "Serious", "High", "Critical", "No information"),
+    # ROBINS-I has no "High" level: Low < Moderate < Serious < Critical
+    judgements  = c("Low", "Moderate", "Serious", "Critical", "No information"),
     has_overall = TRUE,
     score_based = FALSE
   ),
 
+  # ROBINS-E (version 24 March 2024): domains and judgement scale from
+  # Table 1 and the text of Higgins et al. (2024), Environment International.
+  # Note the scale differs from ROBINS-I: Low / Some concerns / High / Very high.
   `ROBINS-E` = list(
-    full_name   = "ROBINS-E: Risk Of Bias In Non-randomised Studies of Exposures",
-    citation    = "Higgins et al. (2024) <doi:10.1136/bmj-2023-076024>",
+    full_name   = "ROBINS-E: Risk Of Bias In Non-randomized Studies - of Exposures",
+    citation    = "Higgins et al. (2024) <doi:10.1016/j.envint.2024.108602>",
     domains     = c(
       "D1: Confounding",
-      "D2: Selection of participants",
-      "D3: Classification of exposures",
-      "D4: Deviations from intended exposures",
+      "D2: Measurement of the exposure",
+      "D3: Selection of participants",
+      "D4: Post-exposure interventions",
       "D5: Missing data",
-      "D6: Measurement of outcomes",
-      "D7: Selection of reported results",
+      "D6: Measurement of the outcome",
+      "D7: Selection of the reported result",
       "Overall"
     ),
-    judgements  = c("Low", "Moderate", "Serious", "High", "Critical", "No information"),
+    judgements  = c("Low", "Some concerns", "High", "Very high", "No information"),
     has_overall = TRUE,
     score_based = FALSE
   ),
@@ -254,7 +287,9 @@ utils::globalVariables(".data")
       "Publication bias",
       "Overall"
     ),
-    judgements  = c("High", "Moderate", "Low", "Very low"),
+    # overall certainty levels, then domain-level concern ratings
+    judgements  = c("High", "Moderate", "Low", "Very low",
+                    "Not serious", "Serious", "Very serious"),
     has_overall = TRUE,
     score_based = FALSE
   ),
@@ -264,7 +299,8 @@ utils::globalVariables(".data")
     citation    = NA_character_,
     domains     = NULL,   # taken from column names at runtime
     judgements  = c("Low", "Some concerns", "Moderate", "Serious",
-                    "High", "Critical", "Unclear", "No information"),
+                    "High", "Very high", "Critical", "Unclear",
+                    "No information"),
     has_overall = TRUE,
     score_based = FALSE
   )
@@ -301,9 +337,11 @@ rob_tools <- function() {
 #' Resolve colour palette to a named vector
 #' @param colour "cochrane", "colourblind", or user hex vector
 #' @param judgements character vector of unique judgement levels in data
+#' @param tool optional tool name; \code{"GRADE"} uses certainty colours
+#'   (High = best) instead of risk-of-bias colours (High = worst)
 #' @return named character vector of colours
 #' @keywords internal
-.resolve_colours <- function(colour, judgements) {
+.resolve_colours <- function(colour, judgements, tool = NULL) {
   all_j  <- unique(judgements)
   ni_j   <- all_j[all_j %in% c("No information", "NI")]
   core_j <- all_j[!all_j %in% c("No information", "NI")]
@@ -311,6 +349,10 @@ rob_tools <- function() {
   if (is.character(colour) && length(colour) == 1L &&
       colour %in% names(.rv_colours)) {
     pal     <- .rv_colours[[colour]]
+    if (identical(tool, "GRADE")) {
+      grade <- .rv_colours_grade[[colour]]
+      pal   <- c(grade, pal[!names(pal) %in% names(grade)])
+    }
     matched <- pal[names(pal) %in% all_j]
     # ensure NI always gets grey even if not in palette list
     if (length(ni_j)) {
@@ -365,7 +407,10 @@ rob_tools <- function() {
     "good"             = "Good",
     "fair"             = "Fair",
     "poor"             = "Poor",
-    "very low"         = "Very low"
+    "very low"         = "Very low",
+    "very high"        = "Very high",
+    "not serious"      = "Not serious",
+    "very serious"     = "Very serious"
   )
   key   <- tolower(x)
   out   <- lookup[key]

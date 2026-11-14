@@ -20,7 +20,7 @@ A \code{plotly} object.
 Wraps \code{\link{rob_forest}} in \code{plotly::ggplotly()}.
 }
 \examples{
-\dontrun{
-rob_forest_interactive(data_rob2_forest, tool = "ROB2")
+if (requireNamespace("plotly", quietly = TRUE)) {
+  rob_forest_interactive(data_rob2_forest, tool = "ROB2", quiet = TRUE)
 }
 }

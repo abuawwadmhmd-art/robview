@@ -4,76 +4,58 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Getting started with robview • robview</title>
-<!-- jquery --><script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><!-- Bootstrap --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha256-bZLfwXAP04zRMK2BjiO8iu9pf4FbLqX6zitd+tIvLhE=" crossorigin="anonymous">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha256-nuL8/2cJ5NDSSwnKD8VqreErSWHtnEP9E7AySL+1ev4=" crossorigin="anonymous"></script><!-- bootstrap-toc --><link rel="stylesheet" href="../bootstrap-toc.css">
-<script src="../bootstrap-toc.js"></script><!-- Font Awesome icons --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css" integrity="sha256-mmgLkCYLUQbXn0B1SRqzHar6dCnv9oZFPEC1g1cwlkk=" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/v4-shims.min.css" integrity="sha256-wZjR52fzng1pJHwx4aV2AO3yyTOXrcDW7jBpJtTwVxw=" crossorigin="anonymous">
-<!-- clipboard.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><!-- headroom.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/headroom/0.11.0/headroom.min.js" integrity="sha256-AsUX4SJE1+yuDu5+mAVzJbuYNPHj/WroHuZ8Ir/CkE0=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/headroom/0.11.0/jQuery.headroom.min.js" integrity="sha256-ZX/yNShbjqsohH1k95liqY9Gd8uOiE1S4vZc+9KQ1K4=" crossorigin="anonymous"></script><!-- pkgdown --><link href="../pkgdown.css" rel="stylesheet">
-<script src="../pkgdown.js"></script><meta property="og:title" content="Getting started with robview">
-<!-- mathjax --><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js" integrity="sha256-nvJJv9wWKEm88qvoQl9ekL2J+k/RWIsaSScxxlsrv8k=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/config/TeX-AMS-MML_HTMLorMML.js" integrity="sha256-84DKXVJXs0/F8OTMzX4UR909+jtl4G7SPypPavF+GfA=" crossorigin="anonymous"></script><!--[if lt IE 9]>
-<script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-<script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-<![endif]-->
+<script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Getting started with robview">
 </head>
-<body data-spy="scroll" data-target="#toc">
+<body>
+    <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
-    <div class="container template-article">
-      <header><div class="navbar navbar-default navbar-fixed-top" role="navigation">
-  <div class="container">
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
-      <span class="navbar-brand">
-        <a class="navbar-link" href="../index.html">robview</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.1.0</span>
-      </span>
-    </div>
+    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <div id="navbar" class="navbar-collapse collapse">
-      <ul class="nav navbar-nav">
-<li>
-  <a href="../articles/robview.html">Get started</a>
-</li>
-<li>
-  <a href="../reference/index.html">Reference</a>
-</li>
-<li>
-  <a href="../news/index.html">Changelog</a>
-</li>
+    <a class="navbar-brand me-2" href="../index.html">robview</a>
+
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div id="navbar" class="collapse navbar-collapse ms-3">
+      <ul class="navbar-nav me-auto">
+<li class="active nav-item"><a class="nav-link" href="../articles/robview.html">Get started</a></li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
-<ul class="nav navbar-nav navbar-right">
-<li>
-  <a href="https://github.com/abuawwadmhmd-art/robview/" class="external-link">
-    <span class="fab fa-github fa-lg"></span>
-
-  </a>
-</li>
+<ul class="navbar-nav">
+<li class="nav-item"><form class="form-inline" role="search">
+ <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
+</form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/abuawwadmhmd-art/robview/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
-<!--/.nav-collapse -->
+
+
   </div>
-<!--/.container -->
-</div>
-<!--/.navbar -->
+</nav><div class="container template-article">
 
 
 
-      </header><div class="row">
-  <div class="col-md-9 contents">
-    <div class="page-header toc-ignore">
-      <h1 data-toc-skip>Getting started with robview</h1>
+
+<div class="row">
+  <main id="main" class="col-md-9"><div class="page-header">
+
+      <h1>Getting started with robview</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/abuawwadmhmd-art/robview/blob/HEAD/vignettes/robview.Rmd" class="external-link"><code>vignettes/robview.Rmd</code></a></small>
-      <div class="hidden name"><code>robview.Rmd</code></div>
-
+      <div class="d-none name"><code>robview.Rmd</code></div>
     </div>
 
     
@@ -84,14 +66,34 @@
 <p><strong>robview</strong> produces publication-quality risk-of-bias
 visualizations for a comprehensive range of evidence-synthesis
 assessment tools. It is a ground-up redesign of the original <a href="https://github.com/mcguinlu/robvis" class="external-link">robvis</a> package (McGuinness
-&amp; Higgins, 2021; <a href="doi:10.1002/jrsm.1411" class="uri">doi:10.1002/jrsm.1411</a>), fixing all known bugs and adding
-support for seven new tools, interactive plots, NOS star plots, paired
-forest + ROB plots, and Word/PDF report export.</p>
+&amp; Higgins, 2021; <a href="doi:10.1002/jrsm.1411" class="uri">doi:10.1002/jrsm.1411</a>), fixing a number of its reported
+issues and adding support for seven new tools, interactive plots, NOS
+star plots, paired forest + ROB plots, and Word/PDF report export.</p>
 <div class="section level3">
 <h3 id="supported-tools">Supported tools<a class="anchor" aria-label="anchor" href="#supported-tools"></a>
 </h3>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/rob_tools.html">rob_tools</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/rob_tools.html">rob_tools</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ── <span style="font-weight: bold;">Supported tools in </span><span style="color: #0000BB; font-weight: bold;">robview</span> ──</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; • <span style="font-weight: bold;">ROB2</span>: RoB 2: Revised tool for assessing risk of bias in randomised trials</span></span>
+<span><span class="co">#&gt; • <span style="font-weight: bold;">ROB2-Cluster</span>: RoB 2 for cluster-randomised trials</span></span>
+<span><span class="co">#&gt; • <span style="font-weight: bold;">ROBINS-I</span>: ROBINS-I: Risk Of Bias In Non-randomised Studies of Interventions</span></span>
+<span><span class="co">#&gt; • <span style="font-weight: bold;">ROBINS-E</span>: ROBINS-E: Risk Of Bias In Non-randomized Studies - of Exposures</span></span>
+<span><span class="co">#&gt; • <span style="font-weight: bold;">QUADAS-2</span>: QUADAS-2: Quality Assessment of Diagnostic Accuracy Studies</span></span>
+<span><span class="co">#&gt; • <span style="font-weight: bold;">QUADAS-C</span>: QUADAS-C: QUADAS-2 extension for comparative diagnostic accuracy</span></span>
+<span><span class="co">#&gt; studies</span></span>
+<span><span class="co">#&gt; • <span style="font-weight: bold;">QUIPS</span>: QUIPS: Quality In Prognosis Studies</span></span>
+<span><span class="co">#&gt; • <span style="font-weight: bold;">ROBIS</span>: ROBIS: Risk Of Bias In Systematic reviews</span></span>
+<span><span class="co">#&gt; • <span style="font-weight: bold;">PROBAST</span>: PROBAST: Prediction model Risk Of Bias ASsessment Tool</span></span>
+<span><span class="co">#&gt; • <span style="font-weight: bold;">NOS-Cohort</span>: Newcastle-Ottawa Scale for cohort studies</span></span>
+<span><span class="co">#&gt; • <span style="font-weight: bold;">NOS-CaseControl</span>: Newcastle-Ottawa Scale for case-control studies</span></span>
+<span><span class="co">#&gt; • <span style="font-weight: bold;">NOS-CrossSectional</span>: Newcastle-Ottawa Scale adapted for cross-sectional</span></span>
+<span><span class="co">#&gt; studies</span></span>
+<span><span class="co">#&gt; • <span style="font-weight: bold;">GRADE</span>: GRADE: Grading of Recommendations, Assessment, Development and</span></span>
+<span><span class="co">#&gt; Evaluation</span></span>
+<span><span class="co">#&gt; • <span style="font-weight: bold;">Generic</span>: Generic template (user-defined domains)</span></span></code></pre></div>
 <hr>
 </div>
 </div>
@@ -135,7 +137,21 @@ are accepted automatically.</p>
 </h3>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_rob2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rob_example_data.html">rob_example_data</a></span><span class="op">(</span><span class="st">"data_rob2"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">data_rob2</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">data_rob2</span><span class="op">)</span></span>
+<span><span class="co">#&gt;     Study            D1            D2            D3            D4            D5</span></span>
+<span><span class="co">#&gt; 1 Study 1           Low           Low           Low           Low           Low</span></span>
+<span><span class="co">#&gt; 2 Study 2           Low Some concerns           Low           Low           Low</span></span>
+<span><span class="co">#&gt; 3 Study 3 Some concerns           Low           Low Some concerns           Low</span></span>
+<span><span class="co">#&gt; 4 Study 4           Low           Low Some concerns           Low Some concerns</span></span>
+<span><span class="co">#&gt; 5 Study 5          High          High          High           Low          High</span></span>
+<span><span class="co">#&gt; 6 Study 6           Low Some concerns           Low           Low           Low</span></span>
+<span><span class="co">#&gt;         Overall Weight</span></span>
+<span><span class="co">#&gt; 1           Low   14.3</span></span>
+<span><span class="co">#&gt; 2 Some concerns   12.1</span></span>
+<span><span class="co">#&gt; 3 Some concerns    9.8</span></span>
+<span><span class="co">#&gt; 4 Some concerns   11.5</span></span>
+<span><span class="co">#&gt; 5          High    7.2</span></span>
+<span><span class="co">#&gt; 6 Some concerns   13.6</span></span></code></pre></div>
 <hr>
 </div>
 </div>
@@ -143,7 +159,9 @@ are accepted automatically.</p>
 <h2 id="summary-bar-chart">2 Summary bar chart<a class="anchor" aria-label="anchor" href="#summary-bar-chart"></a>
 </h2>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/rob_summary.html">rob_summary</a></span><span class="op">(</span><span class="va">data_rob2</span>, tool <span class="op">=</span> <span class="st">"ROB2"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/rob_summary.html">rob_summary</a></span><span class="op">(</span><span class="va">data_rob2</span>, tool <span class="op">=</span> <span class="st">"ROB2"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_summary: ROB2 · 9 studies · 5 domains.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/summary-basic-1.png" class="r-plt" alt="" width="504"></p>
 <p>Include the Overall judgement and use the colour-blind safe
 palette:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
@@ -152,35 +170,47 @@ palette:</p>
 <span>  tool    <span class="op">=</span> <span class="st">"ROB2"</span>,</span>
 <span>  overall <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  colour  <span class="op">=</span> <span class="st">"colourblind"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_summary: ROB2 · 9 studies · 6 domains.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/summary-options-1.png" class="r-plt" alt="" width="504"></p>
 <p>Supply your own hex colours (one per non-NI judgement level):</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/rob_summary.html">rob_summary</a></span><span class="op">(</span></span>
 <span>  <span class="va">data_rob2</span>,</span>
 <span>  tool   <span class="op">=</span> <span class="st">"ROB2"</span>,</span>
 <span>  colour <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#1A9850"</span>, <span class="st">"#FEE08B"</span>, <span class="st">"#D73027"</span><span class="op">)</span>  <span class="co"># Low / Some concerns / High</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_summary: ROB2 · 9 studies · 5 domains.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/summary-custom-colour-1.png" class="r-plt" alt="" width="504"></p>
 <hr>
 </div>
 <div class="section level2">
 <h2 id="traffic-light-plot">3 Traffic-light plot<a class="anchor" aria-label="anchor" href="#traffic-light-plot"></a>
 </h2>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/rob_traffic_light.html">rob_traffic_light</a></span><span class="op">(</span><span class="va">data_rob2</span>, tool <span class="op">=</span> <span class="st">"ROB2"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/rob_traffic_light.html">rob_traffic_light</a></span><span class="op">(</span><span class="va">data_rob2</span>, tool <span class="op">=</span> <span class="st">"ROB2"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_traffic_light: ROB2 · 9 studies · 5 domains.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/tfl-basic-1.png" class="r-plt" alt="" width="504"></p>
 <p>Show abbreviated labels inside each symbol:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/rob_traffic_light.html">rob_traffic_light</a></span><span class="op">(</span><span class="va">data_rob2</span>, tool <span class="op">=</span> <span class="st">"ROB2"</span>, label <span class="op">=</span> <span class="cn">TRUE</span>, psize <span class="op">=</span> <span class="fl">9</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/rob_traffic_light.html">rob_traffic_light</a></span><span class="op">(</span><span class="va">data_rob2</span>, tool <span class="op">=</span> <span class="st">"ROB2"</span>, label <span class="op">=</span> <span class="cn">TRUE</span>, psize <span class="op">=</span> <span class="fl">9</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_traffic_light: ROB2 · 9 studies · 5 domains.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/tfl-labels-1.png" class="r-plt" alt="" width="504"></p>
 <hr>
 </div>
 <div class="section level2">
 <h2 id="working-with-robins-i">4 Working with ROBINS-I<a class="anchor" aria-label="anchor" href="#working-with-robins-i"></a>
 </h2>
-<p>robview uses the <strong>corrected November 2024 domain
-ordering</strong> (D2 = Selection of participants; D3 = Classification
-of interventions), fixing issue #156 in the original package.</p>
+<p>robview uses the <strong>ROBINS-I Version 2 (November 2024) domain
+order</strong> (D2 = Classification of interventions; D3 = Selection of
+participants; these were D3 and D2 in the 2016 tool), addressing issue
+#156 in the original package. ROBINS-I has no “High” level: judgements
+run Low &lt; Moderate &lt; Serious &lt; Critical.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_robins_i</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rob_example_data.html">rob_example_data</a></span><span class="op">(</span><span class="st">"data_robins_i"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/rob_traffic_light.html">rob_traffic_light</a></span><span class="op">(</span><span class="va">data_robins_i</span>, tool <span class="op">=</span> <span class="st">"ROBINS-I"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/rob_traffic_light.html">rob_traffic_light</a></span><span class="op">(</span><span class="va">data_robins_i</span>, tool <span class="op">=</span> <span class="st">"ROBINS-I"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_traffic_light: ROBINS-I · 7 studies · 7 domains.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/robins-i-1.png" class="r-plt" alt="" width="504"></p>
 <hr>
 </div>
 <div class="section level2">
@@ -191,7 +221,9 @@ applicability columns (A1-A3). Pass the full data frame; the
 applicability columns are displayed alongside the bias columns.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_quadas2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rob_example_data.html">rob_example_data</a></span><span class="op">(</span><span class="st">"data_quadas2"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/rob_traffic_light.html">rob_traffic_light</a></span><span class="op">(</span><span class="va">data_quadas2</span>, tool <span class="op">=</span> <span class="st">"QUADAS-2"</span>, overall <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/rob_traffic_light.html">rob_traffic_light</a></span><span class="op">(</span><span class="va">data_quadas2</span>, tool <span class="op">=</span> <span class="st">"QUADAS-2"</span>, overall <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_traffic_light: QUADAS-2 · 6 studies · 8 domains.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/quadas2-1.png" class="r-plt" alt="" width="504"></p>
 <hr>
 </div>
 <div class="section level2">
@@ -202,15 +234,28 @@ applicability columns are displayed alongside the bias columns.</p>
 conversion and produces a three-panel figure.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_nos_cohort</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rob_example_data.html">rob_example_data</a></span><span class="op">(</span><span class="st">"data_nos_cohort"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/rob_nos_star.html">rob_nos_star</a></span><span class="op">(</span><span class="va">data_nos_cohort</span>, tool <span class="op">=</span> <span class="st">"NOS-Cohort"</span><span class="op">)</span></span></code></pre></div>
-<p>With optional CI bands (randomly generated here for
-illustration):</p>
+<span><span class="fu"><a href="../reference/rob_nos_star.html">rob_nos_star</a></span><span class="op">(</span><span class="va">data_nos_cohort</span>, tool <span class="op">=</span> <span class="st">"NOS-Cohort"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_nos_star: NOS-Cohort · 9 studies · mean score 79%.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/nos-star-1.png" class="r-plt" alt="" width="504"></p>
+<p>If you have intervals for the normalised score (0-1 scale, i.e. total
+stars divided by 9), add them as <code>CI_lower</code> /
+<code>CI_upper</code> columns and set <code>add_ci = TRUE</code>.
+robview never invents intervals; the values below are placeholders for
+illustration only.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/rob_nos_star.html">rob_nos_star</a></span><span class="op">(</span><span class="va">data_nos_cohort</span>, tool <span class="op">=</span> <span class="st">"NOS-Cohort"</span>, add_ci <span class="op">=</span> <span class="cn">TRUE</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">nos_ci</span> <span class="op">&lt;-</span> <span class="va">data_nos_cohort</span></span>
+<span><span class="va">score</span>  <span class="op">&lt;-</span> <span class="op">(</span><span class="va">nos_ci</span><span class="op">$</span><span class="va">Selection</span> <span class="op">+</span> <span class="va">nos_ci</span><span class="op">$</span><span class="va">Comparability</span> <span class="op">+</span> <span class="va">nos_ci</span><span class="op">$</span><span class="va">Outcome</span><span class="op">)</span> <span class="op">/</span> <span class="fl">9</span></span>
+<span><span class="va">nos_ci</span><span class="op">$</span><span class="va">CI_lower</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmax</a></span><span class="op">(</span><span class="va">score</span> <span class="op">-</span> <span class="fl">0.1</span>, <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">nos_ci</span><span class="op">$</span><span class="va">CI_upper</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmin</a></span><span class="op">(</span><span class="va">score</span> <span class="op">+</span> <span class="fl">0.1</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/rob_nos_star.html">rob_nos_star</a></span><span class="op">(</span><span class="va">nos_ci</span>, tool <span class="op">=</span> <span class="st">"NOS-Cohort"</span>, add_ci <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_nos_star: NOS-Cohort · 9 studies · mean score 79%.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/nos-star-ci-1.png" class="r-plt" alt="" width="504"></p>
 <p>Case-control variant:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_nos_cc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rob_example_data.html">rob_example_data</a></span><span class="op">(</span><span class="st">"data_nos_cc"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/rob_nos_star.html">rob_nos_star</a></span><span class="op">(</span><span class="va">data_nos_cc</span>, tool <span class="op">=</span> <span class="st">"NOS-CaseControl"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/rob_nos_star.html">rob_nos_star</a></span><span class="op">(</span><span class="va">data_nos_cc</span>, tool <span class="op">=</span> <span class="st">"NOS-CaseControl"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_nos_star: NOS-CaseControl · 9 studies · mean score 77.8%.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/nos-cc-1.png" class="r-plt" alt="" width="504"></p>
 <hr>
 </div>
 <div class="section level2">
@@ -218,11 +263,19 @@ illustration):</p>
 </h2>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_rob2_forest</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rob_example_data.html">rob_example_data</a></span><span class="op">(</span><span class="st">"data_rob2_forest"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/rob_forest.html">rob_forest</a></span><span class="op">(</span><span class="va">data_rob2_forest</span>, tool <span class="op">=</span> <span class="st">"ROB2"</span>, null_value <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/rob_forest.html">rob_forest</a></span><span class="op">(</span><span class="va">data_rob2_forest</span>, tool <span class="op">=</span> <span class="st">"ROB2"</span>, null_value <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_forest: ROB2 · 9 studies · 5 ROB domains.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/forest-1.png" class="r-plt" alt="" width="504"></p>
 <p>For odds ratios / risk ratios, use <code>log_scale = TRUE</code> and
 <code>null_value = 1</code>:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/rob_forest.html">rob_forest</a></span><span class="op">(</span><span class="va">my_or_data</span>, tool <span class="op">=</span> <span class="st">"ROB2"</span>, null_value <span class="op">=</span> <span class="fl">1</span>, log_scale <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">or_data</span> <span class="op">&lt;-</span> <span class="va">data_rob2_forest</span></span>
+<span><span class="va">or_data</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Effect"</span>, <span class="st">"CI_lower"</span>, <span class="st">"CI_upper"</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="va">or_data</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Effect"</span>, <span class="st">"CI_lower"</span>, <span class="st">"CI_upper"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/rob_forest.html">rob_forest</a></span><span class="op">(</span><span class="va">or_data</span>, tool <span class="op">=</span> <span class="st">"ROB2"</span>, null_value <span class="op">=</span> <span class="fl">1</span>, log_scale <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>           effect_label <span class="op">=</span> <span class="st">"Odds ratio (95% CI)"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_forest: ROB2 · 9 studies · 5 ROB domains.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/forest-or-1.png" class="r-plt" alt="" width="504"></p>
 <hr>
 </div>
 <div class="section level2">
@@ -230,13 +283,20 @@ illustration):</p>
 </h2>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_robis</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rob_example_data.html">rob_example_data</a></span><span class="op">(</span><span class="st">"data_robis"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/rob_summary.html">rob_summary</a></span><span class="op">(</span><span class="va">data_robis</span>, tool <span class="op">=</span> <span class="st">"ROBIS"</span>, overall <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/rob_summary.html">rob_summary</a></span><span class="op">(</span><span class="va">data_robis</span>, tool <span class="op">=</span> <span class="st">"ROBIS"</span>, overall <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> No <span style="color: #00BB00;">Weight</span> column found; using equal weights.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_summary: ROBIS · 6 studies · 5 domains.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/robis-1.png" class="r-plt" alt="" width="504"></p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_probast</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rob_example_data.html">rob_example_data</a></span><span class="op">(</span><span class="st">"data_probast"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/rob_traffic_light.html">rob_traffic_light</a></span><span class="op">(</span><span class="va">data_probast</span>, tool <span class="op">=</span> <span class="st">"PROBAST"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/rob_traffic_light.html">rob_traffic_light</a></span><span class="op">(</span><span class="va">data_probast</span>, tool <span class="op">=</span> <span class="st">"PROBAST"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_traffic_light: PROBAST · 6 studies · 4 domains.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/probast-1.png" class="r-plt" alt="" width="504"></p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_grade</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rob_example_data.html">rob_example_data</a></span><span class="op">(</span><span class="st">"data_grade"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/rob_summary.html">rob_summary</a></span><span class="op">(</span><span class="va">data_grade</span>, tool <span class="op">=</span> <span class="st">"GRADE"</span>, overall <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/rob_summary.html">rob_summary</a></span><span class="op">(</span><span class="va">data_grade</span>, tool <span class="op">=</span> <span class="st">"GRADE"</span>, overall <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_summary: GRADE · 6 studies · 6 domains.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/grade-1.png" class="r-plt" alt="" width="504"></p>
 <hr>
 </div>
 <div class="section level2">
@@ -258,8 +318,16 @@ They wrap the static plots with hover tooltips and zoom.</p>
 </h3>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rob_summary.html">rob_summary</a></span><span class="op">(</span><span class="va">data_rob2</span>, tool <span class="op">=</span> <span class="st">"ROB2"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/rob_save.html">rob_save</a></span><span class="op">(</span><span class="va">p</span>, <span class="st">"rob_summary.png"</span>, width <span class="op">=</span> <span class="fl">9</span>, height <span class="op">=</span> <span class="fl">5</span>, dpi <span class="op">=</span> <span class="fl">300</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/rob_save.html">rob_save</a></span><span class="op">(</span><span class="va">p</span>, <span class="st">"rob_summary.jpg"</span>, width <span class="op">=</span> <span class="fl">9</span>, height <span class="op">=</span> <span class="fl">5</span>, dpi <span class="op">=</span> <span class="fl">300</span><span class="op">)</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_summary: ROB2 · 9 studies · 5 domains.</span></span>
+<span><span class="co"># Write to a temporary location here; use your own path in practice.</span></span>
+<span><span class="va">out_png</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".png"</span><span class="op">)</span></span>
+<span><span class="va">out_jpg</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".jpg"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/rob_save.html">rob_save</a></span><span class="op">(</span><span class="va">p</span>, <span class="va">out_png</span>, width <span class="op">=</span> <span class="fl">9</span>, height <span class="op">=</span> <span class="fl">5</span>, dpi <span class="op">=</span> <span class="fl">300</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Saved:</span></span>
+<span><span class="co">#&gt; <span style="color: #0000BB;">C:\Users\abuaw\AppData\Local\Temp\Rtmp4Ku19f\file7608196b7756.png</span></span></span>
+<span><span class="fu"><a href="../reference/rob_save.html">rob_save</a></span><span class="op">(</span><span class="va">p</span>, <span class="va">out_jpg</span>, width <span class="op">=</span> <span class="fl">9</span>, height <span class="op">=</span> <span class="fl">5</span>, dpi <span class="op">=</span> <span class="fl">300</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Saved:</span></span>
+<span><span class="co">#&gt; <span style="color: #0000BB;">C:\Users\abuaw\AppData\Local\Temp\Rtmp4Ku19f\file7608601d40de.jpg</span></span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="word-report">Word report<a class="anchor" aria-label="anchor" href="#word-report"></a>
@@ -269,7 +337,7 @@ They wrap the static plots with hover tooltips and zoom.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/rob_report.html">rob_report</a></span><span class="op">(</span></span>
 <span>  data        <span class="op">=</span> <span class="va">data_rob2</span>,</span>
 <span>  tool        <span class="op">=</span> <span class="st">"ROB2"</span>,</span>
-<span>  output_file <span class="op">=</span> <span class="st">"rob_assessment.docx"</span>,</span>
+<span>  output_file <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"rob_assessment.docx"</span><span class="op">)</span>,</span>
 <span>  title       <span class="op">=</span> <span class="st">"Risk-of-Bias Assessment"</span>,</span>
 <span>  author      <span class="op">=</span> <span class="st">"Reviewer Name"</span>,</span>
 <span>  overall     <span class="op">=</span> <span class="cn">TRUE</span></span>
@@ -283,7 +351,7 @@ They wrap the static plots with hover tooltips and zoom.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/rob_report.html">rob_report</a></span><span class="op">(</span></span>
 <span>  data        <span class="op">=</span> <span class="va">data_rob2</span>,</span>
 <span>  tool        <span class="op">=</span> <span class="st">"ROB2"</span>,</span>
-<span>  output_file <span class="op">=</span> <span class="st">"rob_assessment.pdf"</span>,</span>
+<span>  output_file <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"rob_assessment.pdf"</span><span class="op">)</span>,</span>
 <span>  title       <span class="op">=</span> <span class="st">"Risk-of-Bias Assessment"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <hr>
@@ -320,7 +388,21 @@ non-Study, non-Weight columns are treated as domains.</p>
 <span>  Overall      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Low"</span>, <span class="st">"Low"</span>, <span class="st">"High"</span>, <span class="st">"Unclear"</span>, <span class="st">"Low"</span><span class="op">)</span>,</span>
 <span>  stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/rob_traffic_light.html">rob_traffic_light</a></span><span class="op">(</span><span class="va">custom</span>, tool <span class="op">=</span> <span class="st">"Generic"</span>, overall <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/rob_traffic_light.html">rob_traffic_light</a></span><span class="op">(</span><span class="va">custom</span>, tool <span class="op">=</span> <span class="st">"Generic"</span>, overall <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> rob_traffic_light: Generic · 5 studies · 4 domains.</span></span></code></pre></div>
+<p><img src="robview_files/figure-html/generic-1.png" class="r-plt" alt="" width="504"></p>
+<hr>
+</div>
+<div class="section level2">
+<h2 id="shiny-app">13 Shiny app<a class="anchor" aria-label="anchor" href="#shiny-app"></a>
+</h2>
+<p>Everything above is also available without writing code. The app lets
+you upload a CSV or Excel file (or load an example), edit the table in
+the browser, preview each plot type, and download figures or a Word/PDF
+report.</p>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># install.packages(c("shiny", "bslib", "DT", "shinycssloaders"))</span></span>
+<span><span class="fu"><a href="../reference/rob_app.html">rob_app</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level2">
@@ -361,9 +443,9 @@ non-Study, non-Weight columns are treated as domains.</p>
 <td>Factor levels handled for n=1</td>
 </tr>
 <tr class="odd">
-<td>ROBINS-I domain order wrong (#156)</td>
+<td>ROBINS-I domain order (#156)</td>
 <td>Open</td>
-<td>Corrected to Nov 2024 revision</td>
+<td>Version 2 (Nov 2024) order: D2 Classification, D3 Selection</td>
 </tr>
 <tr class="even">
 <td>Study labels vertical (#81)</td>
@@ -394,29 +476,22 @@ non-Study, non-Weight columns are treated as domains.</p>
 (robvis): An R package and Shiny web app for visualizing risk-of-bias
 assessments. <em>Research Synthesis Methods</em>, 12(1), 55-61. <a href="doi:10.1002/jrsm.1411" class="uri">doi:10.1002/jrsm.1411</a></p>
 </div>
-  </div>
-
-  <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
-
-      </div>
-
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside>
 </div>
 
 
 
-      <footer><div class="copyright">
-  <p></p>
-<p>Developed by Mohammad T. Abuawwad.</p>
+    <footer><div class="pkgdown-footer-left">
+  <p>Developed by Mohammad T. Abuawwad.</p>
 </div>
 
-<div class="pkgdown">
-  <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+<div class="pkgdown-footer-right">
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
 </div>
 
-      </footer>
+    </footer>
 </div>
-
 
 
 

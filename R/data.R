@@ -20,7 +20,7 @@
 #' Example ROBINS-I dataset
 #'
 #' Risk-of-bias assessments for 7 hypothetical non-randomised studies using
-#' the ROBINS-I tool with the corrected November 2024 domain ordering.
+#' the ROBINS-I Version 2 (November 2024) domain order.
 #'
 #' @format A data frame with 7 rows and 10 columns (Study + 7 domains +
 #'   Overall + Weight).
@@ -29,9 +29,12 @@
 
 #' Example ROBINS-E dataset
 #'
-#' Risk-of-bias assessments for 7 studies using ROBINS-E.
+#' Risk-of-bias assessments for 7 hypothetical cohort studies using the
+#' ROBINS-E tool (Higgins et al., 2024), with its seven domains and its
+#' judgement scale (Low, Some concerns, High, Very high).
 #'
-#' @format A data frame with 7 rows and 10 columns.
+#' @format A data frame with 7 rows and 10 columns (Study + 7 domains +
+#'   Overall + Weight).
 #' @usage data(data_robins_e)
 "data_robins_e"
 
@@ -122,7 +125,11 @@
 
 #' Example GRADE dataset
 #'
-#' Certainty-of-evidence assessments for 6 outcomes using GRADE.
+#' Certainty-of-evidence assessments for 6 hypothetical outcomes using
+#' GRADE. The five domain columns rate the seriousness of the concern
+#' (\code{"Not serious"}, \code{"Serious"}, \code{"Very serious"}); the
+#' \code{Overall} column gives the resulting certainty (\code{"High"},
+#' \code{"Moderate"}, \code{"Low"}, \code{"Very low"}).
 #'
 #' @format A data frame with 6 rows and 8 columns (Outcome + 5 domains +
 #'   Overall + Weight).

@@ -1,0 +1,50 @@
+url: https://abuawwadmhmd-art.github.io/robview/
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#2C3E50"
+
+home:
+  title: "robview: risk-of-bias plots for systematic reviews"
+  description: >
+    Traffic-light plots, summary bar charts, Newcastle-Ottawa star plots and
+    paired forest plots for RoB 2, ROBINS-I, ROBINS-E, QUADAS-2, QUADAS-C,
+    QUIPS, ROBIS, PROBAST, NOS and GRADE, with a Shiny app and Word/PDF
+    reports.
+
+navbar:
+  structure:
+    left:  [intro, reference, news]
+    right: [search, github]
+
+reference:
+  - title: Static plots
+    desc: "Publication-quality ggplot2 figures."
+    contents:
+      - rob_traffic_light
+      - rob_summary
+      - rob_nos_star
+      - rob_forest
+  - title: Interactive plots
+    desc: "plotly versions with hover tooltips and zoom."
+    contents:
+      - rob_summary_interactive
+      - rob_traffic_light_interactive
+      - rob_forest_interactive
+  - title: Export
+    desc: "Save figures and build Word or PDF reports."
+    contents:
+      - rob_save
+      - rob_report
+  - title: Shiny app
+    contents:
+      - rob_app
+  - title: Tools and example data
+    contents:
+      - rob_tools
+      - rob_example_data
+      - starts_with("data_")
+  - title: Package
+    contents:
+      - robview-package

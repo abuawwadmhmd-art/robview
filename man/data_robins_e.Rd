@@ -5,12 +5,15 @@
 \alias{data_robins_e}
 \title{Example ROBINS-E dataset}
 \format{
-A data frame with 7 rows and 10 columns.
+A data frame with 7 rows and 10 columns (Study + 7 domains +
+  Overall + Weight).
 }
 \usage{
 data(data_robins_e)
 }
 \description{
-Risk-of-bias assessments for 7 studies using ROBINS-E.
+Risk-of-bias assessments for 7 hypothetical cohort studies using the
+ROBINS-E tool (Higgins et al., 2024), with its seven domains and its
+judgement scale (Low, Some concerns, High, Very high).
 }
 \keyword{datasets}
