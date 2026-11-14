@@ -23,8 +23,8 @@ rob_tools()
 #> • ROBINS-I: ROBINS-I: Risk Of Bias In Non-randomised Studies of Interventions
 #> • ROBINS-E: ROBINS-E: Risk Of Bias In Non-randomized Studies - of Exposures
 #> • QUADAS-2: QUADAS-2: Quality Assessment of Diagnostic Accuracy Studies
-#> • QUADAS-C: QUADAS-C: QUADAS-2 extension for comparative diagnostic accuracy
-#> studies
+#> • QUADAS-C: QUADAS-C: Quality Assessment of Diagnostic Accuracy Studies -
+#> Comparative
 #> • QUIPS: QUIPS: Quality In Prognosis Studies
 #> • ROBIS: ROBIS: Risk Of Bias In Systematic reviews
 #> • PROBAST: PROBAST: Prediction model Risk Of Bias ASsessment Tool
@@ -308,10 +308,10 @@ out_png <- tempfile(fileext = ".png")
 out_jpg <- tempfile(fileext = ".jpg")
 rob_save(p, out_png, width = 9, height = 5, dpi = 300)
 #> ✔ Saved:
-#> C:\Users\abuaw\AppData\Local\Temp\Rtmp4Ku19f\file7608196b7756.png
+#> C:\Users\abuaw\AppData\Local\Temp\RtmpMvACRC\file50b48d77d3f.png
 rob_save(p, out_jpg, width = 9, height = 5, dpi = 300)
 #> ✔ Saved:
-#> C:\Users\abuaw\AppData\Local\Temp\Rtmp4Ku19f\file7608601d40de.jpg
+#> C:\Users\abuaw\AppData\Local\Temp\RtmpMvACRC\file50b452d218a7.jpg
 ```
 
 ### Word report

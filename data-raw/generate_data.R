@@ -81,7 +81,6 @@ data_quadas_c <- data.frame(
   `D2: Index test(s)`     = c("Low","Unclear","Low","High","Low"),
   `D3: Reference standard`= c("Low","Low","Unclear","Low","Low"),
   `D4: Flow and timing`   = c("Low","Unclear","Low","Low","Unclear"),
-  `D5: Comparative design`= c("Low","Unclear","High","High","Low"),
   Overall                 = c("Low","Unclear","High","High","Unclear"),
   check.names = FALSE,
   stringsAsFactors = FALSE

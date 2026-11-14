@@ -11,6 +11,8 @@ A data frame with 5 rows and 8 columns.
 data(data_quadas_c)
 }
 \description{
-Quality assessments for 5 studies using QUADAS-C.
+Quality assessments for 5 hypothetical comparative diagnostic accuracy
+studies using QUADAS-C (Yang et al., 2021), which keeps the four
+QUADAS-2 domains.
 }
 \keyword{datasets}

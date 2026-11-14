@@ -173,16 +173,17 @@ utils::globalVariables(".data")
     )
   ),
 
-  # QUADAS-C: clustered/paired diagnostic studies (fixes missing tool)
+  # QUADAS-C: extension of QUADAS-2 for comparative accuracy studies. It
+  # retains the same four domains as QUADAS-2 (Yang et al. 2021); there is
+  # no separate "comparative" domain.
   `QUADAS-C` = list(
-    full_name   = "QUADAS-C: QUADAS-2 extension for comparative diagnostic accuracy studies",
-    citation    = "Cohen et al. (2022) <doi:10.7326/M21-3231>",
+    full_name   = "QUADAS-C: Quality Assessment of Diagnostic Accuracy Studies - Comparative",
+    citation    = "Yang et al. (2021) <doi:10.7326/M21-2234>",
     domains     = c(
       "D1: Patient selection",
       "D2: Index test(s)",
       "D3: Reference standard",
       "D4: Flow and timing",
-      "D5: Comparative design",
       "Overall"
     ),
     judgements  = c("Low", "Unclear", "High", "No information"),
@@ -192,7 +193,7 @@ utils::globalVariables(".data")
 
   QUIPS = list(
     full_name   = "QUIPS: Quality In Prognosis Studies",
-    citation    = "Hayden et al. (2006) <doi:10.1016/j.jclinepi.2005.06.001>",
+    citation    = "Hayden et al. (2013) <doi:10.7326/0003-4819-158-4-201302190-00009>",
     domains     = c(
       "D1: Study participation",
       "D2: Study attrition",
@@ -278,7 +279,7 @@ utils::globalVariables(".data")
   # GRADE: certainty of evidence (new)
   GRADE = list(
     full_name   = "GRADE: Grading of Recommendations, Assessment, Development and Evaluation",
-    citation    = "Guyatt et al. (2008) <doi:10.1136/bmj.a1490>",
+    citation    = "Guyatt et al. (2008) <doi:10.1136/bmj.39489.470347.AD>",
     domains     = c(
       "Risk of bias",
       "Inconsistency",

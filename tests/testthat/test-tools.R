@@ -148,3 +148,24 @@ test_that("long domain labels are wrapped and legends split into rows", {
   expect_gt(.label_overhang("D7: Selection of reported results"),
             .label_overhang("D5"))
 })
+
+test_that("QUADAS-C keeps the four QUADAS-2 domains", {
+  qc <- .rv_tools[["QUADAS-C"]]
+  expect_equal(length(setdiff(qc$domains, "Overall")), 4L)
+  expect_false(any(grepl("Comparative", qc$domains)))
+  expect_equal(names(data_quadas_c)[-1], qc$domains)
+  expect_match(qc$citation, "Yang et al. (2021)", fixed = TRUE)
+})
+
+test_that("every bundled example matches its tool's domain count", {
+  pairs <- list(
+    ROB2 = data_rob2, `ROBINS-I` = data_robins_i, `ROBINS-E` = data_robins_e,
+    `QUADAS-C` = data_quadas_c, QUIPS = data_quips, ROBIS = data_robis,
+    PROBAST = data_probast, GRADE = data_grade
+  )
+  for (tl in names(pairs)) {
+    doms <- setdiff(.rv_tools[[tl]]$domains, "Overall")
+    cols <- setdiff(names(pairs[[tl]]), c("Study", "Overall", "Weight"))
+    expect_equal(length(cols), length(doms), label = tl)
+  }
+})

@@ -22,8 +22,8 @@ Documentation: <https://abuawwadmhmd-art.github.io/robview/>
 | **ROBINS-I** | Sterne et al. (2016); Version 2 (Nov 2024) domain order |
 | **ROBINS-E** | Higgins et al. (2024); Low / Some concerns / High / Very high |
 | **QUADAS-2** | Whiting et al. (2011); includes applicability domains |
-| **QUADAS-C** | Cohen et al. (2022) |
-| **QUIPS** | Hayden et al. (2006) |
+| **QUADAS-C** | Yang et al. (2021) |
+| **QUIPS** | Hayden et al. (2013) |
 | **ROBIS** new | Whiting et al. (2016) |
 | **PROBAST** new | Wolff et al. (2019) |
 | **NOS-Cohort** new | Wells et al. (2000) |

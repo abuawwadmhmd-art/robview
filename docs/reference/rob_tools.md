@@ -31,8 +31,8 @@ rob_tools()
 #> • ROBINS-I: ROBINS-I: Risk Of Bias In Non-randomised Studies of Interventions
 #> • ROBINS-E: ROBINS-E: Risk Of Bias In Non-randomized Studies - of Exposures
 #> • QUADAS-2: QUADAS-2: Quality Assessment of Diagnostic Accuracy Studies
-#> • QUADAS-C: QUADAS-C: QUADAS-2 extension for comparative diagnostic accuracy
-#> studies
+#> • QUADAS-C: QUADAS-C: Quality Assessment of Diagnostic Accuracy Studies -
+#> Comparative
 #> • QUIPS: QUIPS: Quality In Prognosis Studies
 #> • ROBIS: ROBIS: Risk Of Bias In Systematic reviews
 #> • PROBAST: PROBAST: Prediction model Risk Of Bias ASsessment Tool

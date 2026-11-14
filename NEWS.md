@@ -97,3 +97,9 @@ of its reported issues and adding extensive new functionality.
   are added; a forest-plot example can be loaded; the forest plot honours
   the axis label, log-scale and Overall options; reports honour the chosen
   palette; fonts fall back to system fonts when offline.
+* **QUADAS-C** now has the four QUADAS-2 domains, as in the published tool
+  (the non-existent "Comparative design" domain was removed), and cites
+  Yang et al. (2021), doi:10.7326/M21-2234.
+* Corrected the QUIPS reference to Hayden et al. (2013),
+  doi:10.7326/0003-4819-158-4-201302190-00009, and the GRADE DOI to
+  doi:10.1136/bmj.39489.470347.AD.

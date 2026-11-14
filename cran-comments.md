@@ -27,18 +27,26 @@ Additional changes since the first submission:
 * Tests no longer assign objects into the global environment.
 * The vignette now evaluates its plotting code; only the interactive,
   report-export, file-import and Shiny chunks are shown without evaluation.
-* Corrected the ROBINS-I and ROBINS-E domain definitions and judgement
-  scales, and the colour mapping for GRADE.
+* Corrected the ROBINS-I, ROBINS-E and QUADAS-C domain definitions, the
+  judgement scales and colour mapping for GRADE, and the references for
+  QUADAS-C, QUIPS and GRADE.
 
 ## R CMD check results
 
 0 errors | 0 warnings | 1 note
 
 * This is a new submission.
+* The words flagged as possibly misspelled in DESCRIPTION are spelled
+  correctly. They are names of assessment tools and their acronyms
+  (RoB, QUADAS, ROBIS, PROBAST, "ASsessment" as capitalised in the PROBAST
+  name) and proper names (Cochrane, McGuinness).
 
 ## Test environments
 
 * local Windows 11, R 4.5.0
+* GitHub Actions: ubuntu-latest (R devel, release, oldrel-1),
+  macOS-latest (R release), windows-latest (R release)
+* win-builder (R-devel, 2026-11-13 r90888)
 
 ## Downstream dependencies
 
