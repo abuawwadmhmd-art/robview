@@ -339,11 +339,18 @@ rob_tools <- function() {
 #' @param colour "cochrane", "colourblind", or user hex vector
 #' @param judgements character vector of unique judgement levels in data
 #' @param tool optional tool name; \code{"GRADE"} uses certainty colours
-#'   (High = best) instead of risk-of-bias colours (High = worst)
+#'   (High = best) instead of risk-of-bias colours (High = worst). Also sets
+#'   the order in which a user-supplied vector is matched to the levels.
 #' @return named character vector of colours
 #' @keywords internal
 .resolve_colours <- function(colour, judgements, tool = NULL) {
   all_j  <- unique(judgements)
+  # Match user colours in the tool's severity order, not in order of first
+  # appearance, which would change with the order of the studies
+  if (!is.null(tool)) {
+    lv    <- .rv_tools[[tool]]$judgements
+    all_j <- c(lv[lv %in% all_j], setdiff(all_j, lv))
+  }
   ni_j   <- all_j[all_j %in% c("No information", "NI")]
   core_j <- all_j[!all_j %in% c("No information", "NI")]
 
@@ -460,6 +467,34 @@ rob_tools <- function() {
   invisible(data)
 }
 
+# Numeric effect-estimate columns used by rob_forest() (and the intervals of
+# rob_nos_star()). They may sit in the same data frame as the judgements but
+# are never risk-of-bias domains.
+#' @keywords internal
+.effect_cols <- function(data) {
+  cols <- intersect(c("Effect", "CI_lower", "CI_upper"), names(data))
+  cols[vapply(cols, function(x) is.numeric(data[[x]]), logical(1L))]
+}
+
+# Give repeated study labels a suffix, "Smith 2020", "Smith 2020 (2)", so each
+# row keeps its own line in the figure.
+#' @keywords internal
+.unique_studies <- function(x, quiet = FALSE) {
+  x    <- as.character(x)
+  dups <- unique(x[duplicated(x)])
+  if (length(dups) == 0L) return(x)
+  if (!quiet) cli::cli_warn(c(
+    "Repeated study label{?s}: {.val {dups}}.",
+    "i" = "A number was added so that every row is drawn separately."
+  ))
+  make_unique <- function(v) {
+    n <- stats::ave(seq_along(v), v, FUN = seq_along)
+    ifelse(n > 1L, paste0(v, " (", n, ")"), v)
+  }
+  # make.unique() covers the rare clash with a label that already ends in (2)
+  make.unique(make_unique(x), sep = " ")
+}
+
 #' Extract domain columns from a validated data frame
 #'
 #' @param data      Validated data frame.
@@ -470,9 +505,10 @@ rob_tools <- function() {
 .domain_cols <- function(data, tool, overall = FALSE) {
   tmpl      <- .rv_tools[[tool]]
   study_col <- names(data)[1L]
-  skip      <- c(study_col, "Weight")
+  skip      <- c(study_col, "Weight", .effect_cols(data))
 
-  # All candidate columns in data order, excluding Study and Weight
+  # All candidate columns in data order, excluding Study, Weight and any
+  # effect estimates
   all_cols <- setdiff(names(data), skip)
 
   # Helper: is a column name the Overall column?

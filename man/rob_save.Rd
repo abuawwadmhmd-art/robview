@@ -35,6 +35,7 @@ Saves any \pkg{ggplot2} or \pkg{patchwork} object produced by
 \examples{
 p <- rob_summary(data_rob2, tool = "ROB2", quiet = TRUE)
 out_png <- tempfile(fileext = ".png")
-rob_save(p, out_png, width = 6, height = 4, dpi = 72)
+suppressMessages(rob_save(p, out_png, width = 6, height = 4, dpi = 72))
+file.exists(out_png)
 unlink(out_png)
 }

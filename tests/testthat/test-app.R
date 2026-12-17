@@ -88,3 +88,28 @@ test_that("app: deleting the selected row works", {
     expect_equal(nrow(rv$data), n - 1)
   })
 })
+
+test_that("app: changing the tool keeps the user's data but not an example", {
+  skip_if_no_app_deps()
+  csv <- withr::local_tempfile(fileext = ".csv")
+  utils::write.csv(data_rob2, csv, row.names = FALSE)
+  shiny::testServer(app_dir(), {
+    base_inputs(session)
+    session$setInputs(load_example = 1)
+    session$setInputs(tool = "ROBINS-I")
+    expect_null(rv$data)
+
+    session$setInputs(upload_file = list(datapath = csv, name = "mine.csv"))
+    session$setInputs(tool = "ROB2")
+    expect_equal(nrow(rv$data), nrow(data_rob2))
+  })
+})
+
+test_that("app: the Generic template has domain columns", {
+  skip_if_no_app_deps()
+  shiny::testServer(app_dir(), {
+    base_inputs(session, tool = "Generic")
+    expect_equal(names(.make_template("Generic")),
+                 c("Study", "Domain 1", "Domain 2", "Domain 3"))
+  })
+})

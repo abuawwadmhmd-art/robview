@@ -52,7 +52,8 @@ Invisibly returns `filename`.
 ``` r
 p <- rob_summary(data_rob2, tool = "ROB2", quiet = TRUE)
 out_png <- tempfile(fileext = ".png")
-rob_save(p, out_png, width = 6, height = 4, dpi = 72)
-#> ✔ Saved: C:\Users\abuaw\AppData\Local\Temp\RtmpI7sQBN\file75f413c24e91.png
+suppressMessages(rob_save(p, out_png, width = 6, height = 4, dpi = 72))
+file.exists(out_png)
+#> [1] TRUE
 unlink(out_png)
 ```

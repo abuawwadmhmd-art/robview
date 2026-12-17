@@ -21,7 +21,8 @@ Resolve colour palette to a named vector
 - tool:
 
   optional tool name; `"GRADE"` uses certainty colours (High = best)
-  instead of risk-of-bias colours (High = worst)
+  instead of risk-of-bias colours (High = worst). Also sets the order in
+  which a user-supplied vector is matched to the levels.
 
 ## Value
 

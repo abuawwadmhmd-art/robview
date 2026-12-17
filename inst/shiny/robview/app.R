@@ -127,7 +127,17 @@ shiny::shinyApp(
           href = "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap",
           rel  = "stylesheet"
         ),
-        shiny::tags$style(shiny::HTML(custom_css))
+        shiny::tags$style(shiny::HTML(custom_css)),
+        # Clear the file box once its file is no longer the data in use
+        shiny::tags$script(shiny::HTML("
+          $(document).on('shiny:connected', function() {
+            Shiny.addCustomMessageHandler('rv-reset-upload', function(x) {
+              var el = $('#upload_file');
+              el.val('');
+              el.closest('.input-group').find('input[type=text]').val('');
+              $('#upload_file_progress').css('visibility', 'hidden');
+            });
+          });"))
       ),
       theme = bslib::bs_theme(
         bootswatch   = "flatly",
@@ -142,13 +152,15 @@ shiny::shinyApp(
             shiny::h1(shiny::tags$strong("robview")),
             shiny::p("Publication-quality risk-of-bias visualizations for systematic reviews"),
             shiny::tags$br(),
-            shiny::actionButton("go_data", "Start visualizing",
-              class = "btn btn-light btn-lg px-5 me-2",
-              icon  = shiny::icon("chart-bar"), style = "font-weight:600;"
-            ),
-            shiny::tags$a(href="https://github.com/abuawwadmhmd-art/robview", target="_blank",
-              class="btn btn-outline-light btn-lg px-4",
-              shiny::icon("github"), " GitHub"
+            shiny::div(class="d-flex flex-wrap justify-content-center gap-2",
+              shiny::actionButton("go_data", "Start visualizing",
+                class = "btn btn-light btn-lg px-5",
+                icon  = shiny::icon("chart-bar"), style = "font-weight:600;"
+              ),
+              shiny::tags$a(href="https://github.com/abuawwadmhmd-art/robview", target="_blank",
+                class="btn btn-outline-light btn-lg px-4",
+                shiny::icon("github"), " GitHub"
+              )
             )
           ),
           shiny::fluidRow(class="g-3 my-3",
@@ -205,7 +217,7 @@ shiny::shinyApp(
                   shiny::tags$li("Open the ", shiny::tags$strong("Data"), " tab"),
                   shiny::tags$li("Select any assessment tool"),
                   shiny::tags$li("Click ", shiny::tags$strong("Load example data")),
-                  shiny::tags$li("Click any cell to edit values or add/remove rows"),
+                  shiny::tags$li("Double-click any cell to edit it; add or remove rows as needed"),
                   shiny::tags$li("Open the ", shiny::tags$strong("Plots"), " tab")
                 )
               )
@@ -356,8 +368,15 @@ shiny::shinyApp(
                 shiny::div(class="ctrl-card",
                   shiny::span(class="section-label", "Export report"),
                   shiny::selectInput("report_format","Format",
-                    choices=c("Word (.docx)"="docx","PDF (.pdf)"="pdf"),
-                    selected="docx", width="100%"
+                    # Offer only what can be built here. Naming the packages
+                    # also makes rsconnect install them when deploying.
+                    choices=c(
+                      if (requireNamespace("officer", quietly=TRUE) &&
+                          requireNamespace("flextable", quietly=TRUE))
+                        c("Word (.docx)"="docx"),
+                      if (requireNamespace("rmarkdown", quietly=TRUE))
+                        c("PDF (.pdf)"="pdf")),
+                    width="100%"
                   ),
                   shiny::textInput("report_title","Title",value="Risk-of-Bias Assessment",width="100%"),
                   shiny::textInput("report_author","Author (optional)",value="",width="100%"),
@@ -506,6 +525,7 @@ shiny::shinyApp(
       )
       if (is.null(rv_tools) || is.null(rv_tools[[tool]])) return(NULL)
       domains <- rv_tools[[tool]]$domains
+      if (identical(tool, "Generic")) domains <- paste("Domain", 1:3)
       domains <- domains[domains != "Overall"]
       df <- as.data.frame(
         matrix(NA_character_, nrow=3, ncol=length(domains)+1),
@@ -547,8 +567,17 @@ shiny::shinyApp(
       tool     = "ROB2",
       selected = NULL,
       plot_err = NULL,
-      keep_data = FALSE
+      keep_data = FALSE,
+      user_data = FALSE   # uploaded or edited by the user: never discard
     )
+
+    # Replace the table with example or template data
+    .set_example <- function(df) {
+      rv$data      <- df
+      rv$selected  <- NULL
+      rv$user_data <- FALSE
+      session$sendCustomMessage("rv-reset-upload", list())
+    }
 
     # Value used when a new row is added: the tool's first judgement level
     .default_judgement <- function(tool) {
@@ -563,8 +592,15 @@ shiny::shinyApp(
       rv$plot_err <- NULL
       # A tool change requested by "Load forest-plot example" keeps its data
       if (isTRUE(rv$keep_data)) { rv$keep_data <- FALSE; return() }
-      rv$data     <- NULL
-      rv$selected <- NULL
+      if (!is.null(rv$data) && isTRUE(rv$user_data)) {
+        shiny::showNotification(
+          paste0("Your data were kept. Check that the columns match ",
+                 .tool_label(input$tool), "."),
+          type="message", duration=6)
+      } else {
+        rv$data     <- NULL
+        rv$selected <- NULL
+      }
       nos <- .is_nos(input$tool)
       if (nos) {
         shiny::updateRadioButtons(session, "plot_type", selected="nos_star")
@@ -587,8 +623,7 @@ shiny::shinyApp(
         rv$keep_data <- TRUE
         shiny::updateSelectInput(session, "tool", selected="ROB2")
       }
-      rv$data     <- df
-      rv$selected <- NULL
+      .set_example(df)
       shiny::updateRadioButtons(session, "plot_type", selected="forest")
       shiny::showNotification(
         "Loaded RoB 2 example with effect estimates. Open the Plots tab.",
@@ -602,8 +637,7 @@ shiny::shinyApp(
         if (is.null(df)) {
           shiny::showNotification("No example data for this tool.", type="warning"); return()
         }
-        rv$data     <- df
-        rv$selected <- NULL
+        .set_example(df)
         shiny::showNotification(
           "No bundled example for this tool; loaded a blank template to edit.",
           type="warning", duration=5)
@@ -614,8 +648,7 @@ shiny::shinyApp(
         error=function(e) { shiny::showNotification(e$message, type="error"); NULL }
       )
       if (!is.null(df)) {
-        rv$data     <- df
-        rv$selected <- NULL
+        .set_example(df)
         shiny::showNotification(
           paste0("Loaded ", nrow(df), " stud", ifelse(nrow(df)==1,"y","ies"),
                  " for ", .tool_label(input$tool)),
@@ -634,8 +667,9 @@ shiny::shinyApp(
         error=function(e) { shiny::showNotification(paste("Read error:", e$message), type="error"); NULL }
       )
       if (!is.null(df)) {
-        rv$data     <- df
-        rv$selected <- NULL
+        rv$data      <- df
+        rv$selected  <- NULL
+        rv$user_data <- TRUE
         shiny::showNotification(paste0("Loaded ", nrow(df), " rows from ", name),
           type="message", duration=3)
       }
@@ -658,6 +692,7 @@ shiny::shinyApp(
       }
       new_row[[1]] <- paste0("Study ", nrow(rv$data)+1)
       rv$data      <- rbind(rv$data, new_row)
+      rv$user_data <- TRUE
       rownames(rv$data) <- NULL
     })
 
@@ -670,6 +705,7 @@ shiny::shinyApp(
       idx <- sel[sel>=1 & sel<=nrow(rv$data)]
       if (length(idx)>0) {
         rv$data <- rv$data[-idx, , drop=FALSE]
+        rv$user_data <- TRUE
         rownames(rv$data) <- NULL
         rv$selected <- NULL
       }
@@ -696,9 +732,11 @@ shiny::shinyApp(
             rv$data <- rv$data
           } else {
             rv$data[row, col] <- num
+            rv$user_data <- TRUE
           }
         } else {
           rv$data[row, col] <- val
+          rv$user_data <- TRUE
         }
       }
     })

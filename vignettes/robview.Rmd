@@ -13,11 +13,19 @@ knitr::opts_chunk$set(
   comment  = "#>",
   fig.width  = 7,
   fig.height = 4.5,
-  dpi        = 72
+  out.width  = "100%",
+  dpi        = 120
 )
+
+# Optional packages: the chunks that need them run only where they are installed
+has_plotly <- requireNamespace("plotly", quietly = TRUE)
+has_word   <- requireNamespace("officer", quietly = TRUE) &&
+  requireNamespace("flextable", quietly = TRUE)
+has_excel  <- requireNamespace("readxl", quietly = TRUE) &&
+  requireNamespace("writexl", quietly = TRUE)
 ```
 
-```{r setup, eval = TRUE, include = FALSE}
+```{r setup}
 library(robview)
 ```
 
@@ -27,7 +35,7 @@ library(robview)
 comprehensive range of evidence-synthesis assessment tools. It is a
 ground-up redesign of the original
 [robvis](https://github.com/mcguinlu/robvis) package
-(McGuinness & Higgins, 2021; doi:10.1002/jrsm.1411),
+(McGuinness & Higgins, 2021; [doi:10.1002/jrsm.1411](https://doi.org/10.1002/jrsm.1411)),
 fixing a number of its reported issues and adding support for seven new
 tools, interactive
 plots, NOS star plots, paired forest + ROB plots, and Word/PDF report export.
@@ -64,13 +72,13 @@ head(data_rob2)
 
 ## 2  Summary bar chart
 
-```{r summary-basic}
+```{r summary-basic, fig.alt = "Stacked bar chart of the weighted share of studies at each RoB 2 judgement level for domains D1 to D5"}
 rob_summary(data_rob2, tool = "ROB2")
 ```
 
 Include the Overall judgement and use the colour-blind safe palette:
 
-```{r summary-options}
+```{r summary-options, fig.alt = "The same summary chart with an Overall bar, in blue, yellow and orange"}
 rob_summary(
   data_rob2,
   tool    = "ROB2",
@@ -79,9 +87,10 @@ rob_summary(
 )
 ```
 
-Supply your own hex colours (one per non-NI judgement level):
+Supply your own hex colours, one for each judgement level in the data except
+"No information", in the tool's own order:
 
-```{r summary-custom-colour}
+```{r summary-custom-colour, fig.alt = "The same summary chart in user-supplied green, yellow and red"}
 rob_summary(
   data_rob2,
   tool   = "ROB2",
@@ -93,13 +102,13 @@ rob_summary(
 
 ## 3  Traffic-light plot
 
-```{r tfl-basic}
+```{r tfl-basic, fig.alt = "Traffic-light plot with nine studies in rows and five RoB 2 domains in columns"}
 rob_traffic_light(data_rob2, tool = "ROB2")
 ```
 
 Show abbreviated labels inside each symbol:
 
-```{r tfl-labels}
+```{r tfl-labels, fig.alt = "Traffic-light plot with an abbreviated judgement such as L, SC or H inside each circle"}
 rob_traffic_light(data_rob2, tool = "ROB2", label = TRUE, psize = 9)
 ```
 
@@ -113,7 +122,7 @@ these were D3 and D2 in the 2016 tool), addressing issue #156 in the
 original package. ROBINS-I has no "High" level: judgements run
 Low < Moderate < Serious < Critical.
 
-```{r robins-i}
+```{r robins-i, fig.alt = "Traffic-light plot of seven studies and the seven ROBINS-I domains, from low to critical risk"}
 data_robins_i <- rob_example_data("data_robins_i")
 rob_traffic_light(data_robins_i, tool = "ROBINS-I")
 ```
@@ -126,7 +135,7 @@ QUADAS-2 data may include both risk-of-bias columns (D1-D4) and
 applicability columns (A1-A3). Pass the full data frame; the applicability
 columns are displayed alongside the bias columns.
 
-```{r quadas2}
+```{r quadas2, fig.alt = "Traffic-light plot of six studies with four QUADAS-2 bias domains, three applicability domains and Overall"}
 data_quadas2 <- rob_example_data("data_quadas2")
 rob_traffic_light(data_quadas2, tool = "QUADAS-2", overall = TRUE)
 ```
@@ -139,7 +148,7 @@ NOS data must contain **integer star counts** per domain (not Low/Fair/Good
 labels). `rob_nos_star()` handles the conversion and produces a three-panel
 figure.
 
-```{r nos-star}
+```{r nos-star, fig.alt = "Star plot of nine cohort studies with total score bars and stars for selection, comparability and outcome"}
 data_nos_cohort <- rob_example_data("data_nos_cohort")
 rob_nos_star(data_nos_cohort, tool = "NOS-Cohort")
 ```
@@ -149,7 +158,7 @@ stars divided by 9), add them as `CI_lower` / `CI_upper` columns and set
 `add_ci = TRUE`. robview never invents intervals; the values below are
 placeholders for illustration only.
 
-```{r nos-star-ci}
+```{r nos-star-ci, fig.alt = "The same star plot with interval bars drawn on the score panel"}
 nos_ci <- data_nos_cohort
 score  <- (nos_ci$Selection + nos_ci$Comparability + nos_ci$Outcome) / 9
 nos_ci$CI_lower <- pmax(score - 0.1, 0)
@@ -159,7 +168,7 @@ rob_nos_star(nos_ci, tool = "NOS-Cohort", add_ci = TRUE)
 
 Case-control variant:
 
-```{r nos-cc}
+```{r nos-cc, fig.alt = "Star plot of case-control studies with stars for selection, comparability and exposure"}
 data_nos_cc <- rob_example_data("data_nos_cc")
 rob_nos_star(data_nos_cc, tool = "NOS-CaseControl")
 ```
@@ -168,14 +177,14 @@ rob_nos_star(data_nos_cc, tool = "NOS-CaseControl")
 
 ## 7  Paired forest + ROB plot
 
-```{r forest}
+```{r forest, fig.alt = "Forest plot of nine effect estimates with a traffic-light panel of the five RoB 2 domains"}
 data_rob2_forest <- rob_example_data("data_rob2_forest")
 rob_forest(data_rob2_forest, tool = "ROB2", null_value = 0)
 ```
 
 For odds ratios / risk ratios, use `log_scale = TRUE` and `null_value = 1`:
 
-```{r forest-or}
+```{r forest-or, fig.alt = "Forest plot of odds ratios on a log scale with the null line at 1, next to the RoB 2 judgements"}
 or_data <- data_rob2_forest
 or_data[c("Effect", "CI_lower", "CI_upper")] <-
   exp(or_data[c("Effect", "CI_lower", "CI_upper")])
@@ -187,17 +196,17 @@ rob_forest(or_data, tool = "ROB2", null_value = 1, log_scale = TRUE,
 
 ## 8  New tools: ROBIS, PROBAST, GRADE
 
-```{r robis}
+```{r robis, fig.alt = "Summary bar chart of the four ROBIS domains and the overall judgement"}
 data_robis <- rob_example_data("data_robis")
 rob_summary(data_robis, tool = "ROBIS", overall = TRUE)
 ```
 
-```{r probast}
+```{r probast, fig.alt = "Traffic-light plot of six studies and the four PROBAST domains"}
 data_probast <- rob_example_data("data_probast")
 rob_traffic_light(data_probast, tool = "PROBAST")
 ```
 
-```{r grade}
+```{r grade, fig.alt = "Summary bar chart of the five GRADE domains and overall certainty of evidence"}
 data_grade <- rob_example_data("data_grade")
 rob_summary(data_grade, tool = "GRADE", overall = TRUE)
 ```
@@ -206,14 +215,21 @@ rob_summary(data_grade, tool = "GRADE", overall = TRUE)
 
 ## 9  Interactive plots
 
-Interactive versions require the **plotly** package. They wrap the
-static plots with hover tooltips and zoom.
+Interactive versions require the **plotly** package. They take the same
+arguments as the static functions and add hover tooltips and zoom.
 
-```{r interactive, eval = FALSE}
+```{r interactive, eval = has_plotly}
 # install.packages("plotly")
-rob_summary_interactive(data_rob2, tool = "ROB2")
-rob_traffic_light_interactive(data_rob2, tool = "ROB2")
+p_summary <- rob_summary_interactive(data_rob2, tool = "ROB2")
+p_traffic <- rob_traffic_light_interactive(data_rob2, tool = "ROB2")
+p_forest  <- rob_forest_interactive(or_data, tool = "ROB2", null_value = 1,
+                                    log_scale = TRUE)
+class(p_forest)
 ```
+
+Print any of them, for example by typing `p_forest`, to open it in the viewer.
+They are not shown here because each page with an interactive plot has to
+include the whole plotly library, which would make this vignette very large.
 
 ---
 
@@ -221,39 +237,53 @@ rob_traffic_light_interactive(data_rob2, tool = "ROB2")
 
 ### PNG / JPEG
 
-```{r save-png}
+```{r save-png, message = FALSE}
 p <- rob_summary(data_rob2, tool = "ROB2")
 # Write to a temporary location here; use your own path in practice.
 out_png <- tempfile(fileext = ".png")
 out_jpg <- tempfile(fileext = ".jpg")
 rob_save(p, out_png, width = 9, height = 5, dpi = 300)
 rob_save(p, out_jpg, width = 9, height = 5, dpi = 300)
+file.exists(c(out_png, out_jpg))
 ```
 
 ### Word report
 
 Requires **officer** and **flextable**:
 
-```{r report-docx, eval = FALSE}
+```{r report-docx, eval = has_word, message = FALSE}
+# install.packages(c("officer", "flextable"))
+out_docx <- tempfile(fileext = ".docx")
 rob_report(
   data        = data_rob2,
   tool        = "ROB2",
-  output_file = file.path(tempdir(), "rob_assessment.docx"),
+  output_file = out_docx,
   title       = "Risk-of-Bias Assessment",
   author      = "Reviewer Name",
   overall     = TRUE
 )
+file.exists(out_docx)
 ```
 
 ### PDF report
 
-Requires **rmarkdown** (and a LaTeX distribution):
+PDF reports require **rmarkdown** and LaTeX. LaTeX is not part of R. If you do
+not have it, install the small TinyTeX distribution once. The **tinytex**
+package is installed together with **rmarkdown**:
+
+```{r install-latex, eval = FALSE}
+tinytex::install_tinytex()
+```
+
+Then give `rob_report()` a file name ending in `.pdf`. This example is shown
+without being run, because the computer that builds this vignette may not have
+LaTeX:
 
 ```{r report-pdf, eval = FALSE}
 rob_report(
   data        = data_rob2,
   tool        = "ROB2",
-  output_file = file.path(tempdir(), "rob_assessment.pdf"),
+  output_file = "rob_assessment.pdf",
   title       = "Risk-of-Bias Assessment"
 )
 ```
@@ -262,15 +292,23 @@ rob_report(
 
 ## 11  Importing data
 
-```{r import, eval = FALSE}
-# From Excel (requires readxl)
-library(readxl)
-my_data <- read_excel("rob_assessments.xlsx")
-rob_summary(my_data, tool = "ROB2")
+From a CSV file. This one comes with the package; use the path to your own file
+in practice. `check.names = FALSE` keeps domain names such as
+"D1: Confounding" as they are.
 
-# From CSV
-my_data <- read.csv("rob_assessments.csv", check.names = FALSE)
+```{r import-csv, fig.alt = "Summary bar chart of the seven ROBINS-I domains, drawn from an imported CSV file"}
+csv_file <- system.file("extdata", "data_robins_i.csv", package = "robview")
+my_data  <- read.csv(csv_file, check.names = FALSE)
 rob_summary(my_data, tool = "ROBINS-I")
+```
+
+From an Excel file, with the **readxl** package. The first line only creates an
+example file to read:
+
+```{r import-excel, eval = has_excel}
+xlsx_file <- writexl::write_xlsx(my_data, tempfile(fileext = ".xlsx"))
+my_excel  <- readxl::read_excel(xlsx_file)
+all.equal(as.data.frame(my_excel), my_data)
 ```
 
 Column names do not need to match the full domain names -- robview uses
@@ -283,7 +321,7 @@ column **position** when names do not match the template.
 For any tool not in the list, use `tool = "Generic"`. All non-Study,
 non-Weight columns are treated as domains.
 
-```{r generic}
+```{r generic, fig.alt = "Traffic-light plot of five studies with user-defined domains and Overall"}
 custom <- data.frame(
   Study        = paste0("Study ", 1:5),
   Eligibility  = c("Low", "Low", "High", "Unclear", "Low"),
@@ -302,6 +340,9 @@ rob_traffic_light(custom, tool = "Generic", overall = TRUE)
 Everything above is also available without writing code. The app lets you
 upload a CSV or Excel file (or load an example), edit the table in the
 browser, preview each plot type, and download figures or a Word/PDF report.
+Use it online at <https://abuawwadmhmd.shinyapps.io/robview/>, or start it from
+R. The command is shown without being run, because the app stays open until you
+close it:
 
 ```{r app, eval = FALSE}
 # install.packages(c("shiny", "bslib", "DT", "shinycssloaders"))
@@ -330,4 +371,4 @@ rob_app()
 McGuinness LA, Higgins JPT (2021). Risk-of-bias VISualization (robvis): An R
 package and Shiny web app for visualizing risk-of-bias assessments.
 *Research Synthesis Methods*, 12(1), 55-61.
-doi:10.1002/jrsm.1411
+[doi:10.1002/jrsm.1411](https://doi.org/10.1002/jrsm.1411)

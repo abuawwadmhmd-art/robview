@@ -44,7 +44,8 @@ rob_traffic_light_interactive <- function(data, tool = "ROB2", ...) {
 
 #' Interactive paired forest + ROB plot
 #'
-#' Wraps \code{\link{rob_forest}} in \code{plotly::ggplotly()}.
+#' Converts both panels of \code{\link{rob_forest}} with
+#' \code{plotly::ggplotly()} and places them side by side.
 #'
 #' @param data A data frame with Study, Effect, CI_lower, CI_upper and domain columns (see \code{\link{rob_forest}}).
 #' @param tool Character. Assessment tool name (see \code{\link{rob_tools}}).
@@ -58,30 +59,15 @@ rob_traffic_light_interactive <- function(data, tool = "ROB2", ...) {
 #' }
 rob_forest_interactive <- function(data, tool = "ROB2", ...) {
   .check_plotly()
-  # patchwork -> plotly: use subplot approach
+  # ggplotly() cannot convert a patchwork object, so convert its two panels
+  # separately. Taking them from rob_forest() keeps every option it was given.
   p <- rob_forest(data = data, tool = tool, ...)
-  # patchwork objects cannot be passed directly to ggplotly.
-  # Re-generate the two component plots individually and combine via subplot.
-  rob_data <- data[, !names(data) %in% c("Effect", "CI_lower", "CI_upper")]
-  p_rob <- rob_traffic_light(rob_data, tool = tool, quiet = TRUE)
-  p_forest <- ggplot2::ggplot(
-    data,
-    ggplot2::aes(
-      x = .data[["Effect"]],
-      y = .data[["Study"]],
-      xmin = .data[["CI_lower"]],
-      xmax = .data[["CI_upper"]]
-    )
-  ) +
-    ggplot2::geom_point() +
-    ggplot2::geom_errorbar(orientation = "y", width = 0.2) +
-    ggplot2::geom_vline(xintercept = 0, linetype = "dashed") +
-    ggplot2::theme_bw()
   plotly::subplot(
-    plotly::ggplotly(p_forest),
-    plotly::ggplotly(p_rob),
-    nrows = 1, shareY = TRUE, widths = c(0.55, 0.45)
-  )
+    plotly::ggplotly(p[[1]]),
+    plotly::ggplotly(p[[2]]),
+    nrows = 1, shareY = TRUE, titleX = TRUE, widths = c(0.55, 0.45)
+  ) |>
+    plotly::layout(legend = list(orientation = "h", y = -0.2))
 }
 
 # -- Internal helper ------------------------------------------------------------

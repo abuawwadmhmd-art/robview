@@ -17,8 +17,9 @@
 #'   study weights from a \code{Weight} column; if \code{FALSE} each study
 #'   counts equally.
 #' @param colour Colour palette: \code{"cochrane"} (default),
-#'   \code{"colourblind"}, or a character vector of hex codes (one per
-#'   non-NI judgement level).
+#'   \code{"colourblind"}, or a character vector of hex codes: one per
+#'   judgement level present in the data, leaving out "No information", in
+#'   the tool's own order (e.g. Low, Some concerns, High).
 #' @param quiet Logical. Suppress informational messages. Default \code{FALSE}.
 #'
 #' @return A \code{ggplot} object. Add further \pkg{ggplot2} layers as needed.

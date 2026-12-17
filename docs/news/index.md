@@ -1,12 +1,61 @@
 # Changelog
 
+## robview 0.1.1
+
+### Bug fixes
+
+- Custom colours (a vector of hex codes) are now matched to the
+  judgement levels in the tool’s own order, e.g. Low, Some concerns,
+  High. They used to follow the order in which levels first appeared in
+  the data, so “High” could be drawn in the colour meant for “Low”. **If
+  you reordered your colours to work around this, put them back in the
+  tool’s order.**
+- Numeric `Effect`, `CI_lower` and `CI_upper` columns are no longer
+  treated as risk-of-bias domains.
+  [`rob_traffic_light()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_traffic_light.md)
+  and
+  [`rob_report()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_report.md)
+  stopped with an error on such data, and
+  [`rob_summary()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_summary.md)
+  drew the numbers as judgements.
+- [`rob_forest_interactive()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_forest_interactive.md)
+  now respects `null_value`, `log_scale`, `effect_label`, `colour` and
+  the other
+  [`rob_forest()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_forest.md)
+  options. It always drew the null line at 0 on a linear axis.
+- Repeated study labels are numbered, with a warning, so that each row
+  is drawn. Rows used to be drawn on top of each other in
+  [`rob_traffic_light()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_traffic_light.md)
+  and to stop
+  [`rob_forest()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_forest.md)
+  with an error.
+- [`rob_report()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_report.md):
+  figures in Word reports keep their proportions, and the data table
+  fits the page instead of being cut off.
+
+### Improvements
+
+- [`rob_report()`](https://abuawwadmhmd-art.github.io/robview/reference/rob_report.md)
+  explains how to install LaTeX or Pandoc when a PDF report needs them
+  and they are missing.
+- The vignette now also runs its interactive-plot, Word-report and
+  data-import examples, and its figures are sharper and have alternative
+  text.
+- The README shows an example of each plot type.
+- Shiny app: changing the tool keeps data you uploaded or edited, the
+  Generic template has domain columns, and only report formats that can
+  be created are offered.
+
 ## robview 0.1.0
+
+CRAN release: 2026-12-07
 
 ### New package
 
 robview is a ground-up redesign of the `robvis` package (McGuinness &
-Higgins, 2021; <doi:10.1002/jrsm.1411>), fixing a number of its reported
-issues and adding extensive new functionality.
+Higgins, 2021;
+[doi:10.1002/jrsm.1411](https://doi.org/10.1002/jrsm.1411)), fixing a
+number of its reported issues and adding extensive new functionality.
 
 ### Interactive Shiny app
 
@@ -74,7 +123,8 @@ issues and adding extensive new functionality.
   (2024): D2 = Measurement of the exposure, D4 = Post-exposure
   interventions, judgements Low / Some concerns / High / Very high (a
   new “Very high” colour is included in both palettes). The citation now
-  points to <doi:10.1016/j.envint.2024.108602>.
+  points to
+  [doi:10.1016/j.envint.2024.108602](https://doi.org/10.1016/j.envint.2024.108602).
 - **\#148** — Domain caption no longer overlaps the judgement legend.
 - **\#81** — Study labels are always horizontal in traffic-light plots.
 - **QUADAS-2** — Full support for the three applicability domains
@@ -127,7 +177,9 @@ issues and adding extensive new functionality.
   the chosen palette; fonts fall back to system fonts when offline.
 - **QUADAS-C** now has the four QUADAS-2 domains, as in the published
   tool (the non-existent “Comparative design” domain was removed), and
-  cites Yang et al. (2021), <doi:10.7326/M21-2234>.
+  cites Yang et al. (2021),
+  [doi:10.7326/M21-2234](https://doi.org/10.7326/M21-2234).
 - Corrected the QUIPS reference to Hayden et al. (2013),
-  <doi:10.7326/0003-4819-158-4-201302190-00009>, and the GRADE DOI to
-  <doi:10.1136/bmj.39489.470347.AD>.
+  [doi:10.7326/0003-4819-158-4-201302190-00009](https://doi.org/10.7326/0003-4819-158-4-201302190-00009),
+  and the GRADE DOI to
+  [doi:10.1136/bmj.39489.470347.AD](https://doi.org/10.1136/bmj.39489.470347.AD).

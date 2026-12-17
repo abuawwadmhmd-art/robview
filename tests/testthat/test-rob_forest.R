@@ -26,3 +26,17 @@ test_that("rob_forest rob_cols limits domain columns", {
   p <- rob_forest(data_rob2_forest, tool = "ROB2", rob_cols = 2, quiet = TRUE)
   expect_s3_class(p, "patchwork")
 })
+
+test_that("rob_forest_interactive keeps null_value, log_scale and label", {
+  skip_if_not_installed("plotly")
+  d <- data_rob2_forest
+  ci <- c("Effect", "CI_lower", "CI_upper")
+  d[ci] <- exp(d[ci])
+  p <- rob_forest_interactive(d, tool = "ROB2", null_value = 1,
+                              log_scale = TRUE, effect_label = "Odds ratio",
+                              quiet = TRUE)
+  x <- plotly::plotly_build(p)$x
+  dashed <- Filter(function(tr) identical(tr$line$dash, "dash"), x$data)
+  expect_equal(unique(dashed[[1]]$x), 0)          # log10(1)
+  expect_match(paste(unlist(x$layout$xaxis$title), collapse = " "), "Odds ratio")
+})

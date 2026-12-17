@@ -20,7 +20,8 @@
 #' @examples
 #' p <- rob_summary(data_rob2, tool = "ROB2", quiet = TRUE)
 #' out_png <- tempfile(fileext = ".png")
-#' rob_save(p, out_png, width = 6, height = 4, dpi = 72)
+#' suppressMessages(rob_save(p, out_png, width = 6, height = 4, dpi = 72))
+#' file.exists(out_png)
 #' unlink(out_png)
 rob_save <- function(plot,
                      filename,
@@ -64,7 +65,14 @@ rob_save <- function(plot,
 #' Creates a formatted multi-section report containing a summary bar chart
 #' and a traffic-light plot, plus a star plot for Newcastle-Ottawa Scale
 #' tools. Word output requires the \pkg{officer} and \pkg{flextable}
-#' packages; PDF output requires \pkg{rmarkdown} and a LaTeX installation.
+#' packages.
+#'
+#' @section PDF reports need LaTeX:
+#' PDF output requires \pkg{rmarkdown}, Pandoc (included with 'RStudio') and
+#' LaTeX, which is not part of R. If you do not have LaTeX, install the small
+#' 'TinyTeX' distribution once with \code{tinytex::install_tinytex()}; the
+#' \pkg{tinytex} package is installed together with \pkg{rmarkdown}.
+#' Word output needs neither.
 #'
 #' @param data        Data frame (see \code{\link{rob_summary}}).
 #' @param tool        Assessment tool name.
@@ -90,7 +98,8 @@ rob_save <- function(plot,
 #'     requireNamespace("flextable", quietly = TRUE)) {
 #'   out_docx <- tempfile(fileext = ".docx")
 #'   rob_report(data_rob2, tool = "ROB2", output_file = out_docx,
-#'              title = "RoB Assessment", author = "Me")
+#'              title = "RoB Assessment", author = "Me", quiet = TRUE)
+#'   file.exists(out_docx)
 #'   unlink(out_docx)
 #' }
 #' }
@@ -127,6 +136,21 @@ rob_report <- function(data,
         "i" = "Install with {.code install.packages(\"{pkg}\")}."
       ))
     }
+  }
+
+  if (ext == "pdf" && !rmarkdown::pandoc_available()) {
+    cli::cli_abort(c(
+      "PDF reports need Pandoc, which was not found.",
+      "i" = "It is included with RStudio, or see {.url https://pandoc.org/installing.html}.",
+      "i" = "Or create a Word report instead: {.code output_file = \"report.docx\"}."
+    ))
+  }
+  if (ext == "pdf" && !.has_latex()) {
+    cli::cli_abort(c(
+      "PDF reports need LaTeX, which was not found.",
+      "i" = "Install it once with {.code tinytex::install_tinytex()}.",
+      "i" = "Or create a Word report instead: {.code output_file = \"report.docx\"}."
+    ))
   }
 
   if (!tool %in% names(.rv_tools)) {
@@ -176,6 +200,7 @@ rob_report <- function(data,
       tmp_tfl     = tmp_tfl,
       tmp_nos     = tmp_nos,
       n_studies   = n_studies,
+      tfl_h       = tfl_h,
       quiet       = quiet
     )
   } else {
@@ -198,10 +223,24 @@ rob_report <- function(data,
   invisible(output_file)
 }
 
+# pdflatex on the PATH, or a TinyTeX that rmarkdown will find by itself
+#' @keywords internal
+.has_latex <- function() {
+  nzchar(Sys.which("pdflatex")) ||
+    (requireNamespace("tinytex", quietly = TRUE) && tinytex::is_tinytex())
+}
+
 # -- Internal Word writer -------------------------------------------------------
 #' @keywords internal
 .write_docx <- function(output_file, title, author, date, tool, tmpl, data,
-                        tmp_sum, tmp_tfl, tmp_nos = NULL, n_studies, quiet) {
+                        tmp_sum, tmp_tfl, tmp_nos = NULL, n_studies, tfl_h,
+                        quiet) {
+
+  # Add a figure saved 9 in wide, keeping its proportions, at most 6 x 8 in
+  add_fig <- function(doc, src, h) {
+    k <- min(6 / 9, 8 / h)
+    officer::body_add_img(doc, src = src, width = 9 * k, height = h * k)
+  }
 
   doc <- officer::read_docx()
 
@@ -222,29 +261,32 @@ rob_report <- function(data,
 
   # Summary chart
   doc <- officer::body_add_par(doc, "Summary Bar Chart", style = "heading 2")
-  doc <- officer::body_add_img(doc, src = tmp_sum, width = 6, height = 3.5)
+  doc <- add_fig(doc, tmp_sum, 5)
   doc <- officer::body_add_par(doc, "", style = "Normal")
 
   # Traffic light
   doc <- officer::body_add_par(doc, "Traffic-Light Plot", style = "heading 2")
-  tfl_h_in <- max(3.5, n_studies * 0.28 + 1.5)
-  doc <- officer::body_add_img(doc, src = tmp_tfl, width = 6, height = tfl_h_in)
+  doc <- add_fig(doc, tmp_tfl, tfl_h)
   doc <- officer::body_add_par(doc, "", style = "Normal")
 
   # Newcastle-Ottawa star plot
   if (!is.null(tmp_nos)) {
     doc <- officer::body_add_par(doc, "Newcastle-Ottawa Star Plot",
                                  style = "heading 2")
-    doc <- officer::body_add_img(doc, src = tmp_nos, width = 6,
-                                 height = tfl_h_in)
+    doc <- add_fig(doc, tmp_nos, tfl_h)
     doc <- officer::body_add_par(doc, "", style = "Normal")
   }
 
   # Data table
   doc <- officer::body_add_par(doc, "Data Table", style = "heading 2")
+  # "D1: Confounding" -> "D1"; the full names are in the figures above
+  names(data) <- make.unique(sub("^([A-Z][0-9]+): .*$", "\\1", names(data)))
   ft  <- flextable::flextable(data) |>
-    flextable::autofit() |>
-    flextable::theme_booktabs()
+    flextable::theme_booktabs() |>
+    flextable::fontsize(size = 8, part = "all") |>
+    flextable::padding(padding.left = 3, padding.right = 3, part = "all") |>
+    # let Word fit the columns to the page, so wide tables are not cut off
+    flextable::set_table_properties(layout = "autofit", width = 1)
   doc <- flextable::body_add_flextable(doc, ft)
 
   print(doc, target = output_file)

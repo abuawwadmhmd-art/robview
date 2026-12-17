@@ -169,3 +169,40 @@ test_that("every bundled example matches its tool's domain count", {
     expect_equal(length(cols), length(doms), label = tl)
   }
 })
+
+test_that("custom colours follow the tool's level order, not the row order", {
+  cols <- c("#1A9850", "#FEE08B", "#D73027")   # Low, Some concerns, High
+  want <- stats::setNames(cols, c("Low", "Some concerns", "High"))
+  high_first <- data_rob2[c(5, 1:4, 6:9), ]
+  expect_equal(unique(unlist(high_first[1, 2:4])), "High")
+  for (d in list(data_rob2, high_first)) {
+    for (f in list(rob_summary, rob_traffic_light)) {
+      p <- f(d, tool = "ROB2", colour = cols, quiet = TRUE)
+      expect_equal(p$scales$get_scales("fill")$palette(3), want)
+    }
+  }
+})
+
+test_that("effect estimates are not treated as domains", {
+  p <- rob_summary(data_rob2_forest, tool = "ROB2", quiet = TRUE)
+  expect_setequal(levels(p$data$Domain), paste0("D", 1:5))
+  p <- rob_traffic_light(data_rob2_forest, tool = "ROB2", quiet = TRUE)
+  expect_equal(levels(p$data$Domain), paste0("D", 1:5))
+  # a judgement column that happens to be called "Effect" is still a domain
+  d <- data.frame(Study = "A", Effect = "Low", D2 = "High")
+  expect_equal(.domain_cols(d, "Generic"), c("Effect", "D2"))
+})
+
+test_that("repeated study labels keep one row each, with a warning", {
+  d <- data_rob2_forest
+  d$Study[2:3] <- d$Study[1]
+  expect_warning(p <- rob_traffic_light(d, tool = "ROB2"), "Repeated study")
+  expect_equal(nlevels(p$data$Study), nrow(d))
+  expect_no_warning(p <- rob_forest(d, tool = "ROB2", quiet = TRUE))
+  expect_equal(levels(p[[1]]$data$Study)[9:7],
+               c("Study 1", "Study 1 (2)", "Study 1 (3)"))
+  n <- data_nos_cohort
+  n[2, ] <- n[1, ]
+  expect_no_error(rob_nos_star(n, tool = "NOS-Cohort", quiet = TRUE))
+  expect_equal(anyDuplicated(.unique_studies(c("A", "A", "A (2)"), TRUE)), 0L)
+})

@@ -64,7 +64,9 @@ rob_forest(
 
 - colour:
 
-  Colour palette for ROB symbols. Default `"cochrane"`.
+  Colour palette for ROB symbols (see
+  [`rob_summary`](https://abuawwadmhmd-art.github.io/robview/reference/rob_summary.md)).
+  Default `"cochrane"`.
 
 - effect_label:
 

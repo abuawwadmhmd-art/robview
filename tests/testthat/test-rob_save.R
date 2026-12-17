@@ -66,3 +66,30 @@ test_that("rob_report rejects unknown tools and extensions", {
   expect_error(rob_report(data_rob2, tool = "ROB2", output_file = tmp),
                "must end in")
 })
+
+test_that("rob_report accepts data that also holds effect estimates", {
+  skip_if_not_installed("officer")
+  skip_if_not_installed("flextable")
+  tmp <- withr::local_tempfile(fileext = ".docx")
+  expect_no_error(rob_report(data_rob2_forest, tool = "ROB2",
+                             output_file = tmp, quiet = TRUE))
+})
+
+test_that("rob_report explains how to get LaTeX when it is missing", {
+  skip_if_not_installed("rmarkdown")
+  skip_if_not(rmarkdown::pandoc_available())
+  local_mocked_bindings(.has_latex = function() FALSE)
+  tmp <- withr::local_tempfile(fileext = ".pdf")
+  expect_error(rob_report(data_rob2, tool = "ROB2", output_file = tmp),
+               "install_tinytex")
+})
+
+test_that("rob_report writes a PDF report where LaTeX is available", {
+  skip_on_cran()
+  skip_if_not_installed("rmarkdown")
+  skip_if_not(rmarkdown::pandoc_available())
+  skip_if_not(.has_latex(), "LaTeX not available")
+  tmp <- withr::local_tempfile(fileext = ".pdf")
+  rob_report(data_rob2, tool = "ROB2", output_file = tmp, quiet = TRUE)
+  expect_gt(file.size(tmp), 10000L)
+})

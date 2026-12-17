@@ -1,6 +1,7 @@
 # robview
 
 <!-- badges: start -->
+[![CRAN status](https://www.r-pkg.org/badges/version/robview)](https://CRAN.R-project.org/package=robview)
 [![R-CMD-check](https://github.com/abuawwadmhmd-art/robview/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/abuawwadmhmd-art/robview/actions/workflows/R-CMD-check.yaml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 <!-- badges: end -->
@@ -15,7 +16,46 @@ fixing a number of its reported issues and adding seven new tools,
 interactive plots, NOS star plots, paired forest + ROB plots, Word/PDF
 report export, and a point-and-click Shiny app.
 
-Documentation: <https://abuawwadmhmd-art.github.io/robview/>
+- **Documentation:** <https://abuawwadmhmd-art.github.io/robview/>
+- **Use it in the browser, no R needed:** <https://abuawwadmhmd.shinyapps.io/robview/>
+
+---
+
+## Example figures
+
+Every figure below uses an example dataset that comes with the package.
+
+### Traffic-light plot
+
+```r
+rob_traffic_light(data_robins_i, tool = "ROBINS-I", overall = TRUE)
+```
+
+<img src="man/figures/README-traffic-light.png" alt="Traffic-light plot: seven studies in rows, the seven ROBINS-I domains and the overall judgement in columns, with circles coloured from low to critical risk of bias" width="100%" />
+
+### Summary bar chart
+
+```r
+rob_summary(data_rob2, tool = "ROB2", overall = TRUE)
+```
+
+<img src="man/figures/README-summary.png" alt="Stacked bar chart showing the weighted share of studies at low risk, some concerns and high risk of bias for each RoB 2 domain and overall" width="100%" />
+
+### Newcastle-Ottawa star plot
+
+```r
+rob_nos_star(data_nos_cohort, tool = "NOS-Cohort")
+```
+
+<img src="man/figures/README-nos-star.png" alt="Newcastle-Ottawa star plot: nine cohort studies with a bar for the total score and the stars earned for selection, comparability and outcome" width="100%" />
+
+### Forest plot with risk-of-bias judgements
+
+```r
+rob_forest(data_rob2_forest, tool = "ROB2", null_value = 0)
+```
+
+<img src="man/figures/README-forest.png" alt="Forest plot of nine effect estimates with confidence intervals, next to a traffic-light panel of the five RoB 2 domains" width="100%" />
 
 ---
 
@@ -42,10 +82,32 @@ Documentation: <https://abuawwadmhmd-art.github.io/robview/>
 
 ## Installation
 
+robview runs on Windows, macOS and Linux.
+
 ```r
+# Released version from CRAN
+install.packages("robview")
+
 # Development version from GitHub
 # install.packages("remotes")
 remotes::install_github("abuawwadmhmd-art/robview")
+```
+
+Some features use packages that are not installed automatically:
+
+| To use | Install |
+|---|---|
+| Interactive plots | `install.packages("plotly")` |
+| Word reports | `install.packages(c("officer", "flextable"))` |
+| PDF reports | `install.packages("rmarkdown")`, and LaTeX (see below) |
+| SVG figures | `install.packages("svglite")` |
+| The Shiny app on your computer | `install.packages(c("shiny", "bslib", "DT", "shinycssloaders"))` |
+
+PDF reports need LaTeX, which is not part of R. If you do not have it, install
+the small TinyTeX distribution once:
+
+```r
+tinytex::install_tinytex()
 ```
 
 ---
@@ -82,7 +144,7 @@ rob_summary_interactive(d, tool = "ROB2")
 p <- rob_summary(d, tool = "ROB2")
 rob_save(p, "rob_summary.png", width = 9, height = 5)
 
-# Word or PDF report
+# Word report (use a .pdf file name for PDF)
 rob_report(d, tool = "ROB2", output_file = "report.docx",
            title = "My ROB Assessment")
 ```
@@ -93,7 +155,8 @@ rob_report(d, tool = "ROB2", output_file = "report.docx",
 
 No code needed: upload a CSV or Excel file (or load an example), edit the
 table in the browser, preview every plot type, and download figures or a
-Word/PDF report.
+Word/PDF report. Use it online at
+<https://abuawwadmhmd.shinyapps.io/robview/>, or run it on your own computer:
 
 ```r
 # install.packages(c("shiny", "bslib", "DT", "shinycssloaders"))

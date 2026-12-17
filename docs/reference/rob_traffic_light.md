@@ -40,7 +40,9 @@ rob_traffic_light(
 - colour:
 
   Colour palette: `"cochrane"` (default), `"colourblind"`, or a
-  character vector of hex codes (one per non-NI judgement level).
+  character vector of hex codes: one per judgement level present in the
+  data, leaving out "No information", in the tool's own order (e.g. Low,
+  Some concerns, High).
 
 - psize:
 

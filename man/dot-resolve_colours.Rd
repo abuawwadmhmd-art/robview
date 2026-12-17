@@ -12,7 +12,8 @@
 \item{judgements}{character vector of unique judgement levels in data}
 
 \item{tool}{optional tool name; \code{"GRADE"} uses certainty colours
-(High = best) instead of risk-of-bias colours (High = worst)}
+(High = best) instead of risk-of-bias colours (High = worst). Also sets
+the order in which a user-supplied vector is matched to the levels.}
 }
 \value{
 named character vector of colours

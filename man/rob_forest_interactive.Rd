@@ -17,7 +17,8 @@ rob_forest_interactive(data, tool = "ROB2", ...)
 A \code{plotly} object.
 }
 \description{
-Wraps \code{\link{rob_forest}} in \code{plotly::ggplotly()}.
+Converts both panels of \code{\link{rob_forest}} with
+\code{plotly::ggplotly()} and places them side by side.
 }
 \examples{
 if (requireNamespace("plotly", quietly = TRUE)) {

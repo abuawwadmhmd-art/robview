@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use robview in your research, please cite it as below."
 type: software
 title: "robview: Comprehensive Visualization of Risk-of-Bias Assessments"
-version: 0.1.0
+version: 0.1.1
 license: MIT
 repository-code: "https://github.com/abuawwadmhmd-art/robview"
 url: "https://abuawwadmhmd-art.github.io/robview/"

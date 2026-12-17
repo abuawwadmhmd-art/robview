@@ -32,6 +32,7 @@ rob_traffic_light <- function(data,
 
   # -- 2. Columns ---------------------------------------------------------------
   study_col <- names(data)[1L]
+  data[[study_col]] <- .unique_studies(data[[study_col]], quiet)
   dom_cols  <- .domain_cols(data, tool, overall = overall)
 
   if (length(dom_cols) == 0L) {

@@ -33,7 +33,8 @@ rob_forest(
 
 \item{overall}{Logical. Include Overall ROB column. Default \code{FALSE}.}
 
-\item{colour}{Colour palette for ROB symbols. Default \code{"cochrane"}.}
+\item{colour}{Colour palette for ROB symbols (see
+\code{\link{rob_summary}}). Default \code{"cochrane"}.}
 
 \item{effect_label}{Character. x-axis label for the effect panel.
 Default \code{"Effect Estimate (95\% CI)"}.}

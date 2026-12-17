@@ -4,6 +4,10 @@ template:
   bootstrap: 5
   bslib:
     primary: "#2C3E50"
+  opengraph:
+    image:
+      src: man/figures/README-traffic-light.png
+      alt: "Traffic-light plot of risk-of-bias judgements made with robview"
 
 home:
   title: "robview: risk-of-bias plots for systematic reviews"
@@ -12,11 +16,18 @@ home:
     paired forest plots for RoB 2, ROBINS-I, ROBINS-E, QUADAS-2, QUADAS-C,
     QUIPS, ROBIS, PROBAST, NOS and GRADE, with a Shiny app and Word/PDF
     reports.
+  links:
+    - text: Use the app in your browser
+      href: https://abuawwadmhmd.shinyapps.io/robview/
 
 navbar:
   structure:
-    left:  [intro, reference, news]
+    left:  [intro, reference, news, app]
     right: [search, github]
+  components:
+    app:
+      text: Live app
+      href: https://abuawwadmhmd.shinyapps.io/robview/
 
 reference:
   - title: Static plots

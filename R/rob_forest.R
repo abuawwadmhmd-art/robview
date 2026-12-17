@@ -17,7 +17,8 @@
 #'   }
 #' @param tool Character. Assessment tool name (see \code{\link{rob_tools}}).
 #' @param overall Logical. Include Overall ROB column. Default \code{FALSE}.
-#' @param colour Colour palette for ROB symbols. Default \code{"cochrane"}.
+#' @param colour Colour palette for ROB symbols (see
+#'   \code{\link{rob_summary}}). Default \code{"cochrane"}.
 #' @param effect_label Character. x-axis label for the effect panel.
 #'   Default \code{"Effect Estimate (95\% CI)"}.
 #' @param null_value Numeric. Value of the null effect (vertical reference
@@ -49,6 +50,7 @@ rob_forest <- function(data,
   miss     <- setdiff(req_cols, names(data))
   if (length(miss)) cli::cli_abort("Missing required columns: {.field {miss}}.")
 
+  data$Study  <- .unique_studies(data$Study, quiet)
   forest_cols <- c("Effect", "CI_lower", "CI_upper")
   rob_input   <- data[, !names(data) %in% forest_cols, drop = FALSE]
   rob_data    <- .validate_data(rob_input, tool, overall = overall)

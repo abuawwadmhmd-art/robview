@@ -13,13 +13,13 @@ Source:
 [`inst/CITATION`](https://github.com/abuawwadmhmd-art/robview/blob/HEAD/inst/CITATION)
 
 Abuawwad M (2026). *robview: Comprehensive Visualization of Risk-of-Bias
-Assessments*. R package version 0.1.0,
+Assessments*. R package version 0.1.1,
 <https://github.com/abuawwadmhmd-art/robview>.
 
     @Manual{,
       title = {robview: Comprehensive Visualization of Risk-of-Bias Assessments},
       author = {Mohammad T. Abuawwad},
       year = {2026},
-      note = {R package version 0.1.0},
+      note = {R package version 0.1.1},
       url = {https://github.com/abuawwadmhmd-art/robview},
     }

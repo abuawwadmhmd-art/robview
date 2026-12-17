@@ -62,6 +62,7 @@ rob_nos_star <- function(data,
   max_sc    <- tmpl$max_scores
   max_total <- tmpl$max_total
   study_col <- names(data)[1L]
+  data[[study_col]] <- .unique_studies(data[[study_col]], quiet)
 
   # -- Coerce domain columns to integer --------------------------------------
   for (d in doms) {
