@@ -292,6 +292,18 @@ rob_report <- function(data,
   print(doc, target = output_file)
 }
 
+# Make user text literal: put it on one line and write all ASCII punctuation as
+# numeric character references ("&#96;"), so that nothing in it has a meaning in
+# YAML, Markdown or LaTeX. Pandoc turns the references back into characters.
+#' @keywords internal
+.escape_md <- function(x) {
+  x  <- gsub("[[:cntrl:]]+", " ", paste(as.character(x), collapse = " "))
+  ch <- strsplit(enc2utf8(x), "")[[1]]
+  sp <- grepl("[^A-Za-z0-9 ,]", ch) & vapply(ch, utf8ToInt, 1L) < 128L
+  ch[sp] <- sprintf("&#%d;", vapply(ch[sp], utf8ToInt, 1L))
+  paste(ch, collapse = "")
+}
+
 # -- Internal PDF writer --------------------------------------------------------
 #' @keywords internal
 .write_pdf <- function(output_file, title, author, date, tool, tmpl,
@@ -299,20 +311,18 @@ rob_report <- function(data,
 
   # Forward slashes: backslashes in Windows paths are escapes in Markdown
   img <- function(x) normalizePath(x, winslash = "/", mustWork = FALSE)
-  # Keep user text from breaking the double-quoted YAML header
-  yaml_q <- function(x) gsub('"', '\\"', gsub("\\", "\\\\", x, fixed = TRUE),
-                             fixed = TRUE)
-  title  <- yaml_q(title)
-  author <- yaml_q(author)
-  date   <- yaml_q(date)
+  title  <- .escape_md(title)
+  author <- .escape_md(author)
+  date   <- .escape_md(date)
 
-  # Build a minimal Rmd in a temp dir and render
-  rmd_dir  <- tempfile()
-  dir.create(rmd_dir)
-  on.exit(unlink(rmd_dir, recursive = TRUE), add = TRUE)
+  # Render plain Markdown, not R Markdown: knitr would run any R code found in
+  # the title, author or date, which the Shiny app takes from its users.
+  md_dir  <- tempfile()
+  dir.create(md_dir)
+  on.exit(unlink(md_dir, recursive = TRUE), add = TRUE)
 
-  rmd_file <- file.path(rmd_dir, "report.Rmd")
-  rmd_text <- paste0(
+  md_file <- file.path(md_dir, "report.md")
+  md_text <- paste0(
 '---
 title: "', title, '"
 author: "', author, '"
@@ -344,9 +354,9 @@ Number of studies: ', n_studies, '
     ) else ""
   )
 
-  writeLines(rmd_text, rmd_file)
+  writeLines(md_text, md_file)
   rmarkdown::render(
-    input       = rmd_file,
+    input       = md_file,
     output_file = basename(output_file),
     output_dir  = normalizePath(dirname(output_file), mustWork = FALSE),
     quiet       = quiet

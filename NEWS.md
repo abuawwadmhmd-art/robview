@@ -1,5 +1,12 @@
 # robview 0.1.1
 
+## Security
+
+* PDF reports no longer run R code or LaTeX commands contained in the `title`,
+  `author` or `date` of `rob_report()`. These are now printed exactly as
+  typed. This matters most where the Shiny app is open to other people. To use
+  a computed date, pass its value, e.g. `date = format(Sys.Date())`.
+
 ## Bug fixes
 
 * Custom colours (a vector of hex codes) are now matched to the judgement

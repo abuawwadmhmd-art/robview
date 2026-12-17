@@ -93,3 +93,23 @@ test_that("rob_report writes a PDF report where LaTeX is available", {
   rob_report(data_rob2, tool = "ROB2", output_file = tmp, quiet = TRUE)
   expect_gt(file.size(tmp), 10000L)
 })
+
+test_that("rob_report never runs code from the title, author or date", {
+  expect_equal(.escape_md("a`\n\"\\"), "a&#96; &#34;&#92;")
+  expect_equal(.escape_md(""), "")
+  expect_equal(.escape_md("Caf\u00e9 2026"), "Caf\u00e9 2026")
+
+  skip_on_cran()
+  skip_if_not_installed("rmarkdown")
+  skip_if_not(rmarkdown::pandoc_available())
+  skip_if_not(.has_latex(), "LaTeX not available")
+  hit  <- withr::local_tempfile()
+  code <- paste0("file.create('", normalizePath(hit, "/", FALSE), "')")
+  tmp  <- withr::local_tempfile(fileext = ".pdf")
+  rob_report(data_rob2, tool = "ROB2", output_file = tmp, quiet = TRUE,
+             title  = paste0("`r ", code, "` \\input{nofile}"),
+             author = paste0("A\n\n```{r}\n", code, "\n```\n"),
+             date   = paste0("\"\nx: !r ", code, "\ny: \""))
+  expect_true(file.exists(tmp))
+  expect_false(file.exists(hit))
+})

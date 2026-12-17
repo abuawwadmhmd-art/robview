@@ -37,6 +37,10 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.1" id="robview-011">robview 0.1.1<a class="anchor" aria-label="anchor" href="#robview-011"></a></h2>
 <div class="section level3">
+<h3 id="security-0-1-1">Security<a class="anchor" aria-label="anchor" href="#security-0-1-1"></a></h3>
+<ul><li>PDF reports no longer run R code or LaTeX commands contained in the <code>title</code>, <code>author</code> or <code>date</code> of <code><a href="../reference/rob_report.html">rob_report()</a></code>. These are now printed exactly as typed. This matters most where the Shiny app is open to other people. To use a computed date, pass its value, e.g. <code>date = format(Sys.Date())</code>.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="bug-fixes-0-1-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-1-1"></a></h3>
 <ul><li>Custom colours (a vector of hex codes) are now matched to the judgement levels in the tool’s own order, e.g. Low, Some concerns, High. They used to follow the order in which levels first appeared in the data, so “High” could be drawn in the colour meant for “Low”. <strong>If you reordered your colours to work around this, put them back in the tool’s order.</strong>
 </li>
