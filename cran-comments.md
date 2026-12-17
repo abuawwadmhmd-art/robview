@@ -1,27 +1,36 @@
 ## Update
 
-This is an update of robview 0.1.0, published on 7 December 2026. It fixes
-incorrect results and responds to the comments received with that release.
+This is an update of robview 0.1.0, published on 7 December 2026. We are
+submitting it soon after that release because it fixes a security problem and
+incorrect results:
 
-* Vignette: more of the code is now executed. The interactive-plot,
-  Word-report, CSV-import and Excel-import examples run whenever the suggested
-  packages they use are installed. Only three short chunks are shown without
-  being run: installing TinyTeX, the PDF report (needs LaTeX) and starting the
-  Shiny app (runs until it is closed).
-* README: added example figures for each plot type.
-* Bug fixes, most importantly user-supplied colours being assigned to the
-  wrong judgement level depending on the order of the rows. See NEWS.md.
+* Security: rob_report() ran R code contained in the title, author or date of
+  a PDF report. This matters where the included Shiny app is open to other
+  people. The values are now always treated as plain text.
+* User-supplied colours could be assigned to the wrong judgement level,
+  depending on the order of the rows.
+* Other bug fixes are listed in NEWS.md.
+
+It also responds to the comment that some vignettes do not execute any code:
+
+* The interactive-plot, Word-report, CSV-import and Excel-import examples in
+  the vignette are now executed whenever the suggested packages they use are
+  installed, in addition to the plotting examples.
+* Three short chunks are shown without being run: installing TinyTeX, the PDF
+  report (needs LaTeX) and starting the Shiny app (runs until it is closed).
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes (local, Windows 11, R 4.6.0, --as-cran)
+0 errors | 0 warnings | 0 notes
 
-Also 0 errors | 0 warnings | 0 notes with _R_CHECK_DEPENDS_ONLY_=true.
+The check also passes with _R_CHECK_DEPENDS_ONLY_=true.
 
 ## Test environments
 
 * local Windows 11, R 4.6.0
-* TO ADD before submission: GitHub Actions and win-builder (R-devel)
+* win-builder, R-devel (2026-12-16 r91107)
+* GitHub Actions: ubuntu-latest (R devel, release, oldrel-1),
+  macOS-latest (R release), windows-latest (R release)
 
 ## Downstream dependencies
 
