@@ -120,7 +120,7 @@
 #'   \item{Study}{Study identifier}
 #'   \item{Sample}{Stars (0-5)}
 #'   \item{Comparability}{Stars (0-2)}
-#'   \item{Outcome}{Stars (0-2)}
+#'   \item{Outcome}{Stars (0-3)}
 #' }
 #' @usage data(data_nos_cs)
 "data_nos_cs"

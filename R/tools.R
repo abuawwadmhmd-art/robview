@@ -238,7 +238,7 @@ utils::globalVariables(".data")
     score_based = FALSE
   ),
 
-  # NOS tools: score-based, 3 domains, max 9 stars each
+  # NOS tools: score-based, 3 domains, max 9 stars (cross-sectional: 10)
   `NOS-Cohort` = list(
     full_name   = "Newcastle-Ottawa Scale for cohort studies",
     citation    = "Wells et al. (2000)",
@@ -268,12 +268,13 @@ utils::globalVariables(".data")
     full_name   = "Newcastle-Ottawa Scale adapted for cross-sectional studies",
     citation    = "Herzog et al. (2013)",
     domains     = c("Sample", "Comparability", "Outcome"),
-    max_scores  = c(Sample = 5L, Comparability = 2L, Outcome = 2L),
-    max_total   = 9L,
+    # Herzog et al. (2013), additional file 3
+    max_scores  = c(Sample = 5L, Comparability = 2L, Outcome = 3L),
+    max_total   = 10L,
     judgements  = c("Good", "Fair", "Poor"),
     has_overall = TRUE,
     score_based = TRUE,
-    bands       = list(Good = 7:9, Fair = 5:6, Poor = 0:4)
+    bands       = list(Good = 7:10, Fair = 5:6, Poor = 0:4)
   ),
 
   # GRADE: certainty of evidence (new)

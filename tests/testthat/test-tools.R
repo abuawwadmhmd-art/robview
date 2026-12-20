@@ -102,7 +102,8 @@ test_that("QUADAS-2 has applicability_domains field", {
 test_that("NOS tools are score_based = TRUE", {
   for (t in c("NOS-Cohort", "NOS-CaseControl", "NOS-CrossSectional")) {
     expect_true(.rv_tools[[t]]$score_based, label = paste(t, "score_based"))
-    expect_equal(.rv_tools[[t]]$max_total, 9L)
+    expect_equal(.rv_tools[[t]]$max_total,
+                 if (t == "NOS-CrossSectional") 10L else 9L)
   }
 })
 

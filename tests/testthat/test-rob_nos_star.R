@@ -74,3 +74,26 @@ test_that(".nos_to_qualitative bands scores correctly", {
   expect_equal(out$Overall[2], "Fair")
   expect_equal(out$Overall[3], "Poor")
 })
+
+test_that("NOS-CrossSectional allows 10 stars, 3 of them for Outcome", {
+  # Herzog et al. (2013), additional file 3: Selection 5, Comparability 2, Outcome 3
+  tmpl <- .rv_tools[["NOS-CrossSectional"]]
+  expect_equal(tmpl$max_scores, c(Sample = 5L, Comparability = 2L, Outcome = 3L))
+
+  d <- data.frame(Study = c("A", "B"), Sample = c(5L, 2L),
+                  Comparability = c(2L, 1L), Outcome = c(3L, 3L))
+  p <- rob_nos_star(d, "NOS-CrossSectional", quiet = TRUE)
+  labels <- unlist(lapply(c(p$patches$plots, list(p)), function(x) as.character(x$data$Label)))
+  expect_setequal(labels, c("A (100%)", "B (60%)"))
+
+  # a full score must not fall outside the bands
+  expect_equal(.nos_to_qualitative(d, "NOS-CrossSectional")$Overall, c("Good", "Fair"))
+})
+
+test_that("NOS domain maxima add up to the total, and the bands cover every score", {
+  for (t in c("NOS-Cohort", "NOS-CaseControl", "NOS-CrossSectional")) {
+    tmpl <- .rv_tools[[t]]
+    expect_equal(sum(tmpl$max_scores), tmpl$max_total, info = t)
+    expect_setequal(unlist(tmpl$bands), 0:tmpl$max_total)
+  }
+})

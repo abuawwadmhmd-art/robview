@@ -1,3 +1,12 @@
+# robview (development version)
+
+## Bug fixes
+
+* `NOS-CrossSectional` now allows 3 stars for Outcome and 10 in total, as in
+  Herzog et al. (2013). It allowed 2 and 9, so an Outcome of 3 was lowered to 2
+  without a warning. **Most percentages change, and Good, Fair and Poor ratings
+  can change too. Please redraw figures made with this tool.**
+
 # robview 0.1.1
 
 ## Security
